@@ -16,9 +16,11 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import getpass
 import hashlib
 import io
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -26,6 +28,20 @@ import sys
 import urllib.request
 import zipfile
 from pathlib import Path
+
+def _find_git() -> str | None:
+    exe = shutil.which("git")
+    if exe:
+        return exe
+    for cand in (
+        r"C:\Program Files\Git\cmd\git.exe",
+        r"C:\Program Files (x86)\Git\cmd\git.exe",
+        os.path.expandvars(r"%LOCALAPPDATA%\Programs\Git\cmd\git.exe"),
+    ):
+        if Path(cand).is_file():
+            return cand
+    return None
+
 
 def _default_studio_root() -> Path:
     if Path("D:\\").exists():
@@ -208,11 +224,13 @@ def create_backup_zip(version: str) -> Path:
     ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     safe_ver = re.sub(r"[^A-Za-z0-9._\-]", "_", version)
     zip_path = BACKUPS_DIR / f"Niche_Factory_Backup_{safe_ver}_{ts}.zip"
-    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
-        for p in sorted(REPO_DIR.rglob("*")):
-            if ".git" in p.parts or not p.is_file():
-                continue
-            zf.write(p, arcname=p.relative_to(REPO_DIR).as_posix())
+    latest_zip = BACKUPS_DIR / "Niche_Factory_OS_LATEST.zip"
+    for target in (zip_path, latest_zip):
+        with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as zf:
+            for p in sorted(REPO_DIR.rglob("*")):
+                if ".git" in p.parts or not p.is_file():
+                    continue
+                zf.write(p, arcname=p.relative_to(REPO_DIR).as_posix())
     return zip_path
 
 
@@ -227,13 +245,49 @@ def _is_owner_master_pc() -> bool:
     return (CONFIG_DIR / "master_pillar_config.json").exists() and (REPO_DIR / ".git").exists()
 
 
-def push_update(version: str, summary: str) -> dict:
+IMPORTANT_TOKENS = (".py", "SKILL.md", "AGENTS.md", "MASTER_PROMPTING_BIBLE", "WORKFLOW_ARCHITECT", "agent_0", "plugin.json")
+
+
+def check_important_changes() -> dict:
+    stage_clean_repo()
+    cur = build_sha256_manifest()
+    base: dict[str, str] = {}
+    if LOCAL_VERSION_PATH.is_file():
+        try:
+            base = json.loads(LOCAL_VERSION_PATH.read_text(encoding="utf-8-sig")).get("files_sha256", {})
+        except Exception:
+            base = {}
+    changed = [rel for rel, h in cur.items() if base.get(rel) != h]
+    important = [r for r in changed if any(tok in r for tok in IMPORTANT_TOKENS)]
+    prompt_msg = ""
+    if important:
+        sample = ", ".join(Path(x).name for x in important[:5])
+        prompt_msg = (
+            f"🔔 Important fix detect hui hai ({sample}). "
+            "Kya main isay GitHub + Google Drive (`01_SHARING_LATEST`) par push kar doon "
+            "taake poori team ke paas auto-update chala jaye?"
+        )
+    return {"has_important_changes": len(important) > 0, "important_files": important, "prompt_roman_urdu": prompt_msg}
+
+
+def push_update(version: str, summary: str, author: str = "") -> dict:
+    author_name = (author or os.getenv("NF_AUTHOR") or getpass.getuser() or "Team").strip()
+    git_exe = _find_git()
+    rebase_msg = "skipped (no .git)"
+    if git_exe and (REPO_DIR / ".git").exists():
+        rem = subprocess.run([git_exe, "-C", str(REPO_DIR), "remote"], capture_output=True, text=True)
+        if "origin" in (rem.stdout or ""):
+            rb = subprocess.run([git_exe, "-C", str(REPO_DIR), "pull", "--rebase", "origin", "main"], capture_output=True, text=True)
+            rebase_msg = "rebased OK" if rb.returncode == 0 else f"rebase note: {(rb.stderr or rb.stdout).strip()[:200]}"
+
     stage = stage_clean_repo()
     files_sha256 = build_sha256_manifest()
     ver_obj = {
         "repo_name": _load_sync_config().get("repo_name", "niche-factory-os-plugins"),
         "current_version": version,
         "updated_at": datetime.date.today().isoformat(),
+        "updated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "author": author_name,
         "changelog_roman_urdu": summary,
         "file_count": len(files_sha256),
         "files_sha256": files_sha256,
@@ -246,23 +300,25 @@ def push_update(version: str, summary: str) -> dict:
         raise RuntimeError(f"SECURITY AUDIT BLOCKED PUSH: {audit['issues']}")
 
     zip_path = create_backup_zip(version)
-    git_exe = shutil.which("git")
     pushed = False
     git_msg = "git not installed or remote not configured yet"
     if git_exe and (REPO_DIR / ".git").exists():
         subprocess.run([git_exe, "-C", str(REPO_DIR), "add", "."], check=True)
         diff = subprocess.run([git_exe, "-C", str(REPO_DIR), "status", "--porcelain"], capture_output=True, text=True)
         if diff.stdout.strip():
-            subprocess.run([git_exe, "-C", str(REPO_DIR), "commit", "-m", f"{version}: {summary}"], check=True)
+            subprocess.run([git_exe, "-C", str(REPO_DIR), "commit", "-m", f"{version} ({author_name}): {summary}"], check=True)
         res = subprocess.run([git_exe, "-C", str(REPO_DIR), "push", "-u", "origin", "main"], capture_output=True, text=True)
         pushed = res.returncode == 0
         git_msg = "pushed to origin/main" if pushed else (res.stderr.strip() or res.stdout.strip())
 
     return {
+        "author": author_name,
+        "rebase_status": rebase_msg,
         "stage": stage,
         "audit": audit,
         "sha256_manifest_count": len(files_sha256),
         "backup_zip": str(zip_path),
+        "latest_zip": str(BACKUPS_DIR / "Niche_Factory_OS_LATEST.zip"),
         "backup_zip_bytes": zip_path.stat().st_size,
         "git_pushed": pushed,
         "git_status": git_msg,
@@ -359,8 +415,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Triple-Backup & Public GitHub Auto-Sync Engine v3.1")
     parser.add_argument("--stage", action="store_true")
     parser.add_argument("--audit", action="store_true")
+    parser.add_argument("--check-important", action="store_true")
     parser.add_argument("--zip", default="", metavar="VERSION")
     parser.add_argument("--push", nargs=2, metavar=("VERSION", "SUMMARY"))
+    parser.add_argument("--author", default="", help="Author name for Two-Way Team Push")
     parser.add_argument("--pull", action="store_true")
     parser.add_argument("--verify-and-pull", action="store_true")
     args = parser.parse_args()
@@ -375,12 +433,15 @@ def main() -> None:
             au = audit_public_repo()
             print(json.dumps(au, indent=2))
             sys.exit(0 if au["passed"] else 1)
+        if args.check_important:
+            print(json.dumps(check_important_changes(), indent=2, ensure_ascii=False))
+            return
         if args.zip:
             zp = create_backup_zip(args.zip)
             print(json.dumps({"backup_zip": str(zp), "bytes": zp.stat().st_size}, indent=2))
             return
         if args.push:
-            res = push_update(args.push[0], args.push[1])
+            res = push_update(args.push[0], args.push[1], author=args.author)
             print(json.dumps(res, indent=2))
             return
         if args.pull or args.verify_and_pull:
