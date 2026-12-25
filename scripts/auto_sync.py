@@ -1,18 +1,22 @@
-"""Triple-Backup & Public GitHub Auto-Sync Engine (Zero external dependencies).
+"""Triple-Backup & Public GitHub Auto-Sync Engine v3.1 (Zero external dependencies).
 
 Modes:
-  --stage              Stage + sanitize clean plugins/core/scripts into github_sync_repo/ + security audit.
-  --zip <version>      Create timestamped ZIP backup in D:\\Niche_Factory_Studio\\backups\\.
-  --push <ver> <note>  Stage, audit, update version.json, create backup ZIP, and git commit + push to origin main.
-  --pull               Zero-login check vs Public GitHub Raw version.json; auto-downloads & updates local files
-                       and prints a loud Roman Urdu notification when a newer version is installed.
-  --audit              Run strict public-repo secret/PII audit on github_sync_repo/.
+  --stage                  Stage + sanitize clean plugins/core/scripts into github_sync_repo/ + security audit.
+  --zip <version>          Create timestamped ZIP backup in D:\\Niche_Factory_Studio\\backups\\.
+  --push <ver> <note>      Stage, build SHA-256 manifest in version.json, audit, create ZIP, git commit + push.
+  --verify-and-pull        Triple-Check Startup Verification (zero GitHub login required):
+                             1) Remote vs Local version match
+                             2) Per-file SHA-256 integrity match (CRLF-normalized for cross-platform safety)
+                             3) Auto-download & repair/overwrite if outdated, missing, or tampered
+  --pull                   Clean alias for --verify-and-pull.
+  --audit                  Run strict public-repo secret/PII audit on github_sync_repo/.
 """
 
 from __future__ import annotations
 
 import argparse
 import datetime
+import hashlib
 import io
 import json
 import re
@@ -53,7 +57,6 @@ SAFE_SCRIPT_NAMES = [
     "validate_niche_pack.py",
 ]
 
-# Sanitize private emails & private Google resource IDs before staging to PUBLIC repo
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
 GDOCS_URL_RE = re.compile(r"https://docs\.google\.com/(?:spreadsheets|document)/d/[A-Za-z0-9_\-]+[^\s\)\"`']*", re.I)
 GDRIVE_URL_RE = re.compile(r"https://drive\.google\.com/drive/folders/[A-Za-z0-9_\-]+[^\s\)\"`']*", re.I)
@@ -78,9 +81,14 @@ SECRET_PATTERNS = [
 ]
 
 
-def _ver_tuple(v: str) -> tuple[int, ...]:
-    parts = [int(p) for p in str(v or "0").lower().lstrip("v").split(".") if p.isdigit()]
-    return tuple(parts) if parts else (0,)
+def _norm_sha256_bytes(data: bytes, is_text: bool) -> str:
+    if is_text:
+        data = data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(data).hexdigest()
+
+
+def _norm_sha256_file(path: Path) -> str:
+    return _norm_sha256_bytes(path.read_bytes(), path.suffix.lower() in TEXT_EXTS)
 
 
 def _sanitize_text(text: str) -> str:
@@ -96,13 +104,23 @@ def _copy_sanitized(src: Path, dst: Path) -> None:
     dst.parent.mkdir(parents=True, exist_ok=True)
     if src.suffix.lower() in TEXT_EXTS:
         clean = _sanitize_text(src.read_text(encoding="utf-8-sig"))
-        dst.write_text(clean, encoding="utf-8")
+        dst.write_text(clean, encoding="utf-8", newline="\n")
     else:
         shutil.copy2(src, dst)
 
 
+def _rel_to_local_dest(rel: str) -> Path | None:
+    if rel.startswith("plugins/"):
+        return PLUGINS_ROOT / rel[len("plugins/") :]
+    if rel.startswith("core/"):
+        sub = rel[len("core/") :]
+        return (STUDIO_ROOT / "niches" / sub) if sub.startswith("_TEMPLATE/") else (STUDIO_ROOT / sub)
+    if rel.startswith("scripts/"):
+        return STUDIO_ROOT / rel
+    return None
+
+
 def stage_clean_repo() -> dict:
-    # Clean staged folders (keep .git, .gitignore, README.md, TEAM_SETUP.bat, version.json)
     for sub in ("plugins", "core", "scripts"):
         target = REPO_DIR / sub
         if target.exists():
@@ -142,6 +160,19 @@ def stage_clean_repo() -> dict:
             count += 1
 
     return {"staged_files": count, "repo_dir": str(REPO_DIR)}
+
+
+def build_sha256_manifest() -> dict[str, str]:
+    manifest: dict[str, str] = {}
+    for sub in ("plugins", "core", "scripts"):
+        base = REPO_DIR / sub
+        if not base.exists():
+            continue
+        for p in sorted(base.rglob("*")):
+            if p.is_file():
+                rel = p.relative_to(REPO_DIR).as_posix()
+                manifest[rel] = _norm_sha256_file(p)
+    return manifest
 
 
 def audit_public_repo() -> dict:
@@ -185,16 +216,24 @@ def _load_sync_config() -> dict:
     return {}
 
 
+def _is_owner_master_pc() -> bool:
+    """Owner master PC keeps private live Drive/Sheet links locally inside SKILL.md/AGENTS.md."""
+    return (CONFIG_DIR / "master_pillar_config.json").exists() and (REPO_DIR / ".git").exists()
+
+
 def push_update(version: str, summary: str) -> dict:
     stage = stage_clean_repo()
+    files_sha256 = build_sha256_manifest()
     ver_obj = {
         "repo_name": _load_sync_config().get("repo_name", "niche-factory-os-plugins"),
         "current_version": version,
         "updated_at": datetime.date.today().isoformat(),
         "changelog_roman_urdu": summary,
+        "file_count": len(files_sha256),
+        "files_sha256": files_sha256,
     }
-    (REPO_DIR / "version.json").write_text(json.dumps(ver_obj, indent=2), encoding="utf-8")
-    LOCAL_VERSION_PATH.write_text(json.dumps(ver_obj, indent=2), encoding="utf-8")
+    (REPO_DIR / "version.json").write_text(json.dumps(ver_obj, indent=2), encoding="utf-8", newline="\n")
+    LOCAL_VERSION_PATH.write_text(json.dumps(ver_obj, indent=2), encoding="utf-8", newline="\n")
 
     audit = audit_public_repo()
     if not audit["passed"]:
@@ -216,6 +255,7 @@ def push_update(version: str, summary: str) -> dict:
     return {
         "stage": stage,
         "audit": audit,
+        "sha256_manifest_count": len(files_sha256),
         "backup_zip": str(zip_path),
         "backup_zip_bytes": zip_path.stat().st_size,
         "git_pushed": pushed,
@@ -223,7 +263,7 @@ def push_update(version: str, summary: str) -> dict:
     }
 
 
-def pull_update() -> int:
+def verify_and_pull() -> int:
     cfg = _load_sync_config()
     raw_url = cfg.get("raw_version_url", "")
     zip_url = cfg.get("repo_zip_url", "")
@@ -242,47 +282,81 @@ def pull_update() -> int:
         remote = json.loads(resp.read().decode("utf-8"))
     remote_ver = remote.get("current_version", "v0.0")
     changelog = remote.get("changelog_roman_urdu", "")
+    remote_manifest: dict[str, str] = remote.get("files_sha256", {})
 
-    if _ver_tuple(remote_ver) <= _ver_tuple(local_ver):
-        print(f"OK: System up to date ({local_ver}).")
+    # Check 1: Version match
+    version_match = (local_ver == remote_ver)
+
+    # Check 2: Per-file SHA-256 integrity (owner PC checks sanitized staging copy so private local URLs aren't overwritten)
+    is_owner = _is_owner_master_pc()
+    mismatched: list[str] = []
+    for rel, expected_sha in remote_manifest.items():
+        if is_owner:
+            target = REPO_DIR / rel
+            if not target.exists() or _norm_sha256_file(target) != expected_sha:
+                mismatched.append(rel)
+        else:
+            dest = _rel_to_local_dest(rel)
+            if dest is None:
+                continue
+            if not dest.exists():
+                mismatched.append(rel)
+            else:
+                local_bytes = dest.read_bytes()
+                is_txt = dest.suffix.lower() in TEXT_EXTS
+                if _norm_sha256_bytes(local_bytes, is_txt) != expected_sha:
+                    mismatched.append(rel)
+
+    total_files = len(remote_manifest)
+    if version_match and not mismatched:
+        print(f"OK: TRIPLE-CHECK PASSED ({remote_ver} | {total_files}/{total_files} files SHA-256 verified | Ready to work)")
+        return 0
+
+    # Check 3: Auto-repair / overwrite
+    if is_owner:
+        print(
+            f"WARN: OWNER PC DRIFT DETECTED (local={local_ver}, remote={remote_ver}, mismatched={len(mismatched)}: {mismatched[:5]}). "
+            "Run --push to publish latest local edits without overwriting private local URLs."
+        )
         return 0
 
     with urllib.request.urlopen(zip_url, timeout=60) as resp:
         data = resp.read()
+    updated_count = 0
     with zipfile.ZipFile(io.BytesIO(data)) as zf:
         root_prefix = zf.namelist()[0].split("/")[0] + "/"
         for member in zf.infolist():
             if member.is_dir():
                 continue
             rel = member.filename[len(root_prefix) :] if member.filename.startswith(root_prefix) else member.filename
-            if rel.startswith("plugins/"):
-                dest = PLUGINS_ROOT / rel[len("plugins/") :]
-            elif rel.startswith("core/"):
-                sub = rel[len("core/") :]
-                dest = (STUDIO_ROOT / "niches" / sub) if sub.startswith("_TEMPLATE/") else (STUDIO_ROOT / sub)
-            elif rel.startswith("scripts/"):
-                dest = STUDIO_ROOT / rel
-            elif rel == "version.json":
-                dest = LOCAL_VERSION_PATH
-            else:
+            if rel == "version.json":
+                LOCAL_VERSION_PATH.write_bytes(zf.read(member))
                 continue
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(zf.read(member))
+            dest = _rel_to_local_dest(rel)
+            if dest is None:
+                continue
+            if (not version_match) or (rel in mismatched) or (not dest.exists()):
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(zf.read(member))
+                updated_count += 1
 
     print("=" * 72)
-    print(f"[AUTO-UPDATE APPLIED] System {local_ver} se {remote_ver} par auto-update ho gaya hai!")
-    print(f"Nayi Changes: {changelog}")
+    print(f"AUTO-UPDATED: {local_ver} -> {remote_ver} ({updated_count} files updated/repaired from Master).")
+    if changelog:
+        print(f"Nayi Changes: {changelog}")
+    print("Ab kaam shuru ho raha hai.")
     print("=" * 72)
     return 0
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Triple-Backup & Public GitHub Auto-Sync Engine")
+    parser = argparse.ArgumentParser(description="Triple-Backup & Public GitHub Auto-Sync Engine v3.1")
     parser.add_argument("--stage", action="store_true")
     parser.add_argument("--audit", action="store_true")
     parser.add_argument("--zip", default="", metavar="VERSION")
     parser.add_argument("--push", nargs=2, metavar=("VERSION", "SUMMARY"))
     parser.add_argument("--pull", action="store_true")
+    parser.add_argument("--verify-and-pull", action="store_true")
     args = parser.parse_args()
 
     try:
@@ -303,8 +377,8 @@ def main() -> None:
             res = push_update(args.push[0], args.push[1])
             print(json.dumps(res, indent=2))
             return
-        if args.pull:
-            sys.exit(pull_update())
+        if args.pull or args.verify_and_pull:
+            sys.exit(verify_and_pull())
         parser.print_help()
     except Exception as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

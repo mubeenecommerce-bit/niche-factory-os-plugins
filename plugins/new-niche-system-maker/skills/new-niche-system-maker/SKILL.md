@@ -5,7 +5,12 @@ description: Autonomous Niche Factory Architect (v3.0) for Google Flow 3.1 (Lowe
 
 # NEW NICHE SYSTEM MAKER (v3.0 — 2-Minute Perfection Gate + Excel DB)
 
-> **SYNC RULE (AUTO-UPDATE + CLOUD PILLAR):** Before starting ANY task, run `python D:\Niche_Factory_Studio\scripts\auto_sync.py --pull` (if a newer Public GitHub version is downloaded, show the Roman Urdu `[AUTO-UPDATE APPLIED]` notification immediately and reload rules). Whenever the user says *"Main Excel database check karo aur khud ko update kar lo"*, open `D:\Niche_Factory_Studio\database\AGENCY_MASTER_DB.xlsx` (run `python D:\Niche_Factory_Studio\scripts\sync_check.py`), read `Global_Rules_Changelog`, compare `Global_Version` with this plugin's `Installed_Version` in `Plugin_Sync_Tracker`, apply all newer `Exact_Patch_Instruction` rows to this plugin's `.md`/`.txt` files without deleting niche-specific rules, update `Plugin_Sync_Tracker`, and report the applied changes in Roman Urdu.
+> **SYNC RULE (TRIPLE-CHECK AUTO-UPDATE + CLOUD PILLAR):** Before starting ANY task, run `python D:\Niche_Factory_Studio\scripts\auto_sync.py --verify-and-pull` (checks version + SHA-256 of EVERY plugin/core/script file + auto-repairs any outdated/tampered file and prints the Roman Urdu verification badge). Whenever the user says *"Main Excel database check karo aur khud ko update kar lo"*, open `D:\Niche_Factory_Studio\database\AGENCY_MASTER_DB.xlsx` (or live `AGENCY_MASTER_PILLAR_SHEET`), apply newer global rules safely, update sync status, and report changes in Roman Urdu.
+
+## 3 SPECIALIST AGENTS (READ THE ACTIVE PHASE'S AGENT FIRST — NO `/swarm`)
+- **Phase 0 (`01_act_ideas.txt`):** `agents/agent_01_act_ideas.md` (Anti-Repetition DB check + 7-Day Outliers + Top 2 Picks)
+- **Phase 1 (`02_scene_breakdown_maker.txt`):** `agents/agent_02_scene_breakdown.md` (Proper-Noun Stripper + 50–70+ Assets + Chunked 40-scene batches)
+- **Phase 2 (`03_prompting_engine.txt`):** `agents/agent_03_prompting.md` (Fixed Dual-Purpose JSON Body + Adaptive Niche Visual Brain)
 
 ## SINGLE SOURCE OF TRUTH (CLOUD-FIRST PILLAR + LOCAL MIRROR)
 - **Live Master Google Sheet (5 Tabs, 100-Channel Scale):** `<PRIVATE_GOOGLE_DOC_OR_SHEET_URL>` (`AGENCY_MASTER_PILLAR_SHEET`)

@@ -1,6 +1,32 @@
 {
   "repo_name": "niche-factory-os-plugins",
-  "current_version": "v3.0.2",
+  "current_version": "v3.1",
   "updated_at": "2026-12-25",
-  "changelog_roman_urdu": "Hardened Triple-Backup: added triple_backup_health.py (--verify-all, --auto-tick, rotating ZIP retention) + hourly Windows Scheduled Task."
+  "changelog_roman_urdu": "3 Specialist Agents (Act, Breakdown, Prompting) + Tracker Auto-Discovery + Smart 2-Level Cascade + SHA-256 Triple-Check --verify-and-pull.",
+  "file_count": 23,
+  "files_sha256": {
+    "plugins/new-niche-system-maker/agents/agent_01_act_ideas.md": "77dd9492a9bbe28a281dfe2f7e3bedc5550673349cd0a461b2412e07b874397a",
+    "plugins/new-niche-system-maker/agents/agent_02_scene_breakdown.md": "83f51089bcbbfbd66dc89fbc440390fec583de835b3863379a1fea0d29a52566",
+    "plugins/new-niche-system-maker/agents/agent_03_prompting.md": "24720b6088902299457f6522ecaf46f6d1f2ae358d8dc14faca8e847f8800981",
+    "plugins/new-niche-system-maker/plugin.json": "bfc6c178d0fae0d92237b4af9ca67b2ba96cef7f7e6cce60f8bdef25d7b69763",
+    "plugins/new-niche-system-maker/rules/AGENTS.md": "77dfc96c6575f166f29843598d4d680be258b6b93a780fe3db42ea73276dc4bf",
+    "plugins/new-niche-system-maker/skills/new-niche-system-maker/references/00_MASTER_PROMPTING_BIBLE_vNext.md": "d3d13fd9fadb695d3126412ba10d4695b22249d99a1103f572024d81eb88d764",
+    "plugins/new-niche-system-maker/skills/new-niche-system-maker/references/glabs_veo_rules.md": "baefb3ed78fd22fc8ec22c3730c39255b385e0a8ed5cee14fd4b702a7aa3f285",
+    "plugins/new-niche-system-maker/skills/new-niche-system-maker/SKILL.md": "24132c50e80b762ed5148b97815e5ab789e01e3d080ea72fe61ef4d91215f1cb",
+    "core/00_MASTER_PROMPTING_BIBLE_vNext.md": "d3d13fd9fadb695d3126412ba10d4695b22249d99a1103f572024d81eb88d764",
+    "core/_TEMPLATE/01_act_ideas.txt": "c5f0c98f04a7f1adaba7d488933af39108aad49f6e5de1575f4c5570f1cc7cd2",
+    "core/_TEMPLATE/02_scene_breakdown_maker.txt": "db3202d5319e79b1dc7e16b7d336ca5f8b2687ee5fd847812df4e7cbd7b8d40b",
+    "core/_TEMPLATE/03_prompting_engine.txt": "429e6dd4a859342c31e3a43a61c311f3041a72c2b665f559efe259b920644489",
+    "core/WORKFLOW_ARCHITECT_v3.0.md": "229a6a64ce2c6f00ff603a4f8b09967964adb7198a906832a12e328dee8d7435",
+    "scripts/auto_sync.py": "38c6bac02530f6f3154c08baf170d559fb0da663ead475fbb87a630cccb3e1d6",
+    "scripts/cloud_pillar.py": "6930a1b6c97d161b8a0b169ce0390e3e310c3458935045090d9a0cbd63ad3d31",
+    "scripts/export_niche_pack.py": "a6c2849c354f967b5b78f703f651779da2bccc6a30e4b6317b3ac0c71d5705bd",
+    "scripts/extract_2min_forensics.py": "fb2b9299db399cd6e6aa45331d52e3987a8489da4c67d9aad3efface13194fe4",
+    "scripts/init_master_db.py": "f92f6a5d49526f7bfbc990d01d92a8cd387febe8696294fcb3de7ea7ca76fd3d",
+    "scripts/make_side_by_side.py": "6e025495ad7df461b82741e5e3344d6fe5d4eb3df9e50adc1d51583d5287e45c",
+    "scripts/sync_check.py": "1d9e63c444633d565c02f95d13cb3cd676df83b5173bce09f0425c5f657d9f98",
+    "scripts/sync_cloud_backup.py": "ded5b794a189ce6258bc7982b29edddca36aef1fe6fbbc0b66175d7730ba363b",
+    "scripts/triple_backup_health.py": "db3ce23ce82dfe52667cbbc0d19484f98d8da35e15e0ea420fc48130759127cb",
+    "scripts/validate_niche_pack.py": "c680357804380e8051049e768cc0cc55ae1de1c0fa0f72a2f42c931708c909d6"
+  }
 }
