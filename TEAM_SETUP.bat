@@ -27,8 +27,20 @@ if exist "%REPO_DIR%scripts" xcopy /E /I /Y "%REPO_DIR%scripts" "%TARGET_ROOT%\s
 echo [3/4] Installing plugins into %PLUGIN_DST% ...
 if exist "%REPO_DIR%plugins" xcopy /E /I /Y "%REPO_DIR%plugins" "%PLUGIN_DST%" >nul
 
-echo [4/4] Saving installed version metadata ...
+echo [4/4] Saving installed version metadata and Public GitHub sync config ...
 if exist "%REPO_DIR%version.json" copy /Y "%REPO_DIR%version.json" "%TARGET_ROOT%\version.json" >nul
+if not exist "%TARGET_ROOT%\config" mkdir "%TARGET_ROOT%\config"
+if not exist "%TARGET_ROOT%\config\sync_config.json" (
+    > "%TARGET_ROOT%\config\sync_config.json" (
+        echo {
+        echo   "repo_name": "niche-factory-os-plugins",
+        echo   "visibility": "public",
+        echo   "repo_url": "https://github.com/mubeenecommerce-bit/niche-factory-os-plugins",
+        echo   "raw_version_url": "https://raw.githubusercontent.com/mubeenecommerce-bit/niche-factory-os-plugins/main/version.json",
+        echo   "repo_zip_url": "https://github.com/mubeenecommerce-bit/niche-factory-os-plugins/archive/refs/heads/main.zip"
+        echo }
+    )
+)
 
 echo.
 echo [OPTIONAL] Adding Windows Login Auto-Sync check (runs auto_sync.py --pull)...
