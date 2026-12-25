@@ -1,0 +1,37 @@
+================================================================================
+FILE 2: 02_scene_breakdown_maker.txt  (PHASE 1 — MASTER STORY, ASSETS & BREAKDOWN)
+Target Depth: 30-40 Pages  |  PURE SCENE BREAKDOWN (ZERO PHASE 2 JSON)
+================================================================================
+
+PART 1: SYSTEM INSTRUCTIONS & G-LABS / VEO STUDIO RULES
+- Exact 30-Character Head Formula: <tag>: <dots> (dots = 28 - len(tag))
+- @tag Rules: lowercase, fixed zero-padded width (@chr001, @loc001, @prp001), zero prefix collisions.
+- Line Tags: l001..lN matching NAR_001..NAR_N and SC_001..SC_N.
+- Pure Separation: NO JSON blocks in Phase 1.
+
+PART 2: COMPETITOR TRANSCRIPT & HOOK FORENSICS
+- [Paste real verified first 2-min transcript excerpts from Step 1 here]
+- Beat-by-beat Hook Formula (0:00-0:30)
+- Retention Loop Mechanics & Open-Question Cadence
+- Anti-AI Humanize Writing Rules
+
+PART 3: NARRATION-FIRST FAST-CUT ENGINE (3-4s PACING)
+- ALWAYS write FULL standalone Narration Lines FIRST before Assets or Breakdown.
+- Pacing Math: 10 min = ~170-200 lines | 20 min = ~340-400 lines | 30 min = ~510-600 lines.
+- Anti-Padding Rule: Expand with real story beats/facts, never filler.
+
+PART 4: WORLD, PALETTE & 50-70+ ANTI-IP ASSET INDEX
+- World & Flow 3.1 Safe Palette Bible (matte midtones, 60-75% shadow balance, zero pure white bounce).
+- Silent Anti-IP Naming Protocol: ZERO real celebrity, comic, game, movie, or trademark names.
+- TAG COUNT: characters X (15-20+) | locations Y (20-25+) | props Z (15-25+) | total T (min 50-70+).
+- Format (2x2 Grid for chr/prp on warm muted cream; Empty Plate for loc):
+  chr001: ...................... [pure visual anatomy + outfit DNA, 2x2 grid, zero text]
+  loc001: ...................... [empty plate DNA, matte lighting, 16:9, zero text]
+  prp001: ...................... [object DNA, 2x2 grid, no hands holding it, zero text]
+
+PART 5: FAST-CUT 7-COLUMN SCENE BREAKDOWN TABLE
+| Scene & 3-4s Time | Exact VO Line | Asset @tags | Visual Action + Style ID | Camera + Render Priority (HERO-VID / STILL) + Handoff | Overlay/Post-Edit (CapCut) | Audio/SFX (Non-Vocal) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+
+PART 6: SILENT PRE-FLIGHT QA AUDIT & PHASE 2 HANDOFF MESSAGE
+- Verify NAR count == SC count, 100% tag parity, >=50-70 assets, zero IP names, zero JSON.

@@ -1,0 +1,61 @@
+# ==============================================================================
+# STRICT PUBLIC REPO SECURITY SHIELD (.gitignore)
+# ONLY clean plugins, core docs, templates, and Python scripts belong here.
+# ==============================================================================
+
+# Secrets, auth, and credentials
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+token*.json
+cookies*.json
+client_secret*.json
+*password*
+*secret*
+
+# Private agency configs, manifests, and databases
+config/
+master_pillar_config.json
+cloud_backup_manifest.json
+sync_config.json
+*.xlsx
+*.xls
+*.csv
+*.db
+*.sqlite*
+
+# Browser profiles and session data
+User Data/
+chrome_profile/
+browser_profile/
+browser_sandbox/
+
+# Media, frames, videos, and backups
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.mp3
+*.wav
+*.m4a
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.zip
+backups/
+test_2min/
+
+# Python / OS noise
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini

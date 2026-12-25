@@ -1,0 +1,26 @@
+================================================================================
+FILE 3: 03_prompting_engine.txt  (PHASE 2 — FLOW 3.1 DUAL-PURPOSE JSON ENGINE)
+Target Depth: 10-15 Pages  |  Battle-Tested From Verified 2-Minute Test
+================================================================================
+
+PART 1: PHASE 2 SYSTEM INSTRUCTIONS
+- Input: (1) Section C Scene Breakdown, (2) Section D Master Asset Index + DNA.
+- Output: ONE standalone Dual-Purpose JSON block per scene (visual_style FIRST).
+- Strict batching (5 scenes per batch) + exact 30-char file_prefix.
+
+PART 2: GOOGLE FLOW 3.1 LOWER-PRIORITY CALIBRATION BIBLE
+- Anti-Whitewash Shield: matte midtones, 60-75% shadow balance, muted contrast, warm cream/slate highlights, zero bloom/flare.
+- Anti-Tear Motion Lock: 1 simple physics-safe motion per clip; HERO-VID (20-30%) vs STILL (70-80%).
+- End-Frame Handoff: PREVIOUS_END_FRAME (continuous) vs CLEAN_SCENE_CUT (jump).
+- Silent Anti-IP Rule: Zero real/IP/celebrity names in tags, DNA, prompts, OR negative_prompt.
+- Zero Narration Bleed: Spoken VO strictly outside visual_prompt; dialogue=false, lip_sync=false.
+- Anti-UI / Anti-4-Grid Lock: Single unified frame statement + 'no UI elements, no 4-grid, no 2x2 grid' first in negative_prompt.
+
+PART 3: DUAL-PURPOSE JSON SCHEMA
+- Reference D:\Niche_Factory_Studio\00_MASTER_PROMPTING_BIBLE_vNext.md Section 2 verbatim.
+
+PART 4: CALIBRATED STYLE CATALOG & LENS MATRIX
+- [Locked NICHE-01..NICHE-XX style_lock strings verified during the 2-Minute Perfection Gate]
+
+PART 5: 5 GOLDEN WORKED JSON EXAMPLES + TROUBLESHOOTING + 15-POINT QA AUDIT
+- [Paste 5 winning JSON blocks directly from niches/<slug>/test_2min/prompts_2min.json]

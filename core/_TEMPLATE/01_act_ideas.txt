@@ -1,0 +1,37 @@
+================================================================================
+FILE 1: 01_act_ideas.txt  (PHASE 0 — WEEKLY IDEAS & COMPETITOR ENGINE TEMPLATE)
+Target Depth: 3-5 Pages  |  Channel: <CHANNEL_NAME>  |  Version: v3.0
+================================================================================
+
+1. CHANNEL IDENTITY & ALGORITHM RULES
+- Channel Name: <CHANNEL_NAME>
+- Visual Archetype: <STYLE_ARCHETYPE>
+- Target Runtime: 15-30 min (Fast-Cut 3-4s scenes = 300-500+ cuts)
+- Core CTR Triggers: [3 visual curiosity triggers]
+- Core Retention Triggers: [hook twist, open loops, pacing switch rules]
+
+2. COMPETITOR & MY CHANNEL LINKS
+- Competitor 1: <COMPETITOR_URL_1>
+- Competitor 2: <COMPETITOR_URL_2>
+- Competitor 3: <COMPETITOR_URL_3>
+- [MY_CHANNEL_LINK: TBD]
+
+3. 4-STEP WEEKLY AUDIT PIPELINE
+Step A: Scan last 7 days of competitor uploads for Velocity Outliers (>= 3x channel avg).
+Step B: Cross-check Evergreen Million-View Pillars (topics repeatable with fresh angle).
+Step C: Filter against Anti-IP / YPP / Originality safety rules.
+Step D: Select 5 Weekly Topics -> Rank Top 2 Million-View Priority Picks.
+
+4. WEEKLY OUTPUT TEMPLATE (COPY-PASTE READY)
+- Topic #1..#5:
+  * Title Options (3 curiosity-gap variants)
+  * Thumbnail Visual Concept (2-3 muted high-contrast elements, 0-3 bold words)
+  * 7-Line Story Summary
+  * Main Hooks (0:00-0:30 exact beat structure)
+  * Phase 1 Ready Intake Block:
+    [TOPIC]: ...
+    [RUNTIME_MIN]: 20
+    [PACE_SEC]: 3.5
+    [TARGET_SCENES]: ~340
+    [PALETTE_LOCK]: ...
+    [MIN_ASSET_INDEX]: 60
