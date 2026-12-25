@@ -49,6 +49,7 @@ SAFE_SCRIPT_NAMES = [
     "make_side_by_side.py",
     "sync_check.py",
     "sync_cloud_backup.py",
+    "triple_backup_health.py",
     "validate_niche_pack.py",
 ]
 

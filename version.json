@@ -1,6 +1,6 @@
 {
   "repo_name": "niche-factory-os-plugins",
-  "current_version": "v3.0.1",
+  "current_version": "v3.0.2",
   "updated_at": "2026-12-25",
-  "changelog_roman_urdu": "Added Zero-Prompt Auto-Update Rule #9 in AGENTS.md + TEAM_SETUP.bat auto-writes sync_config.json (ZIP extract karke sirf double-click)."
+  "changelog_roman_urdu": "Hardened Triple-Backup: added triple_backup_health.py (--verify-all, --auto-tick, rotating ZIP retention) + hourly Windows Scheduled Task."
 }
