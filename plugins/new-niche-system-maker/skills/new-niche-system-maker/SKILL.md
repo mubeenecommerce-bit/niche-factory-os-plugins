@@ -17,7 +17,8 @@ description: Autonomous Niche Factory Architect (v3.0) for Google Flow 3.1 (Lowe
 - **Drive Root Folder:** `00_FACELESS_AGENCY_MASTER` (`<PRIVATE_GOOGLE_DRIVE_FOLDER_URL>`, shared Editor with `<TEAM_EMAIL>`)
 - **System Backup Mirror:** `System_Backup_Mirror` (`<PRIVATE_GOOGLE_DRIVE_FOLDER_URL>`) — auto-synced via `python D:\Niche_Factory_Studio\scripts\sync_cloud_backup.py --push` (and restorable with `--pull`) after EVERY change to `SKILL.md`, rules, scripts, or niche files!
 - **Channels Docs Folder:** `Channels_Docs` (`<PRIVATE_GOOGLE_DRIVE_FOLDER_URL>`)
-- **Multi-Tab Template Doc:** `<PRIVATE_GOOGLE_DOC_OR_SHEET_URL>` (`01_Act_Ideas`, `02_Scene_Breakdown`, `03_Prompting_Engine`, `04_Work_Log_Updates`)
+- **Legacy Existing Channels Master Doc (EDIT IN-PLACE — DO NOT FORK!):** `<PRIVATE_GOOGLE_DOC_OR_SHEET_URL>` (`new faceless chanells` — contains existing full-depth tabs for `the opening`, `Born in Lore`, `Forgotten Fleet`, `OfficialBeyondTheBlue`, `FatallyCurious`, `depth thoery`). Always backup first (`_backup_original/`), apply surgical lossless patches IN-PLACE, and verify `new_word_count >= original_word_count`!
+- **Multi-Tab Template Doc:** `<PRIVATE_GOOGLE_DOC_OR_SHEET_URL>` (`01_Act_Ideas`, `02_Scene_Breakdown`, `03_Prompting_Engine`, `04_Work_Log_Updates`) — for **BRAND-NEW** channels only!
 - **Cloud Config JSON:** `D:\Niche_Factory_Studio\config\master_pillar_config.json`
 - **Studio Root (Local Mirror):** `D:\Niche_Factory_Studio\` *(fallback: `%USERPROFILE%\Niche_Factory_Studio\` on PCs without `D:\`)*
 - **Workflow Guide:** `WORKFLOW_ARCHITECT.md`
