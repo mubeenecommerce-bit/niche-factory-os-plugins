@@ -27,7 +27,13 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-STUDIO_ROOT = Path(r"D:\Niche_Factory_Studio")
+def _default_studio_root() -> Path:
+    if Path("D:\\").exists():
+        return Path(r"D:\Niche_Factory_Studio")
+    return Path.home() / "Niche_Factory_Studio"
+
+
+STUDIO_ROOT = _default_studio_root()
 REPO_DIR = STUDIO_ROOT / "github_sync_repo"
 BACKUPS_DIR = STUDIO_ROOT / "backups"
 CONFIG_DIR = STUDIO_ROOT / "config"
@@ -40,8 +46,8 @@ PLUGIN_NAMES = [
 ]
 
 CORE_FILES = [
-    "WORKFLOW_ARCHITECT_v3.0.md",
-    "00_MASTER_PROMPTING_BIBLE_vNext.md",
+    "WORKFLOW_ARCHITECT.md",
+    "MASTER_PROMPTING_BIBLE.md",
 ]
 
 SAFE_SCRIPT_NAMES = [

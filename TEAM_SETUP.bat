@@ -7,7 +7,11 @@ echo   NICHE FACTORY OS — 1-CLICK TEAM SETUP (ZERO GITHUB LOGIN REQUIRED)
 echo ============================================================================
 echo.
 
-set "TARGET_ROOT=D:\Niche_Factory_Studio"
+if exist "D:\" (
+    set "TARGET_ROOT=D:\Niche_Factory_Studio"
+) else (
+    set "TARGET_ROOT=%USERPROFILE%\Niche_Factory_Studio"
+)
 set "PLUGIN_DST=%USERPROFILE%\.gemini\config\plugins"
 set "REPO_DIR=%~dp0"
 
@@ -17,8 +21,8 @@ if not exist "%TARGET_ROOT%\niches\_TEMPLATE" mkdir "%TARGET_ROOT%\niches\_TEMPL
 if not exist "%PLUGIN_DST%" mkdir "%PLUGIN_DST%"
 
 echo [1/4] Installing core docs and templates into %TARGET_ROOT% ...
-if exist "%REPO_DIR%core\WORKFLOW_ARCHITECT_v3.0.md" copy /Y "%REPO_DIR%core\WORKFLOW_ARCHITECT_v3.0.md" "%TARGET_ROOT%\" >nul
-if exist "%REPO_DIR%core\00_MASTER_PROMPTING_BIBLE_vNext.md" copy /Y "%REPO_DIR%core\00_MASTER_PROMPTING_BIBLE_vNext.md" "%TARGET_ROOT%\" >nul
+if exist "%REPO_DIR%core\WORKFLOW_ARCHITECT.md" copy /Y "%REPO_DIR%core\WORKFLOW_ARCHITECT.md" "%TARGET_ROOT%\" >nul
+if exist "%REPO_DIR%core\MASTER_PROMPTING_BIBLE.md" copy /Y "%REPO_DIR%core\MASTER_PROMPTING_BIBLE.md" "%TARGET_ROOT%\" >nul
 if exist "%REPO_DIR%core\_TEMPLATE" xcopy /E /I /Y "%REPO_DIR%core\_TEMPLATE" "%TARGET_ROOT%\niches\_TEMPLATE" >nul
 
 echo [2/4] Installing Python scripts into %TARGET_ROOT%\scripts ...

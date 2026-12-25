@@ -1,10 +1,10 @@
 {
   "name": "new-niche-system-maker",
   "displayName": "New Niche System Maker",
-  "version": "3.0.0",
-  "description": "Autonomous Niche Factory for Google Flow 3.1 (Lower-Priority) & G-Labs / Veo Studio. Replicates and verifies the first 2 minutes (20-40 frames) side-by-side before exporting 01_act_ideas.txt, 02_scene_breakdown_maker.txt (30-40p), 03_prompting_engine.txt (10-15p), 3-in-1 .docx backup, and updating AGENCY_MASTER_DB.xlsx.",
+  "version": "3.2.0",
+  "description": "Autonomous Niche Factory for Google Flow 3.1 (Lower-Priority) & G-Labs / Veo Studio. 3 Specialist Agents, 2-min Flow checkpoint/resume gate, SHA-256 Triple-Check auto-sync, Cloud Sheet + 4-Tab Google Docs pillar.",
   "suggestedPrompts": [
-    "Follow WORKFLOW_ARCHITECT_v3.0.md to reverse-engineer this YouTube channel link and run the 2-minute Flow 3.1 verification test",
+    "Follow WORKFLOW_ARCHITECT.md to reverse-engineer this YouTube channel link and run the 2-minute Flow 3.1 verification test",
     "Main Excel database check karo aur khud ko update kar lo",
     "Validate my 2-minute assets and Dual-Purpose JSON prompts against Flow 3.1 Low-Priority and Anti-IP rules"
   ]

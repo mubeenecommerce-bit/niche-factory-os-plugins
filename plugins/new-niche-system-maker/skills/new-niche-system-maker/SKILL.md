@@ -19,12 +19,12 @@ description: Autonomous Niche Factory Architect (v3.0) for Google Flow 3.1 (Lowe
 - **Channels Docs Folder:** `Channels_Docs` (`<PRIVATE_GOOGLE_DRIVE_FOLDER_URL>`)
 - **Multi-Tab Template Doc:** `<PRIVATE_GOOGLE_DOC_OR_SHEET_URL>` (`01_Act_Ideas`, `02_Scene_Breakdown`, `03_Prompting_Engine`, `04_Work_Log_Updates`)
 - **Cloud Config JSON:** `D:\Niche_Factory_Studio\config\master_pillar_config.json`
-- **Studio Root (Local Mirror):** `D:\Niche_Factory_Studio\`
-- **Workflow Guide:** `D:\Niche_Factory_Studio\WORKFLOW_ARCHITECT_v3.0.md`
-- **Local Excel Mirror:** `D:\Niche_Factory_Studio\database\AGENCY_MASTER_DB.xlsx`
+- **Studio Root (Local Mirror):** `D:\Niche_Factory_Studio\` *(fallback: `%USERPROFILE%\Niche_Factory_Studio\` on PCs without `D:\`)*
+- **Workflow Guide:** `WORKFLOW_ARCHITECT.md`
+- **Local Excel Mirror:** `database\AGENCY_MASTER_DB.xlsx`
 - **Direct Sheet-to-Doc Edit Engine:** For any future edit on an existing channel, read `Master Doc Link` from `02_Channels_Master` in `AGENCY_MASTER_PILLAR_SHEET`, edit the exact Google Doc tab, log it in `04_Work_Log_Updates`, update `02_Channels_Master` (+ `04_Global_Changelog` if global), and mirror locally.
-- **Mandatory Pre-Flight References (read before designing any niche):**
-  1. `references/00_MASTER_PROMPTING_BIBLE_vNext.md` (Dual-Purpose JSON Schema + 6 Non-Negotiable Rules)
+- **Mandatory Pre-Flight References (read ONLY active phase files):**
+  1. `references/MASTER_PROMPTING_BIBLE.md` (Dual-Purpose JSON Schema + 6 Non-Negotiable Rules)
   2. `references/glabs_veo_rules.md` (Inherited exact G-Labs 30-char head & `@tag` collision rules)
 
 ## STRICT 6-STEP PIPELINE (ZERO SKIP)
@@ -44,8 +44,9 @@ description: Autonomous Niche Factory Architect (v3.0) for Google Flow 3.1 (Lowe
   `python D:\Niche_Factory_Studio\scripts\validate_niche_pack.py --prompts "...\prompts_2min.json" --assets "...\assets_2min.txt"`
   Fix every error before Step 3.
 
-### Step 3 — Autonomous Generation on Google Flow
+### Step 3 — Autonomous Generation on Google Flow (With Resume Checkpoint!)
 - Delegate to the `browser` subagent to open the user's pre-configured Google Flow browser session (NEVER ask for or store passwords; pause for manual login if needed).
+- Maintain **`test_2min/progress.json`** (`{"total_frames": N, "completed": ["01.png", ...], "failed": [], "last_frame": "01.png"}`). **Always check `progress.json` first and resume from the exact next missing frame** — never restart from Frame 1!
 - Generate Master Reference Sheets (`@chr001`, `@loc001`, `@prp001`) first, then all **20–40 test frames** saved to `niches\<slug>\test_2min\our_frames\`.
 - **Self-Correction Loop:** If any frame shows white-wash, 4-grid/2x2 leak, UI bars, deformed anatomy, or style mismatch vs `competitor_frames\`, patch the JSON and regenerate that frame until clean.
 
