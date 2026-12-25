@@ -88,6 +88,8 @@ Every scene prompt MUST be output as a standalone **JSON block** engineered so t
 ### Rule B: Flow 3.1 Lower-Priority Anti-Whitewash Shield
 - Bright/white scenes blow out on Flow 3.1 Low-Priority.
 - Anchor all highlights in **warm matte cream, muted parchment, or soft slate** — never pure `#FFFFFF` lighting. Keep `shadow_balance` at **60–75%** (or warm matte midtones for daytime/2D scenes).
+- **Small Bright-Surface Rule (Verified 12/15 Run):** Even tiny props like windows or pillows drift bright unless explicitly tinted — write `muted warm amber-taupe window panes`, `muted oat-tan pillow`, `muted slate-teal foam curls` instead of plain `window`, `pillow`, or `white foam`.
+- **Mode-Adaptive Realism Rule:** For Western comic/graphic-novel modes, add `mature American comic illustration style, NOT anime, NOT manga` to prevent clean-anime drift.
 - Ban: `harsh white light, overexposed highlights, blown whites, pure white background, bright bloom, lens flare`.
 
 ### Rule C: Anti-Tear Motion, Render Split & End-Frame Handoff

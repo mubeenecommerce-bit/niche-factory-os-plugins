@@ -24,7 +24,7 @@ MANIFEST_PATH = Path(r"D:\Niche_Factory_Studio\config\cloud_backup_manifest.json
 STUDIO_ROOT = Path(r"D:\Niche_Factory_Studio")
 PLUGIN_ROOT = Path(r"C:\Users\user\.gemini\config\plugins\new-niche-system-maker")
 
-SKIP_DIRS = {"__pycache__", ".git", "competitor_frames", "our_frames", "comparison", "github_sync_repo", "backups", "logs"}
+SKIP_DIRS = {"__pycache__", ".git", "competitor_frames", "our_frames", "comparison", "github_sync_repo", "backups", "logs", "_backup_original"}
 SKIP_EXTS = {".pyc", ".pyo", ".tmp", ".log", ".mp4", ".mov", ".mkv", ".wav", ".mp3"}
 SKIP_NAMES = {".env", "credentials.json", "token.json", "cloud_backup_manifest.json"}
 
