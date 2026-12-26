@@ -1,4 +1,4 @@
-# Niche System Maker v6.3 — Master Hub Rules (Pointer-Only)
+# Niche System Maker v6.5 — Master Hub Rules (Pointer-Only · Cloud-First)
 
 > Load **ONLY** the active skill/agent (`SKILL_01`, `SKILL_02A`, `SKILL_02B`, `SKILL_03`, `SKILL_04`, or `agents/00A..03`). Zero `/swarm` · Zero external APIs.
 
@@ -25,6 +25,7 @@
    - >=3 non-surface facts + modern bridge + >=20–25% zero-credit MG beats + 0 cross-channel Voice/Font/Palette/Music collisions (`>=90/100`).
 8. **Mandatory Automated Validation (`validate_niche_pack.py` & `validate_faceless.py` v6.3):**
    - Enforce Anti-Append Banner Blocker + Depth-Floor Checker (`--check-depth`) + `prompt_sanitizer.py` + Disk Clip Integrity Gate + Overlay Spell-Check Gate.
-9. **Unified 5-Plugin Auto-Sync & Triple Backup:**
-   - Run `python D:\Niche_Factory_Studio\scripts\sync_all_agency_plugins.py` after ANY channel/spec update.
-   - Cloud Master Sheet: `1CqRSfgjJKZuFkxsX_T6JqCGEDPTIrqm1heZFNgjbUbI` · Drive Root: `1YVX2G291NCDqMeKA_2_yF6KErM5hxZzY` · GitHub: `mubeenecommerce-bit/niche-factory-os-plugins` & `agency-tools`.
+9. **CLOUD-FIRST SINGLE SOURCE OF TRUTH & 5-PLUGIN AUTO-SYNC (PERMANENT LAW):**
+   - **ALWAYS READ & UPDATE ONLINE FIRST:** Before changing ANY channel/system, read **`AGENCY_MASTER_PILLAR_SHEET`** (`1CqRSfgjJKZuFkxsX_T6JqCGEDPTIrqm1heZFNgjbUbI`) and the channel's live **4-Tab Google Doc** (`01_Act_Ideas`=`t.0`, `02_Scene_Breakdown`=`t.41ll6l1zynrl`, `03_Prompting_Engine`=`t.rpwjiutolphh`, `04_Work_Log_Updates`=`t.nh31225kdhbr`).
+   - **Update Order (NEVER Local-Only!):** (1) Live Google Doc tabs via plain-text `gdocs mutate write --file <plain> --clear --tab <tid>` with retry loop (`cloud_first_sync.py` + `push_cloud_first.ps1`) → (2) Live `AGENCY_MASTER_PILLAR_SHEET` (`02_Channels_Master`, `04_Global_Changelog`, `05_Plugin_Sync_Status`, `07_Team_Change_Audit_Log`) → (3) Local `.txt`/`.json` + `sync_all_agency_plugins.py` (syncs Breakdown Maker, Prompting System, Prompting Maker, Video Editor Studio, YT Growth Strategist, `D:\Skills md design\`) → (4) In-place Drive `01_SHARING_LATEST/*_LATEST.zip` + GitHub `niche-factory-os-plugins` & `agency-tools`.
+   - **NEVER** finish a task claiming "Done" if only local `.md`/`.txt` files changed and live Google Docs/Sheet were skipped! Drive Root: `1YVX2G291NCDqMeKA_2_yF6KErM5hxZzY`.

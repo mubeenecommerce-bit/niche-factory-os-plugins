@@ -52,8 +52,16 @@ STAGE 6 — AUTOMATED PRE-FLIGHT VALIDATOR GATE (`validate_faceless.py` v6.2)
     [9] Spell-Check Gate + CSS safe-zone (`right: 56px; white-space: nowrap;`)
     [10] Pre-Edit Disk Clip Integrity Gate (0 missing hook clips `SC_001..SC_030`, >=98% total)
 
-STAGE 7 — UNIFIED 5-PLUGIN AUTO-SYNC + TRIPLE BACKUP
-  • Run `python D:\Niche_Factory_Studio\scripts\sync_all_agency_plugins.py`
-  • Syncs: Breakdown Maker, Prompting System, Prompting Maker, Video Editor Studio,
-    YT Growth Strategist, `D:\Skills md design\`, Local ZIP, GitHub, Google Drive!
+STAGE 7 — CLOUD-FIRST SYNC, 5-PLUGIN BRIDGE & ZERO-CLUTTER TRIPLE BACKUP (v6.5)
+  • **STEP 7A (ONLINE FIRST — MANDATORY):** Convert `.txt` packs to clean plain text via
+    `python D:\Niche_Factory_Studio\scripts\cloud_first_sync.py --channel <slug>` and push
+    to the channel's live **4-Tab Google Doc** (`t.0`, `t.41ll6l1zynrl`, `t.rpwjiutolphh`,
+    `t.nh31225kdhbr`) + **`AGENCY_MASTER_PILLAR_SHEET`** (`02_Channels_Master`,
+    `04_Global_Changelog`, `05_Plugin_Sync_Status`, `07_Team_Change_Audit_Log`).
+  • **STEP 7B (READ-BACK VERIFY):** Read back live Sheet rows & Doc tab headers to confirm.
+  • **STEP 7C (LOCAL + 5 PLUGINS):** Run `python D:\Niche_Factory_Studio\scripts\sync_all_agency_plugins.py`
+    (Breakdown Maker, Prompting System, Prompting Maker, Video Editor Studio,
+    YT Growth Strategist, `D:\Skills md design\`).
+  • **STEP 7D (TRIPLE BACKUP — ZERO CLUTTER):** Replace single `*_LATEST.zip` in-place
+    inside Drive `01_SHARING_LATEST/` and push clean repo to GitHub!
 ===============================================================================

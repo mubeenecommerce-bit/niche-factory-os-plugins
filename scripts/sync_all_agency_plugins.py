@@ -62,7 +62,7 @@ def _update_ve_presets_md(channels: list[dict[str, Any]], now_iso: str) -> None:
 
     lines = [
         V51_START,
-        f"\n## 4. v5.1 Unified Auto-Fetched Editing Fingerprints & Flow White-Dot Guards ({len(channels)} Channels · Synced `{now_iso[:10]}`)",
+        f"\n## 4. v6.5 Unified Auto-Fetched Editing Fingerprints & Flow White-Dot Guards ({len(channels)} Channels · Synced `{now_iso[:10]}`)",
         "> **AUTO-GENERATED** by `sync_all_agency_plugins.py` from `D:\\Niche_Factory_Studio\\niches\\<slug>\\EDIT_BLUEPRINT.json`. Do NOT edit manually — update `EDIT_BLUEPRINT.json` and re-sync!\n",
         "| ID | Channel | Hook/Body ASL | Tail Trim | Grain | Font Pair | Chart/HUD Theme | Music Bed | YPP Score | Hash |",
         "| :--- | :--- | :---: | :---: | :---: | :--- | :--- | :--- | :---: | :---: |",
@@ -252,7 +252,7 @@ def run_sync(strict: bool = True) -> dict[str, Any]:
 
     # 5. Update Linked DB Status badge for FSBM GUI + mirror key plugins to D:\Skills md design\
     _write_json(FSBM_ROOT / "workspace" / "linked_db_status.json", {
-        "version": "5.1.0",
+        "version": "6.5.0",
         "synced_at": now_iso,
         "total_channels": len(channels),
         "collision_free": audit["passed"],
@@ -278,7 +278,7 @@ def run_sync(strict: bool = True) -> dict[str, Any]:
 
     return {
         "synced": True,
-        "version": "6.2.0",
+        "version": "6.5.0",
         "total_channels": len(channels),
         "auto_added_in_fsbm_dropdown": auto_added,
         "collision_free": audit["passed"],

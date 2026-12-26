@@ -1,11 +1,11 @@
 ---
 name: new-niche-system-maker
-description: Master Hub Plugin v6.3 — Mandatory Depth Floors (Act 3-4p / Breakdown 20-30p / Prompting 10-12p), Clean In-Place Refactor Law (Zero Append-Only Override Banners), 4-Skill Low-Priority Flow Architecture, 95% Calibration Mirror Pass & 90/10 Brand Swap, 15-vs-15 Perfection Lab, Motion Graphics Flow↔Editor Bridge, and Unified 5-Plugin Auto-Sync.
+description: Master Hub Plugin v6.5 — Cloud-First (Multi-Tab Google Docs + Master Google Sheet FIRST), Mandatory Depth Floors (Act 3-4p / Breakdown 20-30p / Prompting 10-12p), Clean In-Place Refactor Law, 4-Skill Low-Priority Flow OS, 95% Mirror & 90/10 Brand Swap, and Unified 5-Plugin Auto-Sync.
 ---
 
-# NICHE SYSTEM MAKER (v6.2 — MASTER HUB + 90/10 MIRROR + FLOW LOW-PRIORITY + YPP SHIELD)
+# NICHE SYSTEM MAKER (v6.5 — CLOUD-FIRST MASTER HUB · 90/10 MIRROR · LOW-PRIORITY FLOW · YPP SHIELD)
 
-> **SYNC RULE:** Run `python D:\Niche_Factory_Studio\scripts\auto_sync.py --verify-and-pull` at session start. Keep `AGENCY_MASTER_PILLAR_SHEET` (`1CqRSfgjJKZuFkxsX_T6JqCGEDPTIrqm1heZFNgjbUbI`) and `D:\Niche_Factory_Studio\niches\<slug>\CHANNEL_MASTER_SPEC.json` as the single source of truth.
+> **MANDATORY CLOUD-FIRST RULE:** Read **`AGENCY_MASTER_PILLAR_SHEET`** (`1CqRSfgjJKZuFkxsX_T6JqCGEDPTIrqm1heZFNgjbUbI`) and the channel's live **Multi-Tab Google Doc** **FIRST** before making ANY edit. Update order: (1) Live Google Doc tabs via `cloud_first_sync.py` + `push_cloud_first.ps1` (`--clear --tab`) → (2) Live Master Google Sheet → (3) Local `.txt`/`.json` + `sync_all_agency_plugins.py` → (4) Drive `01_SHARING_LATEST/*_LATEST.zip` + GitHub. Run `python D:\Niche_Factory_Studio\scripts\auto_sync.py --verify-and-pull` at session start.
 
 ## v6.2 CORE 4-SKILL ARCHITECTURE (MANDATORY FOR ALL NEW & OLD CHANNELS!)
 1. **Skill 01 — Flow Low-Priority Architect:** `skills/SKILL_01_FLOW_LOW_PRIORITY_ARCHITECT.md` (`FLOW_STRATEGY_LOCK.json`, Archetypes A..F, Hybrid Core Asset Bank >=24–30+, atmospheric white-dot mask, 1-Clip→2-Cut, FFmpeg polish)
