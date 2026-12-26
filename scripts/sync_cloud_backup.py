@@ -24,7 +24,21 @@ MANIFEST_PATH = Path(r"D:\Niche_Factory_Studio\config\cloud_backup_manifest.json
 STUDIO_ROOT = Path(r"D:\Niche_Factory_Studio")
 PLUGIN_ROOT = Path(r"C:\Users\user\.gemini\config\plugins\new-niche-system-maker")
 
-SKIP_DIRS = {"__pycache__", ".git", "competitor_frames", "our_frames", "comparison", "github_sync_repo", "backups", "logs", "_backup_original"}
+SKIP_DIRS = {
+    "__pycache__",
+    ".git",
+    "competitor_frames",
+    "our_frames",
+    "comparison",
+    "ref_forensics_5min",
+    "test_2min",
+    "flow_tests",
+    "github_sync_repo",
+    "backups",
+    "logs",
+    "_backup_original",
+    "_archive_legacy",
+}
 SKIP_EXTS = {".pyc", ".pyo", ".tmp", ".log", ".mp4", ".mov", ".mkv", ".wav", ".mp3"}
 SKIP_NAMES = {".env", "credentials.json", "token.json", "cloud_backup_manifest.json"}
 
@@ -44,7 +58,7 @@ def _load_manifest() -> dict:
     return {
         "schema_version": "1.0",
         "backup_root_folder_id": cfg["google_drive"].get("system_backup_mirror_id", ""),
-        "shared_editor_email": cfg["google_drive"].get("shared_editor_email", "<TEAM_EMAIL>"),
+        "shared_editor_email": cfg["google_drive"].get("shared_editor_email", "arslanautomation9293@gmail.com"),
         "folders": {},
         "files": {},
         "last_push_utc": "",

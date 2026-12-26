@@ -313,7 +313,29 @@ def validate_niche_dir(niche_dir: Path, check_depth: bool = False) -> dict[str, 
         except Exception:
             pass
 
-    return {"passed": len(errors) == 0, "validator_version": "6.3.0", "errors": errors, "warnings": warnings, "stats": {"dir": str(niche_dir), "depth_report": depth_report}}
+    fsl_p = niche_dir / "FLOW_STRATEGY_LOCK.json"
+    style_comp = ""
+    if fsl_p.exists():
+        try:
+            fsl = json.loads(fsl_p.read_text(encoding="utf-8-sig"))
+            style_comp = str(fsl.get("style_complexity") or "").strip().lower()
+            if not style_comp:
+                errors.append("FLOW_STRATEGY_LOCK.json missing required 'style_complexity' lock (activates v6.2 Buzzword Blocker).")
+        except Exception as exc:
+            errors.append(f"FLOW_STRATEGY_LOCK.json invalid JSON: {exc}")
+
+    # Auto-check active prompt lock inside CHANNEL_MASTER_SPEC.json against v6.2 Buzzword Blocker
+    spec_p = niche_dir / "CHANNEL_MASTER_SPEC.json"
+    if spec_p.exists() and style_comp:
+        try:
+            sp = json.loads(spec_p.read_text(encoding="utf-8-sig"))
+            m_lock = str(sp.get("prompting_rules", {}).get("master_flow_style_lock", ""))
+            for bz in ps.check_medium_lock_buzzwords(m_lock, style_comp):
+                errors.append(f"CHANNEL_MASTER_SPEC.json master_flow_style_lock: {bz}")
+        except Exception:
+            pass
+
+    return {"passed": len(errors) == 0, "validator_version": "6.3.0", "errors": errors, "warnings": warnings, "stats": {"dir": str(niche_dir), "style_complexity": style_comp, "depth_report": depth_report}}
 
 
 def main() -> None:
@@ -346,7 +368,7 @@ def main() -> None:
         print("ERROR: Specify --assets, --prompts, or --dir.", file=sys.stderr)
         sys.exit(2)
 
-    print(json.dumps({"passed": all_passed, "validator_version": "6.2.0", "results": results}, indent=2))
+    print(json.dumps({"passed": all_passed, "validator_version": "6.3.0", "results": results}, indent=2))
     sys.exit(0 if all_passed else 1)
 
 

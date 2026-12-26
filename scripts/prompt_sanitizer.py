@@ -45,10 +45,10 @@ SHEET_LABEL_PATTERNS = [
 
 # Born in Lore W3 8-second pitch-black silhouette glitch patterns
 SILHOUETTE_ENDBEAT_PATTERNS = [
-    r"\bturns?\s+(?:into\s+)?(?:a\s+)?(?:dark\s+|pitch[\s\-]?)?(?:black|silhouette)\b",
+    r"\b(?:turn(?:s|ing)?|morph(?:s|ing)?|transform(?:s|ing)?)\s+(?:into\s+)?(?:a\s+)?(?:dark\s+|pitch[\s\-]?)?(?:black|silhouette)\b",
     r"\bshadow\s+cutout\b",
     r"\bmystery\s+blackout\b",
-    r"\bfades?\s+to\s+black\b",
+    r"\bfad(?:e|es|ing)\s+to\s+black\b",
     r"\bblack\s+silhouette\s+(?:ending|end[\s\-]?beat|fade|blob)\b",
     r"\bsilhouette\s+end[\s\-]?beat\b",
 ]
