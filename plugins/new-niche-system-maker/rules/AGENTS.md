@@ -1,17 +1,23 @@
-# New Niche System Maker — Lightweight Rules (Pointer-Only)
+# Niche System Maker v6.2 — Master Hub Rules (Pointer-Only)
 
-> Load **ONLY 1** specialist agent file per phase (`agents/agent_01_*` | `agent_02_*` | `agent_03_*`) to keep context sharp during 40-scene batches.
+> Load **ONLY** the active skill/agent (`SKILL_01`, `SKILL_02A`, `SKILL_02B`, `SKILL_03`, `SKILL_04`, or `agents/00A..03`). Zero `/swarm` · Zero external APIs.
 
-1. **Language:** Chat in **Roman Urdu**; write `.txt` systems, JSON prompts, and DB entries in **Technical English**.
-2. **Engine:** Sequential in-chat only. **Zero `/swarm` · Zero external APIs.**
-3. **2-Min Flow Gate (HARD STOP):** Never write final 3 `.txt` files until 20–40 Flow frames pass side-by-side check + user says **`DONE` / `VERIFIED`**. Always resume from `test_2min/progress.json` if interrupted.
-4. **Flow Account Safety:** Use the persistent signed-in Flow session (`browser` subagent). Never store/ask passwords.
-5. **Flow 3.1 Shield:** Matte midtones, 60–75% shadow balance, zero pure-white bounce/bloom/flare; 1 simple motion + `HERO-VID` (20–30%) / `STILL` (70–80%) + End-Frame Handoff + Anti-UI/4-Grid lock. See `references/MASTER_PROMPTING_BIBLE.md`.
-6. **Silent Anti-IP & Hygiene:** Strip 100% of real/IP/brand names everywhere (including `negative_prompt`). Use coded `@chr001`/`@loc001`/`@prp001` with G-Labs 30-char head (`references/glabs_veo_rules.md`). Zero narration bleed (`dialogue: false`, `lip_sync: false`).
-7. **Cloud Pillar & Cascade:** Live `AGENCY_MASTER_PILLAR_SHEET` (`<PRIVATE_DRIVE_ID>`) + 4-Tab Channel Docs (`Channels_Docs`) are primary; local `.xlsx`/`.docx` are mirrors. Classify every fix before editing: **(A) Channel-Specific** vs **(B) Global Agency Fix** (confirm before global `--push`).
-8. **Auto Dual-Backup & Auto-Discovery:** Mirror edits to Drive `System_Backup_Mirror` (`sync_cloud_backup.py`) shared Editor with `<TEAM_EMAIL>`. Cross-match local `niches/` & Drive vs Master Sheet at session start.
-9. **Zero-Prompt Auto-Update:** On task start or *"update"* / *"sync"*, run `python <STUDIO_ROOT>\scripts\auto_sync.py --verify-and-pull` (SHA-256 check). On *"push update"*, run `--push "<ver>" "<summary>"`.
-10. **Edit Existing In-Place (NEVER Fork Duplicate Docs!):** For existing channels (`The Opening`, `Born in Lore`, `Forgotten Fleet`, `Beyond The Blue`, `Fatally Curious`, `Depth Theory`), ALWAYS check & edit their **existing tabs inside `new faceless chanells` (`<PRIVATE_DRIVE_ID>`)** — NEVER create a brand-new duplicate Google Doc unless the user explicitly asks to create a new channel!
-11. **Clean Integrated Rewrite + Fixed Depth Targets (NO Shortening, NO Messy Append-Blobs!):** You **MAY** cleanly rewrite, refactor, and reorganize existing systems **in-place** so rules never contradict each other and files read like a crisp, cohesive, tested pro blueprint — **never** dump messy append-only patches when a section needs updating! **Fixed Depth Floors (HARD LAW):** `02_scene_breakdown` = **30–40 pages** (`>= original word count`), `03_prompting_engine` = **10–15 pages** (`>= original word count`). Keep every proven guide, beat map, FX table, and worked example — always back up to `_backup_original/` first, bake **only battle-tested fixes** directly into the right sections, and verify word count after editing!
-12. **Unified Agency Tools Auto-Sync & Importance Gate (`D:\Agency_Tools\scripts\agency_sync.py`):** Single Hub Repo: `https://github.com/mubeenecommerce-bit/agency-tools` (`01_Niche_Factory_OS/`, `02_Video_Editor_OS/`, `00_SHARED_SYNC/`). Ignore trivial/local files. Whenever an **important System Brain fix** is made (`.py`, `SKILL.md`, `AGENTS.md`, `MASTER_PROMPTING_BIBLE`, `WORKFLOW_ARCHITECT`, `agent_0*`), ask ONE quick confirmation in Roman Urdu: *"🔔 Important fix detect hui hai ([files]). Kya main isay `agency-tools` GitHub + Google Drive + Master Sheet par auto-sync kar doon?"* On approval run `python D:\Agency_Tools\scripts\agency_sync.py --push niche_factory "<ver>" "<summary>" --author "<name>"` (auto `git pull --rebase`, GitHub + Drive `01_SHARING_LATEST` in-place + Sheet Tab 06/04!). On startup run `--verify-and-pull`.
-13. **Permanent Auto-Link Bridge → Faceless Scene Breakdown Maker (HARD LAW):** Niche System Maker and **Faceless Scene Breakdown Maker** (`faceless-agency-studio`) are permanently linked! Whenever ANY existing channel is updated OR a brand-new channel passes the 2-Min Verification Gate, ALWAYS run **`python D:\Niche_Factory_Studio\scripts\sync_to_faceless_maker.py`** (`export_niche_pack.py` also triggers it automatically!) so the channel's latest breakdown/research files, `workspace/custom_channels.json` GUI dropdown, `workspace/linked_db_status.json`, and `D:\Skills md design\faceless-agency-studio\` mirror stay 100% updated!
+1. **Language Split:** Chat in **Roman Urdu**; write `.txt` systems, JSON specs/prompts, and DB entries in **Technical English**.
+2. **v6.2 90% Visual Mirror + 10% Brand Swap Law (NO Over-Smart Style Drift!):**
+   - Run **Literal 95% Calibration Mirror Pass** on 3 frames from `REF_01..REF_15` FIRST before creating brand variants.
+   - NEVER inject `volumetric`, `3D`, `photoreal`, `unreal`, `octane`, `hyper-detailed`, `oil painting`, or `cinematic lighting` on `simple_2d`/`flat_vector`/`sticky` channels!
+   - Lock Top 2–3 in-style micro-variants (`STYLE_VARIANTS_LOCK.json`), rotate Worlds/Locations every video, pass `15-vs-15` `SAME_STUDIO_CHECK >= 90%`.
+3. **Low-Priority Google Flow Hardware Shield (`SKILL_01`):**
+   - 0% AI text/arrows/bubbles/UI. Mandatory atmospheric masking + `1.5–2.5%` film grain + tail-trim (`-1.0s` / `-1.8s` rescue) + `1-Clip → 2-Cut Split` (`1.0x` + `1.28x`).
+   - Hybrid Core Asset Bank (`>=24–28+` sheets — **0 legacy `4+4+4` caps!**). NO `@prp*` on `WIDE`/`AERIAL`/`ESTABLISHING` shots. Clean borderless sheets only!
+4. **Motion Graphics Flow ↔ Editor Bridge (`SKILL_02B`):**
+   - Split Flow Base Plates (negative space, blank surfaces, zero text) vs **10 Zero-Credit HTML/SVG Editor Templates** (`ARCHIVAL_POLAROID`, `MAP_ROUTE`, `TIME_STAMP_BADGE`, `SHOCK_STAMP`, `DEPTH_BADGE_SAFE` `right: 56px; white-space: nowrap;`, `DARK_SLATE_DIAGRAM`, `VHS_REWIND_STING`, `COMIC_BUBBLE`, `HIGHLIGHTED_RESEARCH_PDF`, `FLOATING_SCRIM_TEXT`).
+5. **YPP Anti-Repetition & Value Shield (`SKILL_03` + `00A`):**
+   - Maintain `EPISODE_HISTORY_LOG.json` (never repeat `MODE_A/B/C/D` or Hook `H1..H6` consecutively).
+   - >=3 non-surface facts + modern bridge + >=20–25% zero-credit MG beats + 0 cross-channel Voice/Font/Palette/Music collisions (`>=90/100`).
+   - Block silent no-VO slop (unless Hybrid Spec Commentary) and AI medical/finance/legal experts.
+6. **Mandatory Automated Validation (`validate_niche_pack.py` & `validate_faceless.py` v6.2):**
+   - Always pass `prompt_sanitizer.py` + Disk Clip Integrity Gate (`SC_001..SC_030` hook + >=98% total) + Overlay Spell-Check Gate before rendering.
+7. **Unified 5-Plugin Auto-Sync & Triple Backup:**
+   - Run `python D:\Niche_Factory_Studio\scripts\sync_all_agency_plugins.py` after ANY channel/spec update.
+   - Cloud Master Sheet: `1CqRSfgjJKZuFkxsX_T6JqCGEDPTIrqm1heZFNgjbUbI` · Drive Root: `1YVX2G291NCDqMeKA_2_yF6KErM5hxZzY` · GitHub: `mubeenecommerce-bit/niche-factory-os-plugins` & `agency-tools`.

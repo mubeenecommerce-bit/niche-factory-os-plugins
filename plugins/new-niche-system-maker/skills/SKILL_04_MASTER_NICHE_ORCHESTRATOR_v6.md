@@ -1,0 +1,52 @@
+===============================================================================
+🧠 SKILL 04: NICHE SYSTEM MAKER — MASTER ORCHESTRATOR (v6.2)
+   SINGLE SOURCE OF TRUTH HUB FOR ALL NEW NICHES & OLD CHANNELS (CH_001..CH_016+)
+===============================================================================
+
+Every channel (new or existing) passes through this mandatory 7-Stage Pipeline:
+
+STAGE 1 — COMPETITOR & 15 OPENING FRAMES FORENSIC AUDIT (`SKILL_02A`)
+  • Extract `REF_01..REF_15` (0:00–1:30). Inspect exact medium, world design,
+    character anatomy/clothes, luma/saturation, ASL, and motion graphics.
+
+STAGE 2 — LOW-PRIORITY FLOW STRATEGY LOCK (`SKILL_01`)
+  • Output `FLOW_STRATEGY_LOCK.json` (Archetype A..F, Hybrid Core Asset Bank
+    >=24–30+ sheets, atmospheric white-dot mask, 25% zero-credit MG ratio,
+    per-channel FFmpeg polish preset).
+
+STAGE 3 — 95% CALIBRATION MIRROR → 90/10 IN-STYLE MICRO-VARIANT LAB (`SKILL_02A` v6.2)
+  • Run Literal 95% Mirror Calibration Pass on 3 ref frames FIRST (zero buzzwords!).
+  • Once SAME-STUDIO >= 95%, test 4–5 subtle in-style micro-variants (90% immutable
+    engine + 10% safe outfit/polish/brand swap).
+  • Lock Top 2–3 winners (`STYLE_VARIANTS_LOCK.json`) + full Library
+    (`ASSET_LIBRARY_SPEC.json`, Core Bank + Episode Pack >= 24–28+).
+  • Pass **15-vs-15 Perfection Loop** (`SAME_STUDIO_CHECK >= 90%`, `BRAND = 100%`)
+    + **5-Beat Motion Graphics Preview Gate** (`SKILL_02B`, `MOTION_DESIGN_BLUEPRINT.json`).
+
+STAGE 4 — CHANNEL SIGNATURE IDENTITY & COLLISION SHIELD (`CHANNEL_IDENTITY.json`)
+  • Lock Named Host, exclusive Voice Slot, Font Pair, 3-Hex Palette, Music Bed.
+  • 0 cross-channel collisions verified across `CH_001..CH_016+`!
+
+STAGE 5 — YPP STORY, ACT & SCENE BREAKDOWN PACK (`SKILL_03`)
+  • Maintain `EPISODE_HISTORY_LOG.json` (rotating `MODE_A/B/C/D` & `H1..H6`).
+  • Build `01_act_ideas.txt`, `02_scene_breakdown_maker.txt`, `03_prompting_engine.txt`,
+    `EDIT_BLUEPRINT.json`, `MOTION_DESIGN_BLUEPRINT.json`, `CHANNEL_MASTER_SPEC.json`.
+
+STAGE 6 — AUTOMATED PRE-FLIGHT VALIDATOR GATE (`validate_faceless.py` v6.2)
+  • All 10 Hard Gates must PASS (0 errors, YPP score >= 90/100):
+    [1] All v6.2 spec JSON files present
+    [2] 0 cross-channel Voice/Font/Palette/Music collisions
+    [3] Medium Lock + v6.2 Buzzword Blocker (`simple_2d`/`flat_vector`/`sticky`)
+    [4] Calibration Mirror + Style-Lab record logged
+    [5] Asset floor >= 24–28+ (0 legacy 4+4+4 caps) + clean borderless sheets
+    [6] 0 meta-tokens (`POST-EDIT`, `TELEMETRY`, `EDIT-ONLY`), 0 silhouette end-beats
+    [7] 0 `@prp*` on wide/aerial/establishing shots
+    [8] Structure Rotation + >=20% Zero-Credit MG/Research beats
+    [9] Spell-Check Gate + CSS safe-zone (`right: 56px; white-space: nowrap;`)
+    [10] Pre-Edit Disk Clip Integrity Gate (0 missing hook clips `SC_001..SC_030`, >=98% total)
+
+STAGE 7 — UNIFIED 5-PLUGIN AUTO-SYNC + TRIPLE BACKUP
+  • Run `python D:\Niche_Factory_Studio\scripts\sync_all_agency_plugins.py`
+  • Syncs: Breakdown Maker, Prompting System, Prompting Maker, Video Editor Studio,
+    YT Growth Strategist, `D:\Skills md design\`, Local ZIP, GitHub, Google Drive!
+===============================================================================

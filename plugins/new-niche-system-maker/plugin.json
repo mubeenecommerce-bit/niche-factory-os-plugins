@@ -1,11 +1,12 @@
 {
   "name": "new-niche-system-maker",
-  "displayName": "New Niche System Maker",
-  "version": "4.0.0",
-  "description": "Autonomous Niche Factory for Google Flow 3.1 (Lower-Priority) & G-Labs / Veo Studio. 3 Specialist Agents, 2-min Flow checkpoint/resume gate, SHA-256 Triple-Check auto-sync, Cloud Sheet + 4-Tab Google Docs pillar.",
+  "displayName": "Niche System Maker",
+  "version": "6.2.0",
+  "icon": "assets/niche_system_maker_icon.png",
+  "description": "Master Hub Plugin v5.1 — Unified Auto-Fetch Architecture, Mandatory Agent 00A YPP Uniqueness & Value Shield (2026–2027), Agent 00B Reference-Video Edit DNA Extractor (EDIT_BLUEPRINT.json for Video Editor Studio), Single-Source CHANNEL_MASTER_SPEC.json, and 5-Plugin Auto-Sync Bridge.",
   "suggestedPrompts": [
-    "Follow WORKFLOW_ARCHITECT.md to reverse-engineer this YouTube channel link and run the 2-minute Flow 3.1 verification test",
-    "Main Excel database check karo aur khud ko update kar lo",
-    "Validate my 2-minute assets and Dual-Purpose JSON prompts against Flow 3.1 Low-Priority and Anti-IP rules"
+    "Open Niche System Maker v5.1 GUI to analyze a new competitor link or upgrade an existing channel (CH_001–CH_016).",
+    "Run Agent 00A (YPP Shield) + Agent 00B (Reference Edit DNA) on my reference video and auto-sync all 5 plugins.",
+    "Run agency_channel_loader.py --audit-collisions and verify 16/16 channels pass v5.1 with 0 overlaps."
   ]
 }

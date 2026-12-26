@@ -1,4 +1,4 @@
-"""Zero-API QA Validator for Niche Factory packs (30-char head, Anti-IP, Flow 3.1, Dual-Purpose JSON)."""
+"""Zero-API QA Validator v6.2 for Niche Factory packs (30-char head, Anti-IP, Flow 3.1, Sanitizer, Medium-Lock Buzzword Blocker, Asset Floors, Spell-Check)."""
 
 from __future__ import annotations
 
@@ -8,6 +8,12 @@ import re
 import sys
 from pathlib import Path
 from typing import Any
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import prompt_sanitizer as ps  # noqa: E402
 
 REQUIRED_JSON_KEYS = [
     "scene_meta",
@@ -22,7 +28,21 @@ REQUIRED_JSON_KEYS = [
     "negative_prompt",
 ]
 
-# Common trademarked/franchise/IP words that must NEVER appear inside asset tags, DNA, or prompts
+REQUIRED_V62_FILES = [
+    "01_act_ideas.txt",
+    "02_scene_breakdown_maker.txt",
+    "03_prompting_engine.txt",
+    "CHANNEL_IDENTITY.json",
+    "EDIT_BLUEPRINT.json",
+    "CHANNEL_MASTER_SPEC.json",
+    "FLOW_STRATEGY_LOCK.json",
+    "VISUAL_FORENSIC_DOSSIER.json",
+    "STYLE_VARIANTS_LOCK.json",
+    "ASSET_LIBRARY_SPEC.json",
+    "MOTION_DESIGN_BLUEPRINT.json",
+    "EPISODE_HISTORY_LOG.json",
+]
+
 IP_BLOCKLIST_PATTERNS = [
     r"\biron\s*man\b",
     r"\btony\s*stark\b",
@@ -53,53 +73,16 @@ WHITEWASH_TERMS = [
     "blinding white",
 ]
 
-# v4.0 Visual Audit (26 videos / 4,680 frames) — banned meta-tokens that AI paints literally on screen
-META_TOKEN_PATTERNS = [
-    r"\bpost[\s\-_]?edit\b",
-    r"\bedit[\s\-_]?only\b",
-    r"\boverlay\b",
-    r"\blower[\s\-_]?third\b",
-    r"\btelemetry\b",
-    r"\bprp\s*news\b",
-    r"\bthree[\s\-_]?quarter\s+view\b",
-    r"\bmacro\s+detail\b",
-]
-
-# v4.0 Born in Lore W3 8-second pitch-black silhouette end-beat bug
-SILHOUETTE_ENDBEAT_PATTERNS = [
-    r"turns?\s+into\s+(?:a\s+)?dark\s+silhouette",
-    r"shadow\s+cutout",
-    r"mystery\s+blackout",
-    r"fades?\s+to\s+black",
-    r"black\s+silhouette\s+(?:ending|end[\s\-]?beat|fade)",
-]
-
-# v4.0 The Opening W3_V1 margin film-counter ("1000-34/35/38") & baked arrow leaks
-ARTIFACT_LEAK_PATTERNS = [
-    r"\bfilm\s+border\b",
-    r"\bsprocket\s+holes?\b",
-    r"\bframe\s+numbers?\b",
-    r"\b(?:red|curved)\s+(?:hand[\s\-]?drawn\s+)?(?:pointer\s+)?arrows?\b",
-    r"\bspeech\s+bubbles?\b",
-]
-
-# Per-channel v4.0 minimum clean borderless asset floors (prevent W3 collapse: FF 30->12, BB 30->7, BL 36->17)
+# v5.2/v6.0 Hard Minimum Asset Floors (Kills W3 4+4+4 and 7-asset collapse forever!)
 MIN_ASSET_FLOORS = {
-    "default": {"chr": 6, "loc": 10, "prp": 8},
-    "forgotten_fleet": {"chr": 6, "loc": 10, "prp": 8},
-    "beyond_the_blue": {"chr": 8, "loc": 12, "prp": 8},
-    "born_in_lore": {"chr": 8, "loc": 10, "prp": 8},
-    "the_opening": {"chr": 4, "loc": 12, "prp": 8},
+    "default": {"chr": 6, "loc": 10, "prp": 8, "total": 24},
+    "forgotten_fleet": {"chr": 6, "loc": 12, "prp": 8, "total": 26},
+    "beyond_the_blue": {"chr": 8, "loc": 12, "prp": 8, "total": 28},
+    "born_in_lore": {"chr": 8, "loc": 10, "prp": 8, "total": 26},
+    "the_opening": {"chr": 4, "loc": 16, "prp": 8, "total": 28},
+    "lost_motors_archive": {"chr": 6, "loc": 10, "prp": 8, "total": 24},
+    "grim_history_2d": {"chr": 8, "loc": 10, "prp": 8, "total": 26},
 }
-
-
-def _scan_patterns(text: str, patterns: list[str], label: str, prefix: str) -> list[str]:
-    errs: list[str] = []
-    for pat in patterns:
-        m = re.search(pat, text, re.IGNORECASE)
-        if m:
-            errs.append(f"{prefix} in {label}: found banned token '{m.group(0)}'")
-    return errs
 
 
 def _check_30_char_head(line: str, lineno: int) -> list[str]:
@@ -136,7 +119,7 @@ def _scan_ip_leaks(text: str, label: str) -> list[str]:
     return errs
 
 
-def validate_assets_file(path: Path, channel: str = "default") -> dict[str, Any]:
+def validate_assets_file(path: Path, channel: str = "default", strict_floor: bool = True) -> dict[str, Any]:
     errors: list[str] = []
     warnings: list[str] = []
     text = path.read_text(encoding="utf-8-sig")
@@ -154,34 +137,34 @@ def validate_assets_file(path: Path, channel: str = "default") -> dict[str, Any]
         tags.append(tag)
         errors.extend(_check_30_char_head(line, i))
         errors.extend(_scan_ip_leaks(line, f"assets line {i} ({tag})"))
-        errors.extend(_scan_patterns(line, META_TOKEN_PATTERNS, f"assets line {i} ({tag})", "Meta-token leak"))
+        for iss in ps.detect_banned_prompt_tokens(line):
+            errors.append(f"assets line {i} ({tag}): {iss}")
     errors.extend(_check_prefix_collisions(tags))
     if not tags:
         errors.append("No chr/loc/prp asset lines found in assets file.")
     chr_n = sum(1 for t in tags if t.startswith("chr"))
     loc_n = sum(1 for t in tags if t.startswith("loc"))
     prp_n = sum(1 for t in tags if t.startswith("prp"))
+    total_n = chr_n + loc_n + prp_n
     floor = MIN_ASSET_FLOORS.get(channel.lower(), MIN_ASSET_FLOORS["default"])
-    if chr_n < floor["chr"] or loc_n < floor["loc"] or prp_n < floor["prp"]:
-        warnings.append(
-            f"v4.0 Asset floor warning ({channel}): got {chr_n} chr / {loc_n} loc / {prp_n} prp "
-            f"(recommended min {floor['chr']}/{floor['loc']}/{floor['prp']})."
+    if chr_n < floor["chr"] or loc_n < floor["loc"] or prp_n < floor["prp"] or total_n < floor["total"]:
+        msg = (
+            f"v6.2 Asset floor violation ({channel}): got {chr_n} chr / {loc_n} loc / {prp_n} prp (total {total_n}), "
+            f"requires min {floor['chr']}/{floor['loc']}/{floor['prp']} (total {floor['total']}+) — 4+4+4 cap blocked!"
         )
+        if strict_floor:
+            errors.append(msg)
+        else:
+            warnings.append(msg)
     return {
         "passed": len(errors) == 0,
         "errors": errors,
         "warnings": warnings,
-        "stats": {
-            "total_assets": len(tags),
-            "chr": chr_n,
-            "loc": loc_n,
-            "prp": prp_n,
-            "channel_floor": floor,
-        },
+        "stats": {"total_assets": total_n, "chr": chr_n, "loc": loc_n, "prp": prp_n, "channel_floor": floor},
     }
 
 
-def validate_prompts_json(path: Path) -> dict[str, Any]:
+def validate_prompts_json(path: Path, style_complexity: str = "") -> dict[str, Any]:
     errors: list[str] = []
     warnings: list[str] = []
     raw = json.loads(path.read_text(encoding="utf-8-sig"))
@@ -202,7 +185,6 @@ def validate_prompts_json(path: Path) -> dict[str, Any]:
         if missing:
             errors.append(f"{label}: missing required keys: {', '.join(missing)}")
 
-        # Check key ordering: visual_style before entity_dna_lock / visual_prompt
         keys = list(obj.keys())
         if "visual_style" in keys and "visual_prompt" in keys:
             if keys.index("visual_style") > keys.index("visual_prompt"):
@@ -215,29 +197,31 @@ def validate_prompts_json(path: Path) -> dict[str, Any]:
         if prefix:
             errors.extend(_check_30_char_head(prefix + "X", idx))
 
-        # Flow 3.1 Anti-Whitewash
         vp_low = vp.lower()
         for bad in WHITEWASH_TERMS:
             if bad in vp_low:
                 errors.append(f"{label}: white-wash trigger '{bad}' found in visual_prompt.")
 
-        # v4.0 Visual Audit Guards: meta-tokens, silhouette end-beat, film-border/baked-arrow/bubble leaks
         action_text = json.dumps({
             "visual_prompt": vp,
+            "visual_style": obj.get("visual_style", ""),
             "animation_motion": obj.get("animation_motion", {}),
             "camera": obj.get("camera", {}),
             "end_frame_handoff": obj.get("end_frame_handoff", ""),
         })
-        errors.extend(_scan_patterns(action_text, META_TOKEN_PATTERNS, label, "v4.0 Meta-token leak"))
-        errors.extend(_scan_patterns(action_text, SILHOUETTE_ENDBEAT_PATTERNS, label, "v4.0 Silhouette end-beat bug"))
-        errors.extend(_scan_patterns(vp, ARTIFACT_LEAK_PATTERNS, label, "v4.0 Artifact leak"))
+        for iss in ps.detect_banned_prompt_tokens(action_text):
+            errors.append(f"{label}: {iss}")
 
-        # v4.0 Prop-on-Aerial-Wide check (prevents floating prpmedal PNG bug)
+        # v6.2 Anti-Over-Engineering Buzzword Blocker for simple_2d / flat_vector / sticky
+        for bz in ps.check_medium_lock_buzzwords(action_text, style_complexity):
+            errors.append(f"{label}: {bz}")
+
+        # v5.2 Hard Wide-Shot @prp* Block (prevents floating prpmedal PNG bug)
         refs = obj.get("references", {})
         cam = obj.get("camera", {})
-        shot_txt = f"{cam.get('shot_size', '')} {cam.get('angle', '')}".lower()
-        if isinstance(refs, dict) and refs.get("props") and any(w in shot_txt for w in ("aerial", "establishing", "extreme wide")):
-            warnings.append(f"{label}: @prp* attached on '{shot_txt.strip()}' shot — ensure hands/desk anchor to prevent floating prop glitch.")
+        shot_txt = f"{cam.get('shot_size', '')} {cam.get('angle', '')}"
+        if isinstance(refs, dict) and refs.get("props"):
+            errors.extend(f"{label}: {e}" for e in ps.check_wide_shot_prop_tags(shot_txt, refs.get("props")))
 
         # Anti-Grid / Anti-UI negative lock
         neg = str(obj.get("negative_prompt", "")).lower()
@@ -252,56 +236,72 @@ def validate_prompts_json(path: Path) -> dict[str, Any]:
         if audio.get("lip_sync") is not False:
             errors.append(f"{label}: audio_and_voice_lock.lip_sync must be false.")
 
-        # Anti-IP scan across entire serialized JSON block
         errors.extend(_scan_ip_leaks(json.dumps(obj), label))
 
     return {
         "passed": len(errors) == 0,
+        "validator_version": "6.2.0",
         "errors": errors,
         "warnings": warnings,
-        "stats": {"scenes_checked": len(items)},
+        "stats": {"scenes_checked": len(items), "style_complexity": style_complexity or "unspecified"},
     }
 
 
 def validate_niche_dir(niche_dir: Path) -> dict[str, Any]:
     errors: list[str] = []
     warnings: list[str] = []
-    required_files = [
-        "01_act_ideas.txt",
-        "02_scene_breakdown_maker.txt",
-        "03_prompting_engine.txt",
-    ]
-    for fname in required_files:
+    for fname in REQUIRED_V62_FILES:
         fpath = niche_dir / fname
         if not fpath.exists():
-            errors.append(f"Missing required production file: {fname}")
+            if fname.endswith(".txt"):
+                # Some legacy niches store 01/02/03 inside faceless-agency-studio/channel_systems/
+                warnings.append(f"Optional local .txt missing in niche dir: {fname}")
+            else:
+                errors.append(f"Missing required v6.2 spec file: {fname}")
             continue
         text = fpath.read_text(encoding="utf-8-sig")
-        if len(text.strip()) < 200:
+        if fname.endswith(".txt") and len(text.strip()) < 200:
             errors.append(f"{fname} looks empty or stubbed ({len(text)} chars).")
-        if fname != "01_act_ideas.txt":
-            # Scan 02 and 03 for Anti-IP leaks only inside example blocks warning-level
-            leaks = _scan_ip_leaks(text, fname)
-            warnings.extend(leaks)
-    return {"passed": len(errors) == 0, "errors": errors, "warnings": warnings, "stats": {"dir": str(niche_dir)}}
+        if fname.endswith(".json"):
+            try:
+                json.loads(text)
+            except Exception as exc:
+                errors.append(f"{fname} invalid JSON: {exc}")
+        if fname in {"02_scene_breakdown_maker.txt", "03_prompting_engine.txt"}:
+            warnings.extend(_scan_ip_leaks(text, fname))
+
+    # Check safe-zone CSS inside MOTION_DESIGN_BLUEPRINT.json / EDIT_BLUEPRINT.json
+    mb_p = niche_dir / "MOTION_DESIGN_BLUEPRINT.json"
+    if mb_p.exists():
+        try:
+            mb = json.loads(mb_p.read_text(encoding="utf-8-sig"))
+            sz = mb.get("css_safe_zones", {})
+            if int(sz.get("right_px", 0)) < 56 or not sz.get("nowrap_badges", False):
+                errors.append("MOTION_DESIGN_BLUEPRINT.json css_safe_zones must enforce right_px >= 56 and nowrap_badges=true.")
+        except Exception:
+            pass
+
+    return {"passed": len(errors) == 0, "validator_version": "6.2.0", "errors": errors, "warnings": warnings, "stats": {"dir": str(niche_dir)}}
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Validate Niche Factory assets, JSON prompts, or final 3-file folder")
+    parser = argparse.ArgumentParser(description="Validate Niche Factory v6.2 assets, JSON prompts, or channel folder")
     parser.add_argument("--assets", default="")
     parser.add_argument("--prompts", default="")
     parser.add_argument("--dir", default="")
-    parser.add_argument("--channel", default="default", help="Channel slug for v4.0 MIN_ASSET_FLOORS check")
+    parser.add_argument("--channel", default="default")
+    parser.add_argument("--style-complexity", default="")
+    parser.add_argument("--soft-floor", action="store_true")
     args = parser.parse_args()
 
     results: dict[str, Any] = {}
     all_passed = True
     if args.assets:
-        res = validate_assets_file(Path(args.assets), channel=args.channel)
+        res = validate_assets_file(Path(args.assets), channel=args.channel, strict_floor=not args.soft_floor)
         results["assets"] = res
         all_passed = all_passed and res["passed"]
     if args.prompts:
-        res = validate_prompts_json(Path(args.prompts))
+        res = validate_prompts_json(Path(args.prompts), style_complexity=args.style_complexity)
         results["prompts"] = res
         all_passed = all_passed and res["passed"]
     if args.dir:
@@ -313,7 +313,7 @@ def main() -> None:
         print("ERROR: Specify --assets, --prompts, or --dir.", file=sys.stderr)
         sys.exit(2)
 
-    print(json.dumps({"passed": all_passed, "results": results}, indent=2))
+    print(json.dumps({"passed": all_passed, "validator_version": "6.2.0", "results": results}, indent=2))
     sys.exit(0 if all_passed else 1)
 
 
