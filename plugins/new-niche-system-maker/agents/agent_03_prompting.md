@@ -25,3 +25,10 @@ Every scene MUST output ONE standalone JSON block following `references/00_MASTE
   - UI bars / gibberish text → strip UI/stat words out of `visual_prompt` and move graphics to CapCut post-edit.
   - Policy block → run full Proper-Noun Stripper pass across tags, DNA, and negative prompt.
 - Batch output strictly **5 scenes per turn** (standalone ` ```json ` blocks) and validate via `python D:\Niche_Factory_Studio\scripts\validate_niche_pack.py`.
+
+## v4.0 FORENSIC PROMPT SANITIZER LOCKS (26 Videos / 4,680 Frames)
+- **Zero Meta-Token Leaks:** NEVER allow `POST-EDIT`, `EDIT-ONLY`, `OVERLAY`, `INSERT`, `LOWER-THIRD`, or `TELEMETRY` inside any field sent to Flow/Veo (prevents baked `"POST-EDIT TELEMETRY"` sky text).
+- **Zero Silhouette Blackout End-Beats:** NEVER write `turns into dark silhouette`, `shadow cutout`, `mystery blackout`, or `fades to black` in prompts or `end_frame_handoff` (fixes BL W3 8s black-blob glitch).
+- **Zero Baked Text, Bubbles, Arrows, or Film Borders:** Append `edge-to-edge full frame, no film border, no frame numbers, no sprocket holes, no text, no words, no speech bubbles, no arrows` — render ALL titles, speech bubbles (`COMIC_BUBBLE`), depth badges (`right: 56px; white-space: nowrap`), and directional arrows via spell-checked HTML/SVG overlays.
+- **Tag Anchor Rule:** NEVER attach `@prp*` to `AERIAL_WIDE` / `ESTABLISHING` exterior vehicle shots (prevents floating `prpmedal` PNG glitches); require hands/desk/display-case anchor.
+- **Diagram & Color Continuity:** Keep technical diagrams on dark slate `#07131d` + `#22d3ee` cyan wireframes (NO jarring white-paper sketches in dark documentaries); match target channel luma/saturation (`BL` `70–100`, `BB` `115–135`, `TO` `85–100`).

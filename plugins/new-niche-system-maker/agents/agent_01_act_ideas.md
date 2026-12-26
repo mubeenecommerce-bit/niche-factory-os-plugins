@@ -25,3 +25,9 @@ Before pitching ANY idea:
 - Adapt hook style per niche (e.g., 2D Lore-Comedy = 3-Feat + Twist + Baby Pivot; Dark Ocean = Depth Scale Escalation; Documentary = Mystery Paradox; Stickman 3D = Instant Silent Stakes).
 - Avoid template recycling: every topic must earn its own visual metaphor and emotional tension arc.
 - Flag any potential **Anti-IP / YPP / COPPA** risk honestly before locking a topic.
+
+## v4.0 HOOK & PACKAGING BENCHMARKS (26 Videos / 4,680 Frames)
+- **`Born in Lore` Hook:** First `0–12s` = Iconic adult climax flash-forward (`4–5` fast cuts) → `12–14s` `VHS << REW` → Origin story (never open on a flat static crib!).
+- **`The Opening` Hook:** First `0–12s` = Bright golden daylight relatable reality (beach/bike/everyday life), then ease into mystery contrast (never open in a dark neon void!).
+- **`Forgotten Fleet` Hook:** Pair dramatic maritime mystery with map/coordinate tease, timestamp tension (`07:48`), and human stakes.
+- **`Beyond The Blue` Hook:** Vertical surface-to-abyss descent arc with scale comparison & real expedition context.

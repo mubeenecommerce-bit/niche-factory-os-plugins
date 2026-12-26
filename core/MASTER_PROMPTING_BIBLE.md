@@ -123,3 +123,22 @@ Every scene prompt MUST be output as a standalone **JSON block** engineered so t
 | **IP / celebrity policy block** | Real/trademarked name in tag, DNA, or negative | Strip name everywhere; rename to `@chr001` + pure physical/outfit materials |
 | **Gibberish text / talking mouth** | Narration line or quotes leaked inside prompt | Remove spoken text from prompt; keep `dialogue: false, lip_sync: false` + `no text, no talking mouths` |
 | **Face / outfit drift** | Asset index missing or inconsistent DNA | Paste word-for-word DNA from Master Asset Index + verify 30-char head + attach `@chr001` master sheet |
+| **Meta-token baked on sky** (`"POST-EDIT TELEMETRY"`) | Editor words leaked into prompt | Strip `POST-EDIT`, `EDIT-ONLY`, `OVERLAY`, `INSERT`, `LOWER-THIRD`, `TELEMETRY` via `validate_niche_pack.py` before Flow/Veo export |
+| **8s pitch-black silhouette tail** (`BL` W3 bug) | Blackout/silhouette transition cue at clip end | Remove `turns into dark silhouette / shadow cutout / mystery blackout / fade to black`; keep subject lit through 8.0s (+ FFmpeg tail-trim rescue for old clips) |
+| **Floating prop PNG** (`FF` `prpmedal` bug) | `@prp*` tagged on wide aerial/establishing shot | NEVER attach `@prp*` to `AERIAL_WIDE` / `ESTABLISHING` exterior vehicle shots; require hands/desk/display-case anchor |
+| **Film border / margin numbers** (`1000-34/38`) | Vintage analog camera terms leaking frame edges | Append `edge-to-edge full frame, no film border, no frame numbers, no sprocket holes` (+ 1.05× crop rescue) |
+| **Baked text / arrows / labeled sheets** | In-render signs, bubbles, arrows, or `PRP NEWS` labels | 0% text/arrows/speech bubbles in AI prompts; ALL text, depth badges (`right: 56px; white-space: nowrap`), `COMIC_BUBBLE` & arrows = spell-checked HTML/SVG overlays; reject reference sheets containing text labels |
+
+---
+
+## 5. v4.0 CROSS-CHANNEL AUDIT HARD LAWS (26 Videos / 4,680 Frames @ 1fps)
+Mandatory standards locked across ALL existing and future channels from our `W2 vs W3 vs REF` forensic audit:
+
+| Channel | Target ASL (Hook / Body) | Min Asset Floor (`chr / loc / prp`) | Key v4.0 Visual & Color Lock |
+| :--- | :--- | :--- | :--- |
+| **`Born in Lore`** | **2.2s / 2.8s** (max 3.5s) | **8 / 10 / 8 (26+)** | Ban 8s black-silhouette end-beat; `0–12s` adult flash-forward → `VHS << REW`; no >2 crib scenes; `COMIC_BUBBLE` SVG overlay; no baked red arrows; if `luma > 130` grade `gamma 0.90 + contrast 1.08`; pre-edit check `260–280` clips. |
+| **`Forgotten Fleet`** | **3.0–3.7s / 4.0–4.8s** (max 4.5s) | **6 / 10 / 8 (24+)** | Kill `4+4+4` cap; `hero_exterior_cooldown: 3`; every 4th scene = `MODE_GRAPHIC` (X-Ray/Wireframe/HUD/Map); min `20%` human/hands/POV; rotate `cool_slate → warm_tungsten → monochrome_archive → cyan_blueprint`; no `@prp*` on aerial wide; `TIME_STAMP_BADGE` & `SHOCK_STAMP`; hook clip gate `SC_001..SC_030`. |
+| **`Beyond The Blue`** | **5.0–6.0s** (vs 20s!) | **8 / 12 / 8 (28+)** | Strip `POST-EDIT TELEMETRY` meta-tokens; depth badge safe zone (`top: 44px; right: 56px; white-space: nowrap`); dark-slate `#07131d` + `#22d3ee` diagrams (NO white-paper sketches); every 4–5 abyss shots add 1 crimson/gold/amber/deck pop; `max_consecutive_rov_shots: 1`; lift shadows (`luma >= 18`); filmlook `saturation=0.78` (`115–135`). |
+| **`The Opening`** | **3.2–3.8s / 4.0–4.6s** | **25–30 B-roll envs** | Ratio: **40% Human/Everyday · 25% Paper/Books/Lab · 20% Daylight/Golden · max 15% Abstract/Neuron**; float `VE-02` text on moving B-roll (`35%` dark scrim, NO solid `#000`); spell-check gate; `RESEARCH_BEAT` every 45s; max 1 silhouette/120s; `edge-to-edge full frame` (no `1000-34/38` film borders); golden daylight hook (`0–12s`); `eq=saturation=0.68:gamma=1.18:contrast=0.98`; `1.2s` max chapter titles; verify `350` IDs. |
+
+- **Universal v4.0 Pre-Export Gate:** Block Flow/Veo export if ANY prompt contains meta-tokens (`POST-EDIT`, `EDIT-ONLY`, `OVERLAY`, `TELEMETRY`, `LOWER-THIRD`), silhouette blackout end-beats, film borders, baked text/arrows, or total assets below the channel's `MIN_ASSET_FLOORS`.

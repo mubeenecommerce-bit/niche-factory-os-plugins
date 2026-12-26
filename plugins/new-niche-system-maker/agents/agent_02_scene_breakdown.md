@@ -28,3 +28,10 @@ Never try to dump 30–40 pages or 350+ scenes in ONE single rushed output! Alwa
 - Pick the **exact market cut pace** verified from the competitor's first 2 minutes (`3s` fast-cut, `4s` balanced, or `6s` meditative dark cinema — never blindly copy the wrong channel's pace!).
 - Design **silent physical acting beats** (gaze, posture, hand movement, prop ownership) so scenes tell the story even with audio muted.
 - Enforce `HERO-VID` (**20–30%**) vs `STILL` (**70–80%**) to protect Google Flow 3.1 Lower-Priority stability and credits.
+
+## v4.0 ANTI-COLLAPSE & ANTI-REPETITION AUDIT GATES (26 Videos / 4,680 Frames)
+- **Kill Hardcoded Small Asset Caps:** Never cap at `4+4+4` (`12`) or `7` assets! Enforce per-channel `MIN_ASSET_FLOORS`: `Born in Lore` `8/10/8` (`26+`), `Forgotten Fleet` `6/10/8` (`24+`), `Beyond The Blue` `8/12/8` (`28+`), `The Opening` `25–30` unique B-roll environments (target `50–70+` for full 20–30m packs).
+- **Clean Borderless Reference Sheets Only:** Reject any asset sheet containing baked labels (`PRP NEWS`, `THREE-QUARTER VIEW`, `MACRO DETAIL`) or frame borders.
+- **Rotation & Cooldown:** Zero consecutive identical `@loc*` + shot scale (`hero_exterior_cooldown: 3` on ships/vehicles; `max_consecutive_rov_shots: 1`; max 2 crib-stage shots in BL; no room reused >1× in 120s on TO).
+- **Human & Visual Contrast:** Min `20%` human/hands/interior/POV shots on vehicle/ocean channels; `40/25/20/<=15` reality-vs-abstract quota on philosophy/psychology channels; alternate warm/cool color temperatures every 3–5 scenes.
+- **Zero Dead Black Chapter Cards & Pre-Edit Clip Gate:** Chapter titles float over moving footage (`max 1.2s`) or `0.6s VHS << REW` stings. Always verify `SC_001..SC_030` hook clips and full expected clip count before Video Editor Studio runs.
