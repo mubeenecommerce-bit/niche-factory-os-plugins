@@ -1,6 +1,6 @@
 ---
 name: new-niche-system-maker
-description: Master Hub Plugin v6.2 — 4-Skill Low-Priority Flow Architecture, 95% Calibration Mirror Pass & 90/10 Brand Swap (Zero Over-Smart Style Drift), 15-vs-15 Perfection Lab, Motion Graphics Flow↔Editor Bridge (10 Zero-Credit Templates), YPP Anti-Repetition Story Engine, Single-Source CHANNEL_MASTER_SPEC.json, and Unified 5-Plugin Auto-Sync.
+description: Master Hub Plugin v6.3 — Mandatory Depth Floors (Act 3-4p / Breakdown 20-30p / Prompting 10-12p), Clean In-Place Refactor Law (Zero Append-Only Override Banners), 4-Skill Low-Priority Flow Architecture, 95% Calibration Mirror Pass & 90/10 Brand Swap, 15-vs-15 Perfection Lab, Motion Graphics Flow↔Editor Bridge, and Unified 5-Plugin Auto-Sync.
 ---
 
 # NICHE SYSTEM MAKER (v6.2 — MASTER HUB + 90/10 MIRROR + FLOW LOW-PRIORITY + YPP SHIELD)

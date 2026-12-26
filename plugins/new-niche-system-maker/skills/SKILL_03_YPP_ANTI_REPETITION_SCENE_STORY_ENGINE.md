@@ -1,5 +1,5 @@
 ===============================================================================
-🎬 SKILL 03: YPP-SAFE ANTI-REPETITION STORY, ACT & SCENE BREAKDOWN ENGINE (v6.0)
+🎬 SKILL 03: YPP-SAFE ANTI-REPETITION STORY, ACT & SCENE BREAKDOWN ENGINE (v6.3)
    ROLE: Story Architect, Anti-Template Guard & Low-Priority Scene Director
 ===============================================================================
 
@@ -63,4 +63,17 @@ NEVER repeat the same `STRUCTURE_MODE` on 2 consecutive uploads:
   • Asset Pool >= 24 + 0 Cooldown Violations ................. 20 pts
   • >= 20–25% Zero-Credit Graphic/Research Beats Scheduled ... 20 pts
   • Zero YPP Red-Lines + Zero Meta-Token / Baked Text Leaks .. 15 pts
+
+-------------------------------------------------------------------------------
+6. MANDATORY DEPTH FLOORS & CLEAN IN-PLACE REFACTOR LAW (v6.3)
+-------------------------------------------------------------------------------
+  • `01_act_ideas` (Act Ideas Tab): **3–4 pages min (`>= 1,100` words)**
+  • `02_scene_breakdown_maker` (Breakdown System Tab): **20–30 pages min (`>= 7,000` words)**
+    (competitor transcript/style/ideas/visuals, character counts, sheets,
+    narration cadence, worked multi-scene examples — ZERO shallow stubs!)
+  • `03_prompting_engine` (Prompting Tab): **10–12 pages min (`>= 3,500` words)**
+  • **ZERO APPEND-ONLY PATCHING:** Never leave old conflicting lines (`6 sec`,
+    `10 scenes/min`, `4+4+4`, `POST-EDIT TELEMETRY`, `turns into dark silhouette`)
+    untouched above and paste an `[OVERRIDES]` / `[MASTER UPGRADE LOCK]` banner
+    at the bottom! ALWAYS delete/replace conflicting lines IN-PLACE cleanly!
 ===============================================================================

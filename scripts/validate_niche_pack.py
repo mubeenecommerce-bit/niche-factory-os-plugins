@@ -247,21 +247,54 @@ def validate_prompts_json(path: Path, style_complexity: str = "") -> dict[str, A
     }
 
 
-def validate_niche_dir(niche_dir: Path) -> dict[str, Any]:
+# v6.3 Mandatory Depth Floors (~350 words/page): Act 3-4p | Breakdown 20-30p | Prompting 10-12p
+DEPTH_WORD_FLOORS = {
+    "01_act_ideas.txt": 1100,              # ~3-4 pages min
+    "02_scene_breakdown_maker.txt": 7000,  # ~20-30 pages min
+    "03_prompting_engine.txt": 3500,       # ~10-12 pages min
+}
+
+# v6.3 Anti-Append Banner Blocker (Bans lazy bottom-appended override patches!)
+APPEND_BANNER_PATTERNS = [
+    r"OVERRIDES\s+ANY\s+LEGACY",
+    r"\[v\d+\.\d+\s+MASTER\s+UPGRADE\s+LOCK",
+    r"\[W2\-vs\-W3\-vs\-REF\s+VISUAL\s+AUDIT\s+v4\.0",
+    r"\[v4\.0\s+PROMPTING\s+ENGINE\s+LOCK",
+    r"\[v4\.0\s+VISUAL\s+AUDIT\s+LOCK",
+]
+
+
+def validate_niche_dir(niche_dir: Path, check_depth: bool = False) -> dict[str, Any]:
     errors: list[str] = []
     warnings: list[str] = []
+    depth_report: dict[str, Any] = {}
     for fname in REQUIRED_V62_FILES:
         fpath = niche_dir / fname
         if not fpath.exists():
             if fname.endswith(".txt"):
-                # Some legacy niches store 01/02/03 inside faceless-agency-studio/channel_systems/
                 warnings.append(f"Optional local .txt missing in niche dir: {fname}")
             else:
                 errors.append(f"Missing required v6.2 spec file: {fname}")
             continue
         text = fpath.read_text(encoding="utf-8-sig")
-        if fname.endswith(".txt") and len(text.strip()) < 200:
-            errors.append(f"{fname} looks empty or stubbed ({len(text)} chars).")
+        if fname.endswith(".txt"):
+            wc = len(text.split())
+            min_wc = DEPTH_WORD_FLOORS.get(fname, 200)
+            est_pages = round(wc / 350.0, 1)
+            depth_report[fname] = {"words": wc, "est_pages": est_pages, "min_words": min_wc, "meets_floor": wc >= min_wc}
+            if wc < 100:
+                errors.append(f"{fname} looks empty or stubbed ({wc} words).")
+            elif wc < min_wc:
+                msg = f"v6.3 Depth Floor ({fname}): {wc}w (~{est_pages}p) < required {min_wc}w (~{round(min_wc/350.0,1)}p minimum)!"
+                if check_depth:
+                    errors.append(msg)
+                else:
+                    warnings.append(msg)
+            # v6.3 Anti-Append Banner Check
+            for pat in APPEND_BANNER_PATTERNS:
+                m = re.search(pat, text, flags=re.IGNORECASE)
+                if m:
+                    errors.append(f"v6.3 Anti-Append Violation in {fname}: lazy override banner '{m.group(0)}' detected (rewrite IN-PLACE cleanly!).")
         if fname.endswith(".json"):
             try:
                 json.loads(text)
@@ -270,7 +303,6 @@ def validate_niche_dir(niche_dir: Path) -> dict[str, Any]:
         if fname in {"02_scene_breakdown_maker.txt", "03_prompting_engine.txt"}:
             warnings.extend(_scan_ip_leaks(text, fname))
 
-    # Check safe-zone CSS inside MOTION_DESIGN_BLUEPRINT.json / EDIT_BLUEPRINT.json
     mb_p = niche_dir / "MOTION_DESIGN_BLUEPRINT.json"
     if mb_p.exists():
         try:
@@ -281,7 +313,7 @@ def validate_niche_dir(niche_dir: Path) -> dict[str, Any]:
         except Exception:
             pass
 
-    return {"passed": len(errors) == 0, "validator_version": "6.2.0", "errors": errors, "warnings": warnings, "stats": {"dir": str(niche_dir)}}
+    return {"passed": len(errors) == 0, "validator_version": "6.3.0", "errors": errors, "warnings": warnings, "stats": {"dir": str(niche_dir), "depth_report": depth_report}}
 
 
 def main() -> None:
@@ -292,6 +324,7 @@ def main() -> None:
     parser.add_argument("--channel", default="default")
     parser.add_argument("--style-complexity", default="")
     parser.add_argument("--soft-floor", action="store_true")
+    parser.add_argument("--check-depth", action="store_true", help="Hard-fail if .txt packs are below v6.3 page floors (3-4p/20-30p/10-12p)")
     args = parser.parse_args()
 
     results: dict[str, Any] = {}
@@ -305,7 +338,7 @@ def main() -> None:
         results["prompts"] = res
         all_passed = all_passed and res["passed"]
     if args.dir:
-        res = validate_niche_dir(Path(args.dir))
+        res = validate_niche_dir(Path(args.dir), check_depth=args.check_depth)
         results["niche_dir"] = res
         all_passed = all_passed and res["passed"]
 

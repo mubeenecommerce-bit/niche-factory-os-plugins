@@ -27,7 +27,14 @@ STAGE 4 — CHANNEL SIGNATURE IDENTITY & COLLISION SHIELD (`CHANNEL_IDENTITY.jso
   • Lock Named Host, exclusive Voice Slot, Font Pair, 3-Hex Palette, Music Bed.
   • 0 cross-channel collisions verified across `CH_001..CH_016+`!
 
-STAGE 5 — YPP STORY, ACT & SCENE BREAKDOWN PACK (`SKILL_03`)
+STAGE 5 — YPP STORY, ACT & SCENE BREAKDOWN PACK (`SKILL_03` · v6.3 DEPTH & IN-PLACE LAWS)
+  • MANDATORY DEPTH FLOORS (EVERY NEW & OLD CHANNEL — ZERO STUBS!):
+    - `01_act_ideas.txt` / Tab `01_Act_Ideas`: **3–4 pages min (`>= 1,100` words)**
+    - `02_scene_breakdown_maker.txt` / Tab `02_Scene_Breakdown`: **20–30 pages min (`>= 7,000` words — competitor transcript/style/ideas/visuals, character counts, sheets, narration cadence, worked multi-scene examples!)**
+    - `03_prompting_engine.txt` / Tab `03_Prompting_Engine`: **10–12 pages min (`>= 3,500` words — visual engine, worked JSON examples, negative locks, Flow repair matrix!)**
+  • STRICT CLEAN IN-PLACE REFACTOR LAW (ZERO APPEND-ONLY PATCHING!):
+    - NEVER leave conflicting legacy lines (`6 sec`, `10 scenes/min`, `4+4+4`, `POST-EDIT TELEMETRY`, `turns into dark silhouette`) sitting untouched and slap an `[OVERRIDES]` / `[MASTER UPGRADE LOCK]` banner at the bottom!
+    - ALWAYS edit/delete/replace outdated lines directly inside their original sections so the entire doc stays 100% contradiction-free at full depth!
   • Maintain `EPISODE_HISTORY_LOG.json` (rotating `MODE_A/B/C/D` & `H1..H6`).
   • Build `01_act_ideas.txt`, `02_scene_breakdown_maker.txt`, `03_prompting_engine.txt`,
     `EDIT_BLUEPRINT.json`, `MOTION_DESIGN_BLUEPRINT.json`, `CHANNEL_MASTER_SPEC.json`.
