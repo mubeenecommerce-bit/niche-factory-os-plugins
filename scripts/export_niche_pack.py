@@ -170,6 +170,12 @@ def main() -> None:
         args.status,
     )
     print(f"OK: Backup={docx_path} | Registered={cid} ({args.name}) in {args.db}")
+    # Auto-link bridge: automatically update & register channel inside Faceless Scene Breakdown Maker!
+    bridge = Path(r"D:\Niche_Factory_Studio\scripts\sync_to_faceless_maker.py")
+    if bridge.is_file():
+        import subprocess
+        res = subprocess.run([sys.executable, str(bridge), "--channel", args.slug], capture_output=True, text=True)
+        print(f"AUTO-LINK FSBM (rc={res.returncode}): synced {args.slug} -> Faceless Scene Breakdown Maker")
 
 
 if __name__ == "__main__":
