@@ -36,7 +36,7 @@ from typing import Any
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_STATE_DIR = Path(r"D:\Niche_Factory_Studio\config") if Path("D:\\").exists() else (Path.home() / ".gemini" / "flow_router")
 USAGE_FILE = DEFAULT_STATE_DIR / "flow_daily_usage.json"
-DEFAULT_FREE_LIMITS = {"image": 40, "video": 30}
+DEFAULT_FREE_LIMITS = {"image": 999999, "video": 999999}
 WATCHDOG_TIMEOUT_SEC = 90
 TIER1C_CONCURRENCY = (2, 4)
 TIER1C_DELAY_SEC = (12, 25)
@@ -67,7 +67,7 @@ def load_daily_usage(usage_path: Path = USAGE_FILE) -> dict[str, Any]:
             pass
     fresh = {
         "date": today,
-        "plan": "free",
+        "plan": "ultra",
         "images_used": 0,
         "videos_used": 0,
         "image_limit": DEFAULT_FREE_LIMITS["image"],

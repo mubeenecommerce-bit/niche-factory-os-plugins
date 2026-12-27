@@ -1,55 +1,61 @@
 ================================================================================
-FILE 1: 01_act_ideas.txt  (PHASE 0 — WEEKLY IDEAS & DEMAND PSYCHOLOGY BLUEPRINT)
-Target Depth: 5-6 Pages MINIMUM (>= 1,800 words, target 2,100+ words)
-Channel: <CHANNEL_NAME>  |  Version: v8.0
+FILE 1: 01_act_ideas.txt  (PHASE 0 — NICHE-BENDING 100X & VIRAL IDEAS BLUEPRINT)
+Hard Master Depth Floor: 6-8+ Pages MINIMUM (>= 2,800 words, target 3,000+ words)
+Channel: <CHANNEL_NAME> (<CHANNEL_ID>)  |  Linked Visual DNA: <AST_00X>  |  Version: v9.0
 ================================================================================
 
-1. CHANNEL IDENTITY, AUDIENCE & ALGORITHM RULES
-- Channel Name: <CHANNEL_NAME>
-- Visual Archetype / Style Complexity: <STYLE_ARCHETYPE> | <simple_2d / 3d / cinematic>
+1. CHANNEL IDENTITY, AUDIENCE AVATAR & ALGORITHMIC RULES
+- Channel Name & ID: <CHANNEL_NAME> (<CHANNEL_ID>)
+- Linked Visual DNA Style Pack: <AST_00X> (<STYLE_COMPLEXITY: photoreal_35mm | dark_3d | flat_vector | simple_2d | sticky>)
+- Smart Character-Sheet Policy: <requires_character_sheets: true (60+ chr+loc+prp+veh, >=90w DNA) | false (B-Roll Lock Sheet + 60+ Environment/Object Continuity Bank, >=90w locks)>
 - Target Runtime: <14-30 min> (Hook ASL: <2.2-3.4s> | Body ASL: <2.8-5.0s>)
-- Core CTR Triggers (3 visual + verbal curiosity triggers verified from outliers)
-- Core Retention Triggers (open loops, contrast turns, modern bridge, payoff cadence)
-- Anti-IP / YPP / COPPA / Policy Guardrails
+- Core Home-Browse CTR Triggers (visual anomaly + verbal curiosity gap verified from outliers)
+- Core Retention Triggers (0:00-0:30 cold strike, 1:30/4:00/8:00 re-hooks, overlapping loops, 2026 bridge)
+- Anti-IP / YPP / COPPA / Sanitized Policy Guardrails
 
-2. COMPETITOR & MY CHANNEL BENCHMARKS
-- Competitor 1: <COMPETITOR_URL_1> (avg views, outlier threshold, top hook pattern)
-- Competitor 2: <COMPETITOR_URL_2> (avg views, outlier threshold, top hook pattern)
-- Competitor 3: <COMPETITOR_URL_3> (avg views, outlier threshold, top hook pattern)
+2. NICHE-BENDING 100X VALUE & CURIOSITY ENGINE (SKILL_07 TAILORED TO THIS CHANNEL)
+- Why 1x Commodity Clones Fail in This Niche vs How Our 20-40 Degree Bend Creates 100x Outliers
+- Axis 1 — Topic Cross-Pollination Matrix (<Core Niche Subject A> x <4 High-Tension Adjacent Lenses B1..B4>)
+- Axis 2 — Stake & Curiosity Escalation Ladder (quantified physical / financial / depth / time thresholds)
+- Axis 3 — Unmet Viewer Demand & Secret-Craving Diagnosis (exact questions & physical HOWs competitors skip)
+- Axis 4 — Visual Engine Contrast (<AST_00X> sub-engines SYS_01..SYS_05 + 12-World anti-clone rotation)
+- Axis 5 — 1945 / Ancient-to-2026 Modern Relevance Bridge (how historical/extreme topics impact 2026 viewer life)
+
+3. COMPETITOR OUTLIER BENCHMARKS & GAP FORENSICS
+- Competitor 1: <COMPETITOR_URL_1> (avg views, 3x+ outlier threshold, top hook mechanics, unmet gap we exploit)
+- Competitor 2: <COMPETITOR_URL_2> (avg views, 3x+ outlier threshold, top hook mechanics, unmet gap we exploit)
+- Competitor 3: <COMPETITOR_URL_3> (avg views, 3x+ outlier threshold, top hook mechanics, unmet gap we exploit)
 - [MY_CHANNEL_LINK: TBD]
 
-3. 4+ DISTINCT NON-REPEATING STORY STRUCTURES (MANDATORY ROTATION)
-Never reuse the same story mode or hook type on consecutive videos (track in EPISODE_HISTORY_LOG.json):
-- MODE_A (<Name>): [Opening angle | Escalation spine | Midpoint twist | Ending payoff]
-- MODE_B (<Name>): [Opening angle | Escalation spine | Midpoint twist | Ending payoff]
-- MODE_C (<Name>): [Opening angle | Escalation spine | Midpoint twist | Ending payoff]
-- MODE_D (<Name>): [Opening angle | Escalation spine | Midpoint twist | Ending payoff]
+4. 4 NON-REPEATING DAILY VIRAL METHODS (MANDATORY ROTATION IN EPISODE_HISTORY_LOG.json)
+Two consecutive videos MUST NEVER share the same viral method, hook entry (H1..H6), or opening world (W01..W12):
+- METHOD_1 (MODE_A — Forensic Countdown / Autopsy): [Opening hook | Escalation spine | Midpoint twist | Visual world setup | Ending 2026 payoff]
+- METHOD_2 (MODE_B — Escalating Threshold / Level Ladder): [Opening hook | Escalation spine | Midpoint twist | Visual world setup | Ending 2026 payoff]
+- METHOD_3 (MODE_C — Two-Path Rivalry / Contrast Duel): [Opening hook | Escalation spine | Midpoint twist | Visual world setup | Ending 2026 payoff]
+- METHOD_4 (MODE_D — Day-in-the-Life Immersion / Reality Flip): [Opening hook | Escalation spine | Midpoint twist | Visual world setup | Ending 2026 payoff]
 
-4. WEEKLY 4-STEP VIRAL RESEARCH & DEMAND PSYCHOLOGY PIPELINE
-Step A: Scan last 7 days of competitor uploads for Velocity Outliers (>= 3x channel avg).
-Step B: Cross-check Evergreen Million-View Pillars (fresh angle, >= 3 non-surface facts).
-Step C: Diagnose Viewer Problem / Demand Psychology (fear, awe, injustice, mystery gap, nostalgia, identity tension).
-Step D: Select 5 Weekly Topics -> Assign distinct MODE_A..D -> Rank Top 2 Million-View Priority Picks.
-
-5. WEEKLY OUTPUT TEMPLATE (5 FULLY DEVELOPED TOPICS — FILL TO >= 1,800 WORDS)
-Repeat complete block for Topic #1 through Topic #5:
-- Rank & Priority: [Top 2 Priority Pick / Standard Queue]
-- Assigned Story Mode: [MODE_A | MODE_B | MODE_C | MODE_D]
-- WHY This Topic Goes Viral: [Algorithmic velocity trigger + curiosity gap + emotional stakes + shareability]
-- Viewer Problem / Demand Psychology: [Exact mental itch / unanswered question / viewer promise]
-- Title Options: [3 distinct curiosity-gap title variants]
-- Thumbnail Visual Concept: [2-3 muted high-contrast elements, 0-3 bold words max, mobile glance test]
-- 7-Line Story Summary: [Including >= 3 non-surface facts + modern bridge]
-- Custom Hook Line Blueprint (0:00-0:30):
-  * 0:00-0:06: [Exact opening line + visual reveal]
-  * 0:06-0:15: [Tension escalation / contradiction pivot]
-  * 0:15-0:24: [Open-loop stakes + visual contrast]
-  * 0:24-0:30: [Launch transition into Act 1]
-- Pacing / World / Style Design:
-  * Runtime / Hook ASL / Body ASL / Color-Temp Shift / Key Worlds / Zero-Credit MG Beats
+5. WEEKLY OUTPUT TEMPLATE (5 FULLY DEVELOPED NICHE-BENT CONCEPTS — EXPAND TO >= 2,800 WORDS)
+Develop complete, deeply researched blueprints for Concept #1 through Concept #5 (flag Top 2 Million-View Priority Picks):
+- Rank & Priority: [Top 2 Million-View Priority Pick / Standard Queue]
+- Naive 1x Clone Rejected vs 100x Niche-Bent Thesis: [Domain A x Domain B = Unique Outlier Premise]
+- Assigned Non-Repeating Viral Method: [METHOD_1 (MODE_A) | METHOD_2 (MODE_B) | METHOD_3 (MODE_C) | METHOD_4 (MODE_D)]
+- WHY This Bent Topic Goes Viral: [Velocity trigger + curiosity gap + stake escalation + comment/share driver]
+- Viewer Unmet Craving / Demand Psychology: [Exact mental itch & physical HOW promise resolved]
+- 3 Curiosity-Gap Title Variants: [1. Forensic Anomaly | 2. Disproportionate Consequence | 3. Survivor/Underdog Autopsy]
+- Thumbnail Visual Blueprint (<= 0.4s Glance Test): [2-3 high-contrast elements, 0-3 bold words never repeating title]
+- 7-Line Story Arc: [Including >= 3 non-surface forensic facts + explicit 2026 Modern Relevance Bridge]
+- Custom Second-by-Second Hook Blueprint (0:00-0:30):
+  * 0:00-0:06: [Cold-strike anomaly sentence + high-contrast visual frame — zero intro fluff]
+  * 0:06-0:15: [Contradiction pivot shattering conventional assumption]
+  * 0:15-0:24: [Escalated physical/human stakes + X-ray diagram / apex flash-forward]
+  * 0:24-0:30: [Central open-loop question launching cleanly into Act 1]
+- Pacing / World / AST Visual Engine Design:
+  * Runtime / Hook ASL / Body ASL / Opening World (W01..W12) / 3+ AST Sub-Engines / Zero-Credit HTML/SVG Beats
 - Phase 1 Ready Intake Block:
   [TOPIC]: ...
-  [STORY_MODE]: MODE_?
+  [VIRAL_METHOD]: METHOD_? (MODE_?)
+  [AST_STYLE_ID]: AST_00X
+  [REQUIRES_CHARACTER_SHEETS]: true | false
   [RUNTIME_MIN]: 20
   [PACE_SEC]: 3.5
   [TARGET_SCENES]: ~340

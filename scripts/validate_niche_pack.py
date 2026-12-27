@@ -1,13 +1,21 @@
-"""Zero-API QA Validator v8.0.0 for Niche Factory packs.
+"""Zero-API QA Validator v9.0.0 for Niche Factory packs.
 
 Checks:
   - 30-char G-Labs/Veo Studio head + tag prefix collisions
   - Anti-IP leaks + Sanitized Negative Lock guard (bans trigger words even in negatives)
   - Flow Low-Priority sanitizer + Medium-Lock Buzzword Blocker + Wide-Shot @prp* ban
-  - v8.0 Hard Depth Floors: Act 5-6p (>=1,800w) | Breakdown 30-40p (>=10,500w) | Prompting 10-15p (>=3,800w)
-  - v8.0 Anti-Append Banner Blocker (clean in-place edits only)
-  - v8.0 MIN 60 Asset Bank floor (chr + loc + prp + veh; --soft-floor bypasses for legacy audits)
-  - v8.0 MIN 90w DNA sheet word-count checker (--check-dna-min 90)
+  - v9.0 Final Master Depth Floors:
+      * 01_act_ideas.txt          >= 2,800 words (6-8+ pages)
+      * 02_scene_breakdown_maker  >= 14,000 words (40+ pages PURE HOW-TO)
+      * 03_prompting_engine.txt   >= 5,250 words (15+ pages)
+  - v9.0 Anti-Append Banner Blocker (clean in-place edits only)
+  - v9.0 Smart Character-Sheet & MIN 60 Continuity Bank Checker:
+      * If `requires_character_sheets: false` in CHANNEL_MASTER_SPEC.json or ASSET_LIBRARY_SPEC.json
+        (e.g., CH_001 `the_opening` B-Roll Lock-Sheet cinema), validates its 60+ B-Roll environment/prop
+        continuity lock bank (>= 90w lock descriptions) WITHOUT failing on missing `chr*` turnaround sheets!
+      * On all other active channels (`requires_character_sheets: true`), strictly enforces MIN 60 total
+        assets (chr + loc + prp + veh), character sheet presence, and MIN 90w Anti-IP DNA per sheet!
+  - Supports `--v90` (primary) and `--v80` (backwards-compatible alias).
 """
 
 from __future__ import annotations
@@ -19,7 +27,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-VALIDATOR_VERSION = "8.0.0"
+VALIDATOR_VERSION = "9.0.0"
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
@@ -75,7 +83,7 @@ IP_BLOCKLIST_PATTERNS = [
     r"\bpaul\s*atreides\b",
 ]
 
-# v8.0 Sanitized Negative Lock Guard — banned EVEN inside negative_prompt
+# Sanitized Negative Lock Guard — banned EVEN inside negative_prompt
 # so Flow/Veo safety filters do not misfire on explicit symbol/regime keywords.
 UNSAFE_NEGATIVE_TRIGGER_PATTERNS = [
     r"\bswastikas?\b",
@@ -93,17 +101,20 @@ WHITEWASH_TERMS = [
     "blinding white",
 ]
 
-# v8.0 Hard Asset & DNA Constants
-MIN_ASSET_TOTAL_V80 = 60
-MIN_DNA_WORDS_V80 = 90
+# v9.0 Hard Asset & DNA Constants
+MIN_ASSET_TOTAL_V90 = 60
+MIN_DNA_WORDS_V90 = 90
+MIN_ASSET_TOTAL_V80 = MIN_ASSET_TOTAL_V90
+MIN_DNA_WORDS_V80 = MIN_DNA_WORDS_V90
 
-# v8.0 Hard Minimum Asset Floors (flagship 6 upgraded to total=60; --soft-floor bypasses for legacy checks)
+# v9.0 Hard Minimum Asset Floors (all 10 active channels enforce total=60; the_opening allows chr=0 when B-Roll locked)
 MIN_ASSET_FLOORS = {
     "default": {"chr": 6, "loc": 10, "prp": 8, "total": 24},
-    "forgotten_fleet": {"chr": 6, "loc": 12, "prp": 8, "total": 26},
-    "beyond_the_blue": {"chr": 8, "loc": 12, "prp": 8, "total": 28},
-    "the_opening": {"chr": 4, "loc": 16, "prp": 8, "total": 28},
+    "the_opening": {"chr": 0, "loc": 16, "prp": 8, "total": 60},
     "born_in_lore": {"chr": 8, "loc": 10, "prp": 8, "total": 60},
+    "forgotten_fleet": {"chr": 6, "loc": 12, "prp": 8, "total": 60},
+    "beyond_the_blue": {"chr": 8, "loc": 12, "prp": 8, "total": 60},
+    "fatally_curious": {"chr": 6, "loc": 10, "prp": 8, "total": 60},
     "grim_history_2d": {"chr": 8, "loc": 10, "prp": 8, "total": 60},
     "lost_motors_archive": {"chr": 6, "loc": 10, "prp": 8, "total": 60},
     "imaginary_survival_pov": {"chr": 6, "loc": 10, "prp": 8, "total": 60},
@@ -111,12 +122,12 @@ MIN_ASSET_FLOORS = {
     "pov_science_explores": {"chr": 6, "loc": 10, "prp": 8, "total": 60},
 }
 
-# v8.0 Mandatory Depth Floors (~350 words/page):
-# Act 5-6p (>=1,800w, target 2,100+) | Breakdown 30-40p (>=10,500w, target 11,000-14,000) | Prompting 10-15p (>=3,800w, target 4,200-5,200)
+# v9.0 Final Master Depth Floors (~350 words/page):
+# Act 6-8+p (>=2,800w) | Breakdown 40+p (>=14,000w) | Prompting 15+p (>=5,250w)
 DEPTH_WORD_FLOORS = {
-    "01_act_ideas.txt": 1800,
-    "02_scene_breakdown_maker.txt": 10500,
-    "03_prompting_engine.txt": 3800,
+    "01_act_ideas.txt": 2800,
+    "02_scene_breakdown_maker.txt": 14000,
+    "03_prompting_engine.txt": 5250,
 }
 
 # Anti-Append Banner Blocker (bans lazy bottom-appended override patches!)
@@ -127,6 +138,58 @@ APPEND_BANNER_PATTERNS = [
     r"\[v4\.0\s+PROMPTING\s+ENGINE\s+LOCK",
     r"\[v4\.0\s+VISUAL\s+AUDIT\s+LOCK",
 ]
+
+
+def _as_bool_or_none(val: Any) -> bool | None:
+    if isinstance(val, bool):
+        return val
+    if isinstance(val, str) and val.strip().lower() in {"true", "false"}:
+        return val.strip().lower() == "true"
+    return None
+
+
+def _detect_requires_character_sheets(
+    niche_dir: Path | None = None,
+    als: dict[str, Any] | None = None,
+    cms: dict[str, Any] | None = None,
+) -> bool:
+    """Smart v9.0 Character-Sheet Rule detector:
+    Returns False ONLY when CHANNEL_MASTER_SPEC.json or ASSET_LIBRARY_SPEC.json explicitly sets
+    `requires_character_sheets: false` (e.g. CH_001 `the_opening` B-Roll Lock-Sheet cinema).
+    Defaults to True for all character/crew/creature/vehicle channels.
+    """
+    if als is None and niche_dir and (niche_dir / "ASSET_LIBRARY_SPEC.json").is_file():
+        try:
+            als = json.loads((niche_dir / "ASSET_LIBRARY_SPEC.json").read_text(encoding="utf-8-sig"))
+        except Exception:
+            als = None
+    if cms is None and niche_dir and (niche_dir / "CHANNEL_MASTER_SPEC.json").is_file():
+        try:
+            cms = json.loads((niche_dir / "CHANNEL_MASTER_SPEC.json").read_text(encoding="utf-8-sig"))
+        except Exception:
+            cms = None
+
+    candidates: list[Any] = []
+    if isinstance(als, dict):
+        candidates.append(als.get("requires_character_sheets"))
+        if isinstance(als.get("breakdown_rules"), dict):
+            candidates.append(als["breakdown_rules"].get("requires_character_sheets"))
+    if isinstance(cms, dict):
+        candidates.append(cms.get("requires_character_sheets"))
+        if isinstance(cms.get("breakdown_rules"), dict):
+            candidates.append(cms["breakdown_rules"].get("requires_character_sheets"))
+        if isinstance(cms.get("asset_rules"), dict):
+            candidates.append(cms["asset_rules"].get("requires_character_sheets"))
+
+    for c in candidates:
+        b = _as_bool_or_none(c)
+        if b is False:
+            return False
+    for c in candidates:
+        b = _as_bool_or_none(c)
+        if b is True:
+            return True
+    return True
 
 
 def _check_30_char_head(line: str, lineno: int) -> list[str]:
@@ -169,61 +232,123 @@ def _scan_unsafe_negative_triggers(text: str, label: str) -> list[str]:
         m = re.search(pat, text, re.IGNORECASE)
         if m:
             errs.append(
-                f"v8.0 Sanitized Negative violation in {label}: found trigger keyword '{m.group(0)}' "
+                f"v9.0 Sanitized Negative violation in {label}: found trigger keyword '{m.group(0)}' "
                 "(remove even from negative_prompt; use 'no historical regime emblems, no extremist symbols, no banned insignia'!)"
             )
     return errs
 
 
-def _audit_asset_library_spec(spec: dict[str, Any], dna_min: int) -> dict[str, Any]:
-    """Check DNA word counts across ASSET_LIBRARY_SPEC.json (sheets_100w, sheets_90w, sheets, assets, core_reusable_bank*)."""
+def _audit_asset_library_spec(
+    spec: dict[str, Any],
+    dna_min: int,
+    requires_character_sheets: bool = True,
+) -> dict[str, Any]:
+    """Check DNA / B-Roll lock word counts & 60+ bank totals across ASSET_LIBRARY_SPEC.json."""
     entries: list[tuple[str, str]] = []
-    target_threshold = dna_min if dna_min > 0 else MIN_DNA_WORDS_V80
+    target_threshold = dna_min if dna_min > 0 else MIN_DNA_WORDS_V90
+
+    DNA_FIELD_KEYS = (
+        "dna",
+        "visual_dna",
+        "description",
+        "lock_description",
+        "visual_lock",
+        "broll_lock",
+        "continuity_lock",
+        "prompt_dna",
+    )
 
     def _extract_from_container(key: str, val: Any) -> None:
         if isinstance(val, list):
             for idx, item in enumerate(val, start=1):
                 if isinstance(item, dict):
-                    dna_txt = str(item.get("dna") or item.get("visual_dna") or item.get("description") or "").strip()
+                    dna_txt = ""
+                    for dk in DNA_FIELD_KEYS:
+                        if item.get(dk):
+                            dna_txt = str(item[dk]).strip()
+                            break
                     if dna_txt:
                         tag = str(item.get("tag") or item.get("id") or f"{key}[{idx}]")
                         entries.append((tag, dna_txt))
-                elif isinstance(item, str) and item.strip():
+                elif isinstance(item, str) and len(item.split()) >= 20:
                     entries.append((f"{key}[{idx}]", item.strip()))
         elif isinstance(val, dict):
             for sub_k, sub_v in val.items():
                 if isinstance(sub_v, str) and sub_v.strip():
                     entries.append((f"{key}.{sub_k}", sub_v.strip()))
                 elif isinstance(sub_v, dict):
-                    dna_txt = str(sub_v.get("dna") or sub_v.get("visual_dna") or sub_v.get("description") or "").strip()
+                    dna_txt = ""
+                    for dk in DNA_FIELD_KEYS:
+                        if sub_v.get(dk):
+                            dna_txt = str(sub_v[dk]).strip()
+                            break
                     if dna_txt:
                         entries.append((f"{key}.{sub_k}", dna_txt))
+                elif isinstance(sub_v, list):
+                    _extract_from_container(f"{key}.{sub_k}", sub_v)
+
+    CONTAINER_EXACT = {
+        "sheets_100w",
+        "sheets_90w",
+        "sheets",
+        "assets",
+        "asset_sheets",
+        "dna_sheets",
+        "broll_lock_sheets",
+        "broll_locks_90w",
+        "lock_sheets",
+        "lock_sheets_90w",
+        "continuity_bank",
+        "environment_bank",
+        "b_roll_bank",
+        "broll_bank",
+        "prop_bank",
+        "object_bank",
+    }
+    CONTAINER_PREFIXES = (
+        "core_reusable_bank",
+        "episode_bank",
+        "vehicle_bank",
+        "broll_continuity",
+        "environment_continuity",
+    )
 
     for k, v in spec.items():
         kl = k.lower()
-        if (
-            kl in {"sheets_100w", "sheets_90w", "sheets", "assets", "asset_sheets", "dna_sheets"}
-            or kl.startswith("core_reusable_bank")
-            or kl.startswith("episode_bank")
-            or kl.startswith("vehicle_bank")
-        ):
+        if kl in CONTAINER_EXACT or kl.startswith(CONTAINER_PREFIXES):
             _extract_from_container(k, v)
 
     short_items: list[dict[str, Any]] = []
     word_counts: list[int] = []
+    chr_entries_found = 0
     for tag, txt in entries:
+        leaf = tag.split(".")[-1].lower().lstrip("@")
+        if leaf.startswith("chr"):
+            chr_entries_found += 1
         wc = len(txt.split())
         word_counts.append(wc)
         if wc < target_threshold:
             short_items.append({"tag": tag, "words": wc, "required": target_threshold})
 
-    declared_total = None
+    declared_total: int | None = None
+    declared_chr: int | None = None
     ac = spec.get("asset_counts")
-    if isinstance(ac, dict) and isinstance(ac.get("total"), (int, float)):
-        declared_total = int(ac["total"])
+    if isinstance(ac, dict):
+        if isinstance(ac.get("chr"), (int, float)):
+            declared_chr = int(ac["chr"])
+        if isinstance(ac.get("total"), (int, float)):
+            declared_total = int(ac["total"])
+        else:
+            numeric_vals = [int(v) for k, v in ac.items() if k != "total" and isinstance(v, (int, float))]
+            if numeric_vals:
+                declared_total = sum(numeric_vals)
+    if declared_total is None and isinstance(spec.get("min_assets_total"), (int, float)):
+        declared_total = int(spec["min_assets_total"])
     hq = spec.get("hybrid_quotas")
     if declared_total is None and isinstance(hq, dict) and isinstance(hq.get("total_min_assets"), (int, float)):
         declared_total = int(hq["total_min_assets"])
+    if declared_total is None and len(entries) >= MIN_ASSET_TOTAL_V90:
+        declared_total = len(entries)
 
     return {
         "checked": len(entries),
@@ -232,6 +357,9 @@ def _audit_asset_library_spec(spec: dict[str, Any], dna_min: int) -> dict[str, A
         "below_min_count": len(short_items),
         "sample_short": short_items[:10],
         "declared_total_assets": declared_total,
+        "declared_chr_assets": declared_chr,
+        "chr_entries_found": chr_entries_found,
+        "requires_character_sheets": requires_character_sheets,
     }
 
 
@@ -239,12 +367,16 @@ def validate_assets_file(
     path: Path,
     channel: str = "default",
     strict_floor: bool = True,
-    v80: bool = False,
+    v90: bool = False,
     dna_min: int = 0,
+    no_char_sheets: bool = False,
 ) -> dict[str, Any]:
     errors: list[str] = []
     warnings: list[str] = []
     text = path.read_text(encoding="utf-8-sig")
+    req_char = False if no_char_sheets else _detect_requires_character_sheets(path.parent)
+    valid_prefixes = ("chr", "loc", "prp", "veh", "brl", "env", "obj", "lck") if not req_char else ("chr", "loc", "prp", "veh")
+
     tags: list[str] = []
     short_dna: list[str] = []
     for i, raw in enumerate(text.splitlines(), start=1):
@@ -255,7 +387,7 @@ def validate_assets_file(
         if not m:
             continue
         tag = m.group(1).lower()
-        if not tag.startswith(("chr", "loc", "prp", "veh")):
+        if not tag.startswith(valid_prefixes):
             continue
         tags.append(tag)
         errors.extend(_check_30_char_head(line, i))
@@ -268,22 +400,28 @@ def validate_assets_file(
             wc = len(body.split())
             if wc < dna_min:
                 short_dna.append(f"assets line {i} ({tag}): DNA {wc}w < required {dna_min}w")
+
     errors.extend(_check_prefix_collisions(tags))
     if not tags:
-        errors.append("No chr/loc/prp/veh asset lines found in assets file.")
+        errors.append("No valid continuity/asset lines found in assets file.")
+
     chr_n = sum(1 for t in tags if t.startswith("chr"))
-    loc_n = sum(1 for t in tags if t.startswith("loc"))
-    prp_n = sum(1 for t in tags if t.startswith("prp"))
+    loc_n = sum(1 for t in tags if t.startswith(("loc", "brl", "env", "lck")))
+    prp_n = sum(1 for t in tags if t.startswith(("prp", "obj")))
     veh_n = sum(1 for t in tags if t.startswith("veh"))
-    total_n = chr_n + loc_n + prp_n + veh_n
+    total_n = len(tags)
+
     floor = dict(MIN_ASSET_FLOORS.get(channel.lower(), MIN_ASSET_FLOORS["default"]))
-    if v80 and floor["total"] < MIN_ASSET_TOTAL_V80:
-        floor["total"] = MIN_ASSET_TOTAL_V80
+    if not req_char:
+        floor["chr"] = 0
+    if v90 and floor["total"] < MIN_ASSET_TOTAL_V90:
+        floor["total"] = MIN_ASSET_TOTAL_V90
+
     if chr_n < floor["chr"] or loc_n < floor["loc"] or prp_n < floor["prp"] or total_n < floor["total"]:
         msg = (
-            f"v8.0 Asset floor violation ({channel}): got {chr_n} chr / {loc_n} loc / {prp_n} prp / {veh_n} veh "
-            f"(total {total_n}), requires min {floor['chr']}/{floor['loc']}/{floor['prp']} (total {floor['total']}+) — "
-            "legacy small asset cap blocked!"
+            f"v9.0 Asset floor violation ({channel}, requires_character_sheets={req_char}): "
+            f"got {chr_n} chr / {loc_n} loc / {prp_n} prp / {veh_n} veh (total {total_n}), "
+            f"requires min {floor['chr']}/{floor['loc']}/{floor['prp']} (total {floor['total']}+)!"
         )
         if strict_floor:
             errors.append(msg)
@@ -291,6 +429,7 @@ def validate_assets_file(
             warnings.append(msg)
     if short_dna:
         errors.extend(short_dna)
+
     return {
         "passed": len(errors) == 0,
         "validator_version": VALIDATOR_VERSION,
@@ -302,8 +441,9 @@ def validate_assets_file(
             "loc": loc_n,
             "prp": prp_n,
             "veh": veh_n,
+            "requires_character_sheets": req_char,
             "channel_floor": floor,
-            "min_asset_total_v80": MIN_ASSET_TOTAL_V80,
+            "min_asset_total_v90": MIN_ASSET_TOTAL_V90,
         },
     }
 
@@ -397,13 +537,16 @@ def validate_niche_dir(
     niche_dir: Path,
     check_depth: bool = False,
     dna_min: int = 0,
-    v80: bool = False,
+    v90: bool = False,
     strict_floor: bool = True,
 ) -> dict[str, Any]:
     errors: list[str] = []
     warnings: list[str] = []
     depth_report: dict[str, Any] = {}
     dna_report: dict[str, Any] = {}
+
+    als_obj: dict[str, Any] | None = None
+    cms_obj: dict[str, Any] | None = None
 
     for fname in REQUIRED_V62_FILES:
         fpath = niche_dir / fname
@@ -423,10 +566,10 @@ def validate_niche_dir(
                 errors.append(f"{fname} looks empty or stubbed ({wc} words).")
             elif wc < min_wc:
                 msg = (
-                    f"v8.0 Depth Floor ({fname}): {wc}w (~{est_pages}p) < required "
+                    f"v9.0 Depth Floor ({fname}): {wc}w (~{est_pages}p) < required "
                     f"{min_wc}w (~{round(min_wc / 350.0, 1)}p minimum)!"
                 )
-                if check_depth or v80:
+                if check_depth or v90:
                     errors.append(msg)
                 else:
                     warnings.append(msg)
@@ -435,12 +578,16 @@ def validate_niche_dir(
                 m = re.search(pat, text, flags=re.IGNORECASE)
                 if m:
                     errors.append(
-                        f"v8.0 Anti-Append Violation in {fname}: lazy override banner '{m.group(0)}' detected "
+                        f"v9.0 Anti-Append Violation in {fname}: lazy override banner '{m.group(0)}' detected "
                         "(rewrite IN-PLACE cleanly!)."
                     )
         if fname.endswith(".json"):
             try:
-                json.loads(text)
+                parsed = json.loads(text)
+                if fname == "ASSET_LIBRARY_SPEC.json" and isinstance(parsed, dict):
+                    als_obj = parsed
+                elif fname == "CHANNEL_MASTER_SPEC.json" and isinstance(parsed, dict):
+                    cms_obj = parsed
             except Exception as exc:
                 errors.append(f"{fname} invalid JSON: {exc}")
         if fname in {"02_scene_breakdown_maker.txt", "03_prompting_engine.txt"}:
@@ -448,33 +595,49 @@ def validate_niche_dir(
         if fname == "03_prompting_engine.txt":
             errors.extend(_scan_unsafe_negative_triggers(text, fname))
 
-    # v8.0 ASSET_LIBRARY_SPEC.json DNA word-count & MIN 60 total check
-    als_p = niche_dir / "ASSET_LIBRARY_SPEC.json"
-    if als_p.exists():
-        try:
-            als = json.loads(als_p.read_text(encoding="utf-8-sig"))
-            dna_report = _audit_asset_library_spec(als, dna_min=dna_min)
-            if dna_report["checked"] > 0 and dna_report["below_min_count"] > 0:
-                d_msg = (
-                    f"v8.0 DNA Floor (ASSET_LIBRARY_SPEC.json): {dna_report['below_min_count']}/{dna_report['checked']} "
-                    f"DNA sheet(s) below {dna_report['threshold']} words (min found={dna_report['min_words_found']}w)!"
+    req_char_sheets = _detect_requires_character_sheets(niche_dir, als=als_obj, cms=cms_obj)
+
+    # v9.0 Smart ASSET_LIBRARY_SPEC.json DNA/Lock word-count & MIN 60 total check
+    if isinstance(als_obj, dict):
+        dna_report = _audit_asset_library_spec(
+            als_obj,
+            dna_min=dna_min,
+            requires_character_sheets=req_char_sheets,
+        )
+        if dna_report["checked"] == 0 and (dna_min > 0 or v90):
+            errors.append(
+                "v9.0 Continuity/DNA Bank (ASSET_LIBRARY_SPEC.json): 0 DNA or B-Roll lock descriptions found!"
+            )
+        elif dna_report["checked"] > 0 and dna_report["below_min_count"] > 0:
+            d_msg = (
+                f"v9.0 DNA/Lock Floor (ASSET_LIBRARY_SPEC.json): {dna_report['below_min_count']}/{dna_report['checked']} "
+                f"sheet/lock description(s) below {dna_report['threshold']} words (min found={dna_report['min_words_found']}w)!"
+            )
+            if dna_min > 0 or v90:
+                errors.append(d_msg)
+            else:
+                warnings.append(d_msg)
+
+        decl_tot = dna_report.get("declared_total_assets")
+        if decl_tot is not None and decl_tot < MIN_ASSET_TOTAL_V90:
+            a_msg = (
+                f"v9.0 Asset/Continuity Bank Floor (ASSET_LIBRARY_SPEC.json): declared total={decl_tot} < "
+                f"v9.0 MIN {MIN_ASSET_TOTAL_V90}!"
+            )
+            if v90 and strict_floor:
+                errors.append(a_msg)
+            else:
+                warnings.append(a_msg)
+
+        # Smart character-sheet enforcement:
+        # - If requires_character_sheets is False (e.g. CH_001 the_opening), chr==0 / missing chr* sheets is 100% VALID!
+        # - If requires_character_sheets is True (other 9 active channels), chr count (if declared) must be > 0.
+        if req_char_sheets and v90 and strict_floor:
+            decl_chr = dna_report.get("declared_chr_assets")
+            if decl_chr is not None and decl_chr <= 0:
+                errors.append(
+                    "v9.0 Character Sheet Law: requires_character_sheets=true, so asset_counts.chr must be > 0!"
                 )
-                if dna_min > 0 or v80:
-                    errors.append(d_msg)
-                else:
-                    warnings.append(d_msg)
-            decl_tot = dna_report.get("declared_total_assets")
-            if decl_tot is not None and decl_tot < MIN_ASSET_TOTAL_V80:
-                a_msg = (
-                    f"v8.0 Asset Bank Floor (ASSET_LIBRARY_SPEC.json): declared total={decl_tot} < "
-                    f"v8.0 recommended MIN {MIN_ASSET_TOTAL_V80} (chr+loc+prp+veh)!"
-                )
-                if v80 and strict_floor:
-                    errors.append(a_msg)
-                else:
-                    warnings.append(a_msg)
-        except Exception:
-            pass
 
     mb_p = niche_dir / "MOTION_DESIGN_BLUEPRINT.json"
     if mb_p.exists():
@@ -497,15 +660,18 @@ def validate_niche_dir(
         except Exception as exc:
             errors.append(f"FLOW_STRATEGY_LOCK.json invalid JSON: {exc}")
 
-    spec_p = niche_dir / "CHANNEL_MASTER_SPEC.json"
-    if spec_p.exists() and style_comp:
-        try:
-            sp = json.loads(spec_p.read_text(encoding="utf-8-sig"))
-            m_lock = str(sp.get("prompting_rules", {}).get("master_flow_style_lock", ""))
-            for bz in ps.check_medium_lock_buzzwords(m_lock, style_comp):
-                errors.append(f"CHANNEL_MASTER_SPEC.json master_flow_style_lock: {bz}")
-        except Exception:
-            pass
+    if isinstance(cms_obj, dict) and style_comp:
+        m_lock = str(cms_obj.get("prompting_rules", {}).get("master_flow_style_lock", ""))
+        for bz in ps.check_medium_lock_buzzwords(m_lock, style_comp):
+            errors.append(f"CHANNEL_MASTER_SPEC.json master_flow_style_lock: {bz}")
+        # Also run Medium-Lock Buzzword Blocker on 03_prompting_engine.txt for strict 2D modes when v90 is active
+        pe_p = niche_dir / "03_prompting_engine.txt"
+        if v90 and pe_p.is_file() and style_comp in {"sticky", "flat_vector", "simple_2d"}:
+            pe_txt = pe_p.read_text(encoding="utf-8-sig")
+            # Strip negative_prompt lines and instructional warning lines mentioning banned buzzwords
+            for j_m in re.finditer(r"\"visual_prompt\"\s*:\s*\"((?:[^\"\\]|\\.)*)\"", pe_txt):
+                for bz in ps.check_medium_lock_buzzwords(j_m.group(1), style_comp):
+                    errors.append(f"03_prompting_engine.txt visual_prompt: {bz}")
 
     return {
         "passed": len(errors) == 0,
@@ -515,10 +681,11 @@ def validate_niche_dir(
         "stats": {
             "dir": str(niche_dir),
             "style_complexity": style_comp,
+            "requires_character_sheets": req_char_sheets,
             "depth_report": depth_report,
             "dna_report": dna_report,
-            "min_asset_total_v80": MIN_ASSET_TOTAL_V80,
-            "min_dna_words_v80": MIN_DNA_WORDS_V80,
+            "min_asset_total_v90": MIN_ASSET_TOTAL_V90,
+            "min_dna_words_v90": MIN_DNA_WORDS_V90,
         },
     }
 
@@ -526,8 +693,8 @@ def validate_niche_dir(
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=(
-            "Validate Niche Factory v8.0 assets, JSON prompts, or channel folder "
-            "(Act 5-6p>=1800w / Breakdown 30-40p>=10500w / Prompting 10-15p>=3800w / MIN 60 assets / MIN 90w DNA)"
+            "Validate Niche Factory v9.0 assets, JSON prompts, or channel folder "
+            "(Act 6-8+p>=2800w / Breakdown 40+p>=14000w / Prompting 15+p>=5250w / Smart Char-Sheet + MIN 60 assets / MIN 90w DNA)"
         )
     )
     parser.add_argument("--assets", default="")
@@ -536,10 +703,14 @@ def main() -> None:
     parser.add_argument("--channel", default="default")
     parser.add_argument("--style-complexity", default="")
     parser.add_argument("--soft-floor", action="store_true", help="Downgrade asset floor errors to warnings (legacy audits)")
-    parser.add_argument("--check-depth", action="store_true", help="Hard-fail if .txt packs are below v8.0 floors (1800w/10500w/3800w)")
-    parser.add_argument("--check-dna-min", type=int, default=0, help="Hard-fail DNA sheets below N words (recommended: 90)")
-    parser.add_argument("--v80", action="store_true", help="Enforce full v8.0 strictness (depth floors + MIN 60 assets + MIN 90w DNA)")
+    parser.add_argument("--no-char-sheets", action="store_true", help="Allow 0 chr* sheets for B-Roll Lock-Sheet channels")
+    parser.add_argument("--check-depth", action="store_true", help="Hard-fail if .txt packs are below v9.0 floors (2800w/14000w/5250w)")
+    parser.add_argument("--check-dna-min", type=int, default=0, help="Hard-fail DNA/lock sheets below N words (recommended: 90)")
+    parser.add_argument("--v90", action="store_true", help="Enforce full v9.0 strictness (depth floors + smart char-sheet + MIN 60 + MIN 90w DNA)")
+    parser.add_argument("--v80", action="store_true", help="Backwards-compatible alias for --v90 strictness")
     args = parser.parse_args()
+
+    strict_v90 = bool(args.v90 or args.v80)
 
     results: dict[str, Any] = {}
     all_passed = True
@@ -548,8 +719,9 @@ def main() -> None:
             Path(args.assets),
             channel=args.channel,
             strict_floor=not args.soft_floor,
-            v80=args.v80,
-            dna_min=args.check_dna_min if args.check_dna_min > 0 else (MIN_DNA_WORDS_V80 if args.v80 else 0),
+            v90=strict_v90,
+            dna_min=args.check_dna_min if args.check_dna_min > 0 else (MIN_DNA_WORDS_V90 if strict_v90 else 0),
+            no_char_sheets=args.no_char_sheets,
         )
         results["assets"] = res
         all_passed = all_passed and res["passed"]
@@ -562,7 +734,7 @@ def main() -> None:
             Path(args.dir),
             check_depth=args.check_depth,
             dna_min=args.check_dna_min,
-            v80=args.v80,
+            v90=strict_v90,
             strict_floor=not args.soft_floor,
         )
         results["niche_dir"] = res

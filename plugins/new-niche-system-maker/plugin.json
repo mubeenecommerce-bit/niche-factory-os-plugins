@@ -1,12 +1,12 @@
 {
   "name": "new-niche-system-maker",
   "displayName": "Niche System Maker",
-  "version": "8.0.0",
+  "version": "9.0.0",
   "icon": "assets/niche_system_maker_icon.png",
-  "description": "Master Hub Plugin v8.0 — Permanent HARD Depth & Quality Floors (Act 5-6p >=1,800w / Breakdown 30-40p >=10,500w / Prompting 10-15p >=3,800w), MIN 60 Asset Bank (chr+loc+prp+veh), MIN 90w Anti-IP DNA Sheets, 5-10 Worked Examples MAX (zero filler tables), >=4 Non-Repeating Story Modes, Sanitized Negative Locks, Cloud-First Multi-Tab Docs + Sheet, 90/10 Visual Mirror, Triple-Flow TOP, and Unified 5-Plugin Auto-Sync.",
+  "description": "Master Hub Plugin v9.0 — Permanent HARD Master Floors (Act 6-8+p >=2,800w / Breakdown 40+p >=14,000w PURE HOW-TO / Prompting 15+p >=5,250w), SKILL_07 Niche-Bending 100x Viral Outlier Engine, 4 Non-Repeating Daily Viral Methods, 2-3 Competitor Outlier Teardowns, Strictly 5 Worked Examples MAX, Smart Character-Sheet vs B-Roll Lock-Sheet Law (60+ Assets, >=90w DNA), All 13 Visual DNA Styles (AST_001..AST_013) Auto-Linked, Sanitized Negatives, Cloud-First 4-Tab Docs + Master Sheet, Triple-Flow TOP, and Unified 5-Plugin Auto-Sync.",
   "suggestedPrompts": [
-    "Build or upgrade a channel to v8.0 HARD floors (5-6p Act / 30-40p Breakdown / 10-15p Prompting, 60+ assets, 90w+ DNA).",
-    "Run validate_niche_pack.py v8.0 with --check-depth --check-dna-min 90 to audit a channel pack.",
-    "Run Agent 00A (YPP Shield) + Agent 00B (Reference Edit DNA) and auto-sync all 5 plugins."
+    "Build or upgrade a channel to v9.0 FINAL MASTER FLOORS (6-8+p Act >=2,800w / 40+p Breakdown >=14,000w / 15+p Prompting >=5,250w, SKILL_07 Niche Bending, max 5 worked examples).",
+    "Run validate_niche_pack.py v9.0.0 with --v90 to audit depth floors, smart character-sheet rules, 60+ assets, and 90w+ DNA.",
+    "Apply SKILL_07 Niche-Bending 100x Engine + sync AST_001..AST_013 across all 6 connected plugins."
   ]
 }

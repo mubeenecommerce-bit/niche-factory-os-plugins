@@ -1,4 +1,4 @@
-"""Permanent Visual DNA Forge <-> Niche Factory OS <-> 3-Studio Bridge (v8.0).
+"""Permanent Visual DNA Forge <-> Niche Factory OS <-> 3-Studio Bridge (v9.0 — All 13 Forged Styles).
 
 Scans D:\\Visual_DNA_Forge\\channels\\CH_V* and builds a single canonical registry:
   D:\\Niche_Factory_Studio\\config\\VISUAL_DNA_MASTER_INDEX.json
@@ -9,7 +9,7 @@ and mirrors linked JSON + Markdown guides into ALL connected plugins:
   - prompting-maker-system
   - video-editor-studio (Video Editor Studio)
   - visual-dna-forge
-  - D:\\Skills md design\\
+  - D:\\Skills md design\\01_SYSTEM_SKILLS\\
 """
 
 from __future__ import annotations
@@ -28,13 +28,22 @@ OUT_MD = NF_ROOT / "config" / "VISUAL_DNA_LINKED_GUIDES.md"
 PLUGINS_ROOT = Path.home() / ".gemini" / "config" / "plugins"
 MIRROR_ROOT = Path(r"D:\Skills md design") if Path("D:\\").exists() else None
 
-# Explicit canonical mapping from Visual DNA packs -> Niche Factory channels
+# Complete canonical v9.0 mapping of all 13 forged styles (AST_001..AST_013 across CH_V01..CH_V14)
+# to all 10 active Niche Factory channels (+ 2 standalone anime reference packs).
 CHANNEL_LINKS = {
     "AST_001": {"channel_id": "N/A_CUSTOM", "slug": "three_brothers_anime", "status": "STANDALONE_REFERENCE"},
     "AST_002": {"channel_id": "N/A_CUSTOM", "slug": "salman_farsi_anime", "status": "STANDALONE_REFERENCE"},
     "AST_003": {"channel_id": "CH_012", "slug": "iron_chronicle_3d", "status": "LINKED_PRIMARY_ACTIVE"},
     "AST_004": {"channel_id": "CH_002", "slug": "born_in_lore", "status": "LINKED_PRIMARY_ACTIVE"},
     "AST_005": {"channel_id": "CH_002", "slug": "born_in_lore", "status": "LINKED_PRIMARY_ACTIVE"},
+    "AST_006": {"channel_id": "CH_001", "slug": "the_opening", "status": "LINKED_PRIMARY_ACTIVE"},
+    "AST_007": {"channel_id": "CH_003", "slug": "forgotten_fleet", "status": "LINKED_PRIMARY_ACTIVE"},
+    "AST_008": {"channel_id": "CH_004", "slug": "beyond_the_blue", "status": "LINKED_PRIMARY_ACTIVE"},
+    "AST_009": {"channel_id": "CH_005", "slug": "fatally_curious", "status": "LINKED_PRIMARY_ACTIVE"},
+    "AST_010": {"channel_id": "CH_009", "slug": "grim_history_2d", "status": "LINKED_PRIMARY_ACTIVE"},
+    "AST_011": {"channel_id": "CH_010", "slug": "lost_motors_archive", "status": "LINKED_PRIMARY_ACTIVE"},
+    "AST_012": {"channel_id": "CH_011", "slug": "imaginary_survival_pov", "status": "LINKED_PRIMARY_ACTIVE"},
+    "AST_013": {"channel_id": "CH_014", "slug": "pov_science_explores", "status": "LINKED_PRIMARY_ACTIVE"},
 }
 
 TARGET_PLUGINS = [
@@ -110,6 +119,9 @@ def scan_visual_dna() -> dict[str, Any]:
                 "linked_channel_id": link.get("channel_id", ""),
                 "linked_slug": link.get("slug", ""),
                 "sister_channel": raw.get("sister_channel", ""),
+                "animation_family": raw.get("animation_family", ""),
+                "style_complexity": raw.get("style_complexity", ""),
+                "palette_hex": raw.get("palette_hex", []),
                 "rendered_total": raw.get("rendered_total", raw.get("total_flow_images", "")),
                 "locked_json": str(lock_p) if lock_p else "",
                 "pdf_path": str(pdf_p) if pdf_p else "",
@@ -125,7 +137,7 @@ def scan_visual_dna() -> dict[str, Any]:
             by_channel.setdefault(slug, []).append(p["style_id"])
 
     return {
-        "schema_version": "8.0",
+        "schema_version": "9.0",
         "synced_at": now_iso,
         "source_dir": str(VDF_ROOT),
         "total_folders": len(packs),
@@ -137,19 +149,20 @@ def scan_visual_dna() -> dict[str, Any]:
 
 def render_md(index: dict[str, Any]) -> str:
     lines = [
-        "# VISUAL DNA FORGE — AUTO-LINKED MASTER VISUAL GUIDES (v8.0)",
+        "# VISUAL DNA FORGE — AUTO-LINKED MASTER VISUAL GUIDES (v9.0 · 13 FORGED STYLES)",
         "",
-        f"> **Auto-Generated:** `{index['synced_at']}` | **Source:** `{index['source_dir']}`",
+        f"> **Auto-Generated:** `{index['synced_at']}` | **Source:** `{index['source_dir']}` | **Locked Styles:** `{index['locked_styles_count']}`",
         "> Anytime ANY visual style is created or updated in `Visual DNA Forge`, re-run `python D:\\Niche_Factory_Studio\\scripts\\visual_dna_bridge.py` (automatically invoked by `sync_all_agency_plugins.py`!) so **Prompting System**, **Scene Breakdown Maker**, **Video Editor Studio**, and **Niche System Maker** stay 100% connected!",
         "",
-        "| Style ID | Folder | Linked Channel | Engines | PDF Proof | Status |",
-        "| :--- | :--- | :--- | :---: | :---: | :--- |",
+        "| Style ID | Folder | Linked Channel | Medium / Complexity | Engines | PDF Proof | Status |",
+        "| :--- | :--- | :--- | :--- | :---: | :---: | :--- |",
     ]
     for p in index["packs"]:
         eng_ids = ", ".join(e["engine_id"] for e in p["engines"]) or "—"
         ch = f"`{p['linked_channel_id']}` (`{p['linked_slug']}`)" if p["linked_channel_id"] else "—"
+        med = f"`{p.get('style_complexity') or p.get('animation_family') or '—'}`"
         pdf_lbl = f"`{p['pdf_size_mb']} MB`" if p["pdf_size_mb"] else "—"
-        lines.append(f"| **`{p['style_id']}`** | `{p['folder']}` | {ch} | `{eng_ids}` | {pdf_lbl} | `{p['status']}` |")
+        lines.append(f"| **`{p['style_id']}`** | `{p['folder']}` | {ch} | {med} | `{eng_ids}` | {pdf_lbl} | `{p['status']}` |")
     lines.append("")
     lines.append("## Engine Reference Details (Copy Verbatim When Updating Visuals)")
     for p in index["packs"]:
@@ -189,6 +202,7 @@ def sync_bridge() -> dict[str, Any]:
 
     return {
         "ok": True,
+        "schema_version": index["schema_version"],
         "locked_styles_count": index["locked_styles_count"],
         "total_folders": index["total_folders"],
         "channel_to_styles": index["channel_to_styles"],

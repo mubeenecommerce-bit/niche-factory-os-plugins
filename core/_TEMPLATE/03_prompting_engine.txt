@@ -1,47 +1,46 @@
 ================================================================================
-FILE 3: 03_prompting_engine.txt  (PHASE 2 — DUAL-PURPOSE JSON PROMPT ENGINE)
-Target Depth: 10-15 Pages MINIMUM (>= 3,800 words, target 4,200-5,200 words)
-ONLY 5-10 WORKED JSON EXAMPLES MAX | v8.0 SANITIZED NEGATIVES & >= 90w DNA
-Channel: <CHANNEL_NAME>  |  Version: v8.0
+FILE 3: 03_prompting_engine.txt  (PHASE 2 — CALIBRATED AST_* JSON PROMPT ENGINE)
+Hard Master Depth Floor: 15+ Pages MINIMUM (>= 5,250 words, target 5,600+ words)
+PRESERVE FORGED AST_001..AST_013 SYSTEMS | STRICTLY 5 WORKED SCENE JSONS MAX!
+Channel: <CHANNEL_NAME> (<CHANNEL_ID>)  |  Linked Visual DNA: <AST_00X>  |  Version: v9.0
 ================================================================================
 
-PART 1: PHASE 2 SYSTEM INSTRUCTIONS & INPUT CONTRACT
-- Input: (1) Approved Scene Breakdown (NAR + SC), (2) Master Asset Index (>= 60 assets, each >= 90w DNA).
-- Output: ONE standalone Dual-Purpose JSON block per scene (visual_style FIRST, exact 30-char file_prefix).
-- Batching Rule: Output strictly 5 scenes per batch during live production.
-- Anti-Append Rule: Upgrade rules IN-PLACE; never stack override banners at the bottom.
+PART 1: PHASE 2 INPUT CONTRACT, AST_* PRESERVATION & CLEAN IN-PLACE LAW
+- Input: (1) Approved Phase 1 Scene Breakdown (NAR_001..N + SC_001..N), (2) Smart 60+ Continuity / Asset Index (>= 90w DNA/lock each).
+- Output: ONE standalone Dual-Purpose JSON block per scene (visual_style FIRST, exact 30-char file_prefix matching visual_prompt start).
+- Live Episode Batching: Output strictly 5 scenes per turn during episode runs.
+- AST_* Preservation Law: NEVER delete or overwrite live-calibrated AST_001..AST_013 visual systems, palettes, or healed visual locks!
+- Anti-Append Rule: Edit rules IN-PLACE; never stack legacy override banners at the bottom.
 
-PART 2: 90/10 CALIBRATED VISUAL ENGINE & STYLE COMPLEXITY LOCK
-- Step 1: Literal 95% Calibration Mirror Pass on 3 reference frames (REF_01..REF_15).
-- Step 2: Lock 90% Immutable Studio Engine + 10% Safe Brand Swap (palette hex, lighting ratio, grain 1.5-2.5%).
-- Medium-Lock Buzzword Blocker: NEVER inject volumetric / 3D / photoreal / unreal / octane / hyper-detailed / oil painting / cinematic lighting on simple_2d / flat_vector / sticky channels.
-- Style Micro-Variants: Lock Top 2-3 in-style variants from STYLE_VARIANTS_LOCK.json.
+PART 2: CALIBRATED AST_* VISUAL DNA SUB-ENGINES (SYS_01..SYS_05) & MEDIUM LOCK
+- Literal 95% Calibration Mirror Pass -> 90% Immutable Studio Engine + 10% Brand Swap (linked to STYLE_VARIANTS_LOCK.json).
+- Document all calibrated sub-engines (SYS_01..SYS_05, MIN 3 matched 110% engines) with exact palette hex bands, luma/saturation floors, lens grammar, and atmospheric white-dot mask + 1.5-2.5% grain target.
+- Strict 2D Medium-Lock Buzzword Blocker (for sticky / flat_vector / simple_2d channels such as CH_009, CH_011, CH_014): NEVER inject 3D, Unreal, Octane, volumetric, photoreal, hyper-detailed, oil painting, CGI, or cinematic lighting!
 
-PART 3: >= 90w VERBATIM DNA BLOCKS & FLOW LOW-PRIORITY SAFETY SHIELDS
-- Verbatim DNA Law: Paste the FULL >= 90w pure visual DNA block for every @chr*, @loc*, @prp*, @veh* referenced in the scene. ZERO "same as before" shortcuts!
-- Anti-Whitewash Shield: matte midtones, 60-75% shadow balance, muted contrast, warm cream/slate highlights, zero bloom/flare.
-- Anti-Tear Motion Lock: 1 simple physics-safe motion per clip; HERO-VID (20-30%) vs STILL (70-80%).
-- End-Frame Handoff: PREVIOUS_END_FRAME (continuous) vs CLEAN_SCENE_CUT (jump).
-- Zero Narration Bleed: Spoken VO strictly outside visual_prompt; dialogue=false, lip_sync=false.
-- Wide-Shot Prop Guard: NEVER attach @prp* to WIDE / AERIAL / ESTABLISHING shots.
-- Meta-Token Ban: ZERO POST-EDIT / TELEMETRY / EDIT-ONLY / OVERLAY / LOWER-THIRD inside Flow fields.
+PART 3: SMART >= 90w VERBATIM DNA / B-ROLL LOCK INTEGRATION & FLOW SAFETY SHIELDS
+- Smart Reference & Continuity Integration:
+  * If requires_character_sheets == false (e.g., CH_001 The Opening): embed >= 90w B-Roll environment, tactile prop, and anonymous hands/back-3/4 framing locks (ZERO cartoon turnaround sheet tags!).
+  * If requires_character_sheets == true (all character/crew/creature/vehicle channels): paste FULL >= 90w verbatim Anti-IP DNA for every referenced @chr*, @loc*, @prp*, @veh* (ZERO "same as before" shortcuts!).
+- Anti-Whitewash & Anti-Tear Locks: matte midtones, 60-75% shadow control, zero pure-white bloom/flare; 1 simple physics-safe motion per clip; PREVIOUS_END_FRAME vs CLEAN_SCENE_CUT handoff.
+- Zero Narration Bleed & Wide-Shot Prop Ban: dialogue=false, lip_sync=false; NEVER attach @prp* to WIDE / AERIAL / ESTABLISHING shots; ZERO meta-tokens (POST-EDIT, TELEMETRY, OVERLAY, turns into dark silhouette).
 
-PART 4: SANITIZED NEGATIVE LOCKS (ZERO FILTER MISFIRES!)
-- Put anti-grid / anti-UI locks FIRST:
-  "no UI, no 4-grid, no 2x2 grid, no film border, no frame numbers, no sprocket holes, no text, no words, no letters, no numbers, no arrows, no speech bubbles, no watermark, no white-wash, no bloom, no black silhouette ending, no talking mouths"
-- SANITIZED SYMBOL SAFETY LAW: NEVER write explicit extremist, hate-symbol, or banned regime keywords (e.g., never write the S-word for wartime emblems) EVEN inside negative_prompt! Always use safe neutral wording:
+PART 4: SANITIZED NEGATIVE LOCKS (ZERO SAFETY FILTER MISFIRES!)
+- Place anti-grid / anti-UI locks FIRST:
+  "no UI, no 4-grid, no 2x2 grid, no split screen, no reference sheet, no film border, no frame numbers, no sprocket holes, no text, no words, no letters, no numbers, no arrows, no speech bubbles, no watermark, no white-wash, no bloom, no black silhouette ending, no talking mouths"
+- SANITIZED SYMBOL SAFETY LAW: NEVER write explicit extremist, hate-symbol, or banned regime keywords (never write the S-word for wartime emblems) EVEN inside negative_prompt! Always use neutral wording:
   "no historical regime emblems, no extremist symbols, no banned insignia, no political propaganda markings"
-- Silent Anti-IP Rule: Zero real/IP/celebrity/franchise names anywhere — including negative_prompt.
+- Zero celebrity, brand, franchise, movie, or game names anywhere — including negative_prompt.
 
-PART 5: DUAL-PURPOSE JSON SCHEMA & CALIBRATED STYLE CATALOG
-- Reference D:\Niche_Factory_Studio\00_MASTER_PROMPTING_BIBLE_vNext.md Section 2 verbatim.
-- [Paste bespoke NICHE-01..NICHE-XX style_lock strings verified from 2-min calibration frames.]
+PART 5: TRIPLE-FLOW EXECUTION WORKFLOW (PRO fast5/steady + FREE flow-mcp + 2K BROWSER)
+- Tier 1A Paid PRO (flow-connector / flow-auto-mcp): async wave dispatch via run_flow_fast_parallel.py (fast5 / turbo for 10-30 img labs; steady batch 4 / speed 4 for 50-300 scene episodes; safe batch 2 / speed 2 post-warning; 2K stills & 1080p clips).
+- Tier 1B Free Open-Source (GTAI-1/flow-mcp at D:\flow-mcp): Flow Login.cmd (CDP port 9333) + Flow Studio.cmd (http://127.0.0.1:8787), 23 tools (flow_agent_images 0-credit parallel stills, chain_previous, first_frame+last_frame, flow_extend, flow_continue).
+- Tier 1C Built-In Signed-In Flow Browser (flow.google.com): 2K / 4-image batch wave + page.reload() between batches + fresh Flow project per episode batch + zero CAPTCHA bypass.
 
-PART 6: WORKED DUAL-PURPOSE JSON EXAMPLES (STRICTLY 5-10 EXAMPLES MAX!)
-[Paste 5-10 golden verified JSON blocks covering: (1) Hero establishing, (2) Multi-character/hands interaction, (3) Vehicle/exterior wide without @prp*, (4) Macro prop/clue, (5) Dark-slate #07131d MG base plate, (6) Climax beat — every DNA >= 90w, sanitized negatives.]
+PART 6: WORKED SCENE-LEVEL DUAL-PURPOSE JSON EXAMPLES (STRICTLY 5 EXAMPLES MAX!)
+[Besides SYS_01..SYS_05 engine definitions, include AT MOST 5 complete worked scene-level bare JSON prompt blocks (SC_001..SC_005) covering: (1) Cold-strike hook establishing, (2) Character/anonymous-hands interaction, (3) Exterior/vehicle wide without @prp*, (4) Macro prop clue, (5) #07131d/#071726 X-ray or MG base plate — every DNA/lock >= 90w, sanitized negatives.]
 
-PART 7: FLOW LOW-PRIORITY TROUBLESHOOTING REPAIR MATRIX
-- White-wash | Tearing/morphing | 4-grid sheet leak | Baked text/UI | Floating @prp* | Film border | Policy misfire | Character/vehicle drift (exact symptom -> cause -> repair).
+PART 7: LOW-PRIORITY + fast5 PRO FLOW TROUBLESHOOTING & REPAIR MATRIX
+- Comprehensive symptom -> root cause -> exact JSON prompt repair matrix (white-wash, limb/hull morphing, 4-grid sheet leak, baked gibberish text/UI, floating @prp*, film-counter edge leak, safety filter misfire, medium drift).
 
-PART 8: 15x15 SAME_STUDIO_CHECK QA PROTOCOL
-- 2-Image Fast Calibration -> Max 2 heal rounds/system -> 15-vs-15 side-by-side rubric (>= 90% same studio) -> Lock decision & Triple-Flow dispatch check.
+PART 8: 15x15 SAME_STUDIO_CHECK QA RUBRIC & PRE-EDIT HANDOFF
+- 2-Image Fast Calibration -> max 2 heal rounds -> 15-vs-15 side-by-side scoring rubric (>= 90% studio parity across palette, line/lighting weight, composition, texture grain, and zero-text cleanliness) -> SC_001..SC_N disk integrity check before Video Editor Studio.

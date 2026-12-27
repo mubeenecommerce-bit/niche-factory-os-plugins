@@ -21,6 +21,7 @@ FLOW_AUTO_CMD = r"C:\Users\user\AppData\Roaming\npm\flow-auto.cmd"
 
 PROFILES = {
     "turbo":  {"wave": 6, "batch": 6, "speed": "5", "delay": "3-6",  "img_delay": "1-2"},
+    "fast5":  {"wave": 5, "batch": 5, "speed": "4", "delay": "4-7",  "img_delay": "1-2"},
     "steady": {"wave": 4, "batch": 4, "speed": "4", "delay": "5-8",  "img_delay": "1-2"},
     "safe":   {"wave": 2, "batch": 2, "speed": "2", "delay": "12-18", "img_delay": "3-5"},
 }
@@ -180,7 +181,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Visual DNA Forge v2.0.0 PRO — Ultra-Fast Parallel Flow MCP Runner")
     ap.add_argument("--queue", required=True)
     ap.add_argument("--folder", required=True)
-    ap.add_argument("--profile", choices=["turbo", "steady", "safe"], default="steady")
+    ap.add_argument("--profile", choices=["turbo", "fast5", "steady", "safe"], default="fast5")
     ap.add_argument("--max-items", type=int, default=100)
     ap.add_argument("--model", default="nano-banana-pro")
     args = ap.parse_args()
