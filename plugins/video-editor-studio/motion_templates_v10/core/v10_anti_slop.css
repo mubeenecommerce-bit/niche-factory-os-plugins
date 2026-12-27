@@ -1,0 +1,270 @@
+/* ============================================================================
+ * Video Editor OS v10.1 — Broadcast Anti-Slop Master Stylesheet (1920x1080)
+ * ZERO External CDN Imports | Strict Safe Zone: top:44 right:56 bottom:72 left:56
+ * Strictly 2 Primary + 1 Accent Channel DNA Inheritance
+ * ============================================================================ */
+
+:root {
+  --primary: #1E293B;
+  --secondary: #475569;
+  --accent: #D97706;
+  --bg-dark: #07131D;
+  --text-main: #F8FAFC;
+  --text-muted: #CBD5E1;
+  --text-dim: #94A3B8;
+  --alert-red: #DC2626;
+  --paper-bg: #F5F0E6;
+  --paper-ink: #1C1917;
+  --font-heading: "Bebas Neue", "Oswald", "Barlow Condensed", "Impact", "Arial Narrow", sans-serif;
+  --font-body: "Libre Franklin", "Inter", "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Cinzel", "Playfair Display", "Cormorant Garamond", "Georgia", serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", "Fira Code", "Cascadia Mono", "Consolas", monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  user-select: none;
+}
+
+#stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* ============================================================================
+ * COMPOSITING MODES: overlay (alpha) vs full_rescue (dark slate) vs transition
+ * ============================================================================ */
+#stage.mode-overlay {
+  background: transparent !important;
+}
+
+#stage.mode-full_rescue {
+  background:
+    radial-gradient(circle at 68% 44%, rgba(255, 255, 255, 0.045) 0%, transparent 56%),
+    radial-gradient(circle at 22% 72%, rgba(15, 23, 42, 0.65) 0%, transparent 60%),
+    linear-gradient(135deg, var(--bg-dark) 0%, #0D1B2A 52%, var(--bg-dark) 100%);
+}
+
+#stage.mode-transition {
+  background: transparent;
+}
+
+/* Full-bleed background plates (exempt from foreground safe-zone clamp) */
+.bg-bleed {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+}
+
+.rescue-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.065) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.065) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.rescue-subgrid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.025) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.rescue-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, transparent 52%, rgba(3, 8, 14, 0.64) 100%);
+}
+
+.film-grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.72) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+/* ============================================================================
+ * STRICT BROADCAST SAFE ZONE ANCHORS
+ * Envelope: top >= 44px, right >= 56px, bottom >= 72px, left >= 56px
+ * Max Safe Interior: width 1808px (x: 56..1864), height 964px (y: 44..1008)
+ * ============================================================================ */
+.v10-safe-frame {
+  position: absolute;
+  top: 44px;
+  right: 56px;
+  bottom: 72px;
+  left: 56px;
+  pointer-events: none;
+}
+
+.safe-tl {
+  position: absolute;
+  top: 58px;
+  left: 72px;
+  max-width: 960px;
+}
+
+.safe-tr {
+  position: absolute;
+  top: 58px;
+  right: 72px;
+  max-width: 540px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.safe-bl {
+  position: absolute;
+  bottom: 82px;
+  left: 72px;
+  max-width: 1120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.safe-br {
+  position: absolute;
+  bottom: 82px;
+  right: 72px;
+  max-width: 540px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================================================
+ * BROADCAST CARDS, PILLS, TYPOGRAPHY & BRACKETS
+ * ============================================================================ */
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.nowrap {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.v10-glass-card {
+  background: rgba(11, 20, 32, 0.91);
+  border: 1.5px solid rgba(148, 163, 184, 0.28);
+  border-radius: 12px;
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(8px);
+}
+
+.v10-accent-card {
+  background: rgba(11, 20, 32, 0.92);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.58);
+}
+
+.v10-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 22px;
+  background: rgba(10, 18, 30, 0.92);
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  white-space: nowrap;
+  max-width: 480px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+}
+
+.v10-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.v10-h1 {
+  font-family: var(--font-heading);
+  font-size: 54px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+.v10-h2 {
+  font-family: var(--font-heading);
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.04;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+.v10-meta {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--text-muted);
+}
+
+.v10-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: var(--accent);
+  border-style: solid;
+  pointer-events: none;
+}
+.v10-corner.tl { top: -1px; left: -1px; border-width: 3px 0 0 3px; }
+.v10-corner.tr { top: -1px; right: -1px; border-width: 3px 3px 0 0; }
+.v10-corner.bl { bottom: -1px; left: -1px; border-width: 0 0 3px 3px; }
+.v10-corner.br { bottom: -1px; right: -1px; border-width: 0 3px 3px 0; }
+
+.v10-status-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.v10-divider {
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent) 0%, rgba(148, 163, 184, 0.16) 100%);
+}

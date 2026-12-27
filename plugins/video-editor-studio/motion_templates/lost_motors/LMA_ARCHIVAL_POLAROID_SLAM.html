@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>LMA Archival Polaroid Slam</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Franklin:wght@400;600;700;800&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  font-family: 'Libre Franklin', 'Segoe UI', Arial, sans-serif;
+  color: #f1f5f9;
+  background: transparent;
+}
+.bg-slate {
+  background:
+    radial-gradient(circle at 72% 42%, rgba(34,211,238,0.10), transparent 52%),
+    linear-gradient(135deg, #07131d 0%, #0f1c2e 55%, #071018 100%);
+}
+.bg-grid::before {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(148,163,184,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148,163,184,0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+}
+.bebas { font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif; letter-spacing: 0.04em; }
+.safe-tl { position: fixed; top: 44px; left: 56px; }
+.safe-tr { position: fixed; top: 44px; right: 56px; max-width: 520px; white-space: nowrap; }
+.safe-bl { position: fixed; bottom: 72px; left: 56px; }
+.safe-br { position: fixed; bottom: 72px; right: 56px; white-space: nowrap; }
+.grain {
+  position: fixed; inset: 0; pointer-events: none; opacity: 0.06;
+  background-image: radial-gradient(rgba(255,255,255,0.6) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+</style>
+</head>
+<body class="">
+
+        <div style="position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2.2deg);background:#efe9db;padding:28px 28px 78px 28px;width:960px;box-shadow:0 30px 70px rgba(0,0,0,0.65);border-radius:4px;">
+          <div style="position:absolute;top:-22px;left:110px;width:180px;height:42px;background:rgba(245,235,200,0.75);transform:rotate(-8deg);"></div>
+          <div style="position:absolute;top:-22px;right:110px;width:180px;height:42px;background:rgba(245,235,200,0.75);transform:rotate(7deg);"></div>
+          <div style="width:100%;height:508px;background:#334155;filter:sepia(0.6) contrast(1.08);display:flex;align-items:center;justify-content:center;color:#e2e8f0;font-size:28px;font-weight:700;">[FLOW STILL INJECTED HERE]</div>
+          <div style="position:absolute;bottom:20px;left:34px;right:34px;display:flex;justify-content:space-between;color:#1e293b;font-weight:800;font-size:26px;letter-spacing:.08em;">
+            <span>DETROIT ARCHIVE</span><span>1984 · FINAL RUN</span>
+          </div>
+        </div>
+        
+<div class="grain"></div>
+</body>
+</html>

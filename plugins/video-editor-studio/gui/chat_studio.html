@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Editor Studio v10.1 — Strict Dual-Mode Autonomous Broadcast OS</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --card: #131c31;
+      --card-alt: #18233d;
+      --border: #24324f;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.45);
+      --se-accent: #0ea5e9;
+      --se-soft: rgba(14, 165, 233, 0.14);
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    body.mode-slow_english {
+      --accent: #0ea5e9;
+      --accent-soft: rgba(14, 165, 233, 0.14);
+      --accent-border: rgba(14, 165, 233, 0.48);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 12px;
+      background: var(--bg); color: var(--text);
+      font-family: "Segoe UI", Inter, system-ui, sans-serif;
+      font-size: 12.5px; line-height: 1.45;
+    }
+    a { color: #38bdf8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Header */
+    .hdr {
+      background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 15px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .hdr h1 { margin: 0; font-size: 15px; letter-spacing: 0.01em; display: flex; align-items: center; gap: 8px; }
+    .hdr small { color: #cbd5e1; font-size: 11px; display: block; margin-top: 2px; }
+
+    /* TOP-LEVEL STRICT MODE SWITCHER (MANDATORY ISOLATION) */
+    .mode-switcher-wrap {
+      background: var(--surface);
+      border: 1.5px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .mode-switcher-label {
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .mode-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
+    .mode-btn {
+      text-align: left; cursor: pointer;
+      background: var(--card); color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 10px; padding: 10px 12px;
+      transition: all 0.16s ease;
+    }
+    .mode-btn:hover { border-color: #475569; }
+    .mode-btn.active-fl {
+      background: rgba(16, 185, 129, 0.13);
+      border-color: #10b981;
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+    }
+    .mode-btn.active-se {
+      background: rgba(14, 165, 233, 0.14);
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.35);
+    }
+    .mode-btn .m-title { font-weight: 800; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+    .mode-btn .m-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .isolation-banner {
+      margin-top: 8px; padding: 7px 11px; border-radius: 8px;
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      font-size: 11.5px; font-weight: 600; color: #e2e8f0;
+    }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 9px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 700;
+      background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
+    }
+    .pill.fl { background: rgba(16, 185, 129, 0.18); color: #34d399; border-color: rgba(16, 185, 129, 0.45); }
+    .pill.se { background: rgba(14, 165, 233, 0.18); color: #38bdf8; border-color: rgba(14, 165, 233, 0.45); }
+    .pill.warn { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border-color: rgba(245, 158, 11, 0.4); }
+    .pill.err { background: rgba(239, 68, 68, 0.18); color: #f87171; border-color: rgba(239, 68, 68, 0.4); }
+
+    /* Broadcast Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .tbtn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      padding: 7px 12px; border-radius: 8px; font-weight: 700; font-size: 11.8px; cursor: pointer;
+    }
+    .tbtn:hover { color: var(--text); border-color: #475569; }
+    .tbtn.active { background: var(--accent); color: #04130e; border-color: var(--accent); }
+    body.mode-slow_english .tbtn.active { color: #031525; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 11px; padding: 12px 14px; margin-bottom: 10px;
+    }
+    .ctitle {
+      font-weight: 800; font-size: 13px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 9px; }
+    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+    label { display: block; font-size: 11px; font-weight: 700; color: #cbd5e1; margin: 7px 0 3px; }
+    input, select, textarea {
+      width: 100%; border: 1px solid var(--border); border-radius: 7px;
+      padding: 7px 9px; font: inherit; background: #0b1120; color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .btn {
+      border: 1px solid var(--border); background: var(--card-alt); color: var(--text);
+      padding: 6px 11px; border-radius: 7px; font-weight: 700; font-size: 11.5px; cursor: pointer;
+    }
+    .btn:hover { border-color: #64748b; background: #1e293b; }
+    .btn-accent { background: var(--accent); color: #04130e; border-color: var(--accent); }
+    .btn-accent:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-blue { background: #2563eb; color: #fff; border-color: #3b82f6; }
+    .item-row {
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 10px; margin-bottom: 6px; background: #0c1324;
+    }
+    .kpi-box {
+      background: #0b1222; border: 1px solid var(--border);
+      border-radius: 9px; padding: 9px 11px;
+    }
+    .kpi-num { font-size: 18px; font-weight: 800; color: var(--accent); }
+    .mono {
+      font-family: Consolas, "JetBrains Mono", monospace; font-size: 11px;
+      background: #050811; color: #cbd5e1; border: 1px solid var(--border);
+      padding: 9px 11px; border-radius: 8px; white-space: pre-wrap;
+      max-height: 230px; overflow-y: auto;
+    }
+    .prog-track { width: 100%; height: 9px; background: #1e293b; border-radius: 999px; overflow: hidden; margin: 6px 0; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #10b981, #0ea5e9); width: 0%; transition: width 0.3s ease; }
+    .toast {
+      position: fixed; right: 14px; bottom: 14px;
+      background: #10b981; color: #04130e; padding: 8px 13px;
+      border-radius: 8px; font-weight: 800; display: none; z-index: 150;
+    }
+  </style>
+</head>
+<body class="mode-faceless">
+
+<div class="hdr">
+  <div>
+    <h1>🎬 Video Editor Studio OS <span class="pill fl">v10.1 Autonomous</span></h1>
+    <small>7-Gate AI Flaw Code-Rescue • 40+ Broadcast Templates (25–35% Lock) • 5-Gate Skills Vault • Auto-Plug • Crash-Safe Batch Queue</small>
+  </div>
+  <div class="row">
+    <span id="connPill" class="pill warn">⏳ Connecting...</span>
+    <span id="todayPill" class="pill fl" style="cursor:pointer;" onclick="tab('t5')">Today: 0 Done</span>
+  </div>
+</div>
+
+<!-- MANDATORY TOP-LEVEL STRICT MODE SWITCHER -->
+<div class="mode-switcher-wrap">
+  <div class="mode-switcher-label">
+    <span>🛡️ STRICT WORKSPACE ISOLATION SWITCHER (ZERO CROSS-CHANNEL MIXING)</span>
+    <span id="activeModeBadge" class="pill fl">ACTIVE: FACELESS v10.1</span>
+  </div>
+  <div class="mode-grid">
+    <button id="btnModeFaceless" class="mode-btn active-fl" onclick="switchWorkspaceMode('faceless')">
+      <div class="m-title">
+        <span>🎬 FACELESS AUTONOMOUS MOTION STUDIO (v10.1)</span>
+        <span id="flCountBadge" class="pill fl">15 Channels</span>
+      </div>
+      <div class="m-sub">CH_001..CH_014 + AST_001..003 + Custom Faceless ONLY • &gt;0.45s VO Trim • 25–35% 40+ Templates • 7-Gate Code-Rescue</div>
+    </button>
+    <button id="btnModeSlowEnglish" class="mode-btn" onclick="switchWorkspaceMode('slow_english')">
+      <div class="m-title">
+        <span>🗣️ SLOW ENGLISH FAMILY STUDIO (Isolated)</span>
+        <span id="seCountBadge" class="pill se">10 Channels</span>
+      </div>
+      <div class="m-sub">Tony Baby, Anna, Robert, Miller, Watson, Jack, Carter, Andrew ONLY • 0.15s Dialogue Buffer • Lip-Sync Safe • 0% Faceless X-Ray</div>
+    </button>
+  </div>
+  <div id="isolationLawBanner" class="isolation-banner">
+    🔒 <b>Faceless Autonomous Pipeline Active:</b> Lists ONLY Faceless channels. Uses &gt;0.45s VO silence trim, AST_* LUTs &amp; 2+1 hex palette, 25–35% Broadcast Motion Templates, and 7-Gate AI Flaw Code-Rescue. Slow English channels are 100% hidden &amp; untouched.
+  </div>
+</div>
+
+<!-- LIVE PROGRESS BAR -->
+<div id="liveProgressBox" class="card" style="display:none;">
+  <div class="row" style="justify-content:space-between;">
+    <b id="progTitle">⏳ Running Pipeline...</b>
+    <span id="progPct" class="pill fl">0%</span>
+  </div>
+  <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+  <small id="progMsg" style="color:var(--muted);"></small>
+</div>
+
+<!-- 4 CORE BROADCAST TABS (+ SETTINGS/DONE UTILITY TAB) -->
+<div class="tabs">
+  <button class="tbtn active" data-t="t1" onclick="tab('t1')">[1. Single Video Edit]</button>
+  <button class="tbtn" data-t="t2" onclick="tab('t2')">[2. Multi-Video Batch Queue] <span id="batchCntPill" class="pill" style="padding:0 6px;">0</span></button>
+  <button class="tbtn" data-t="t3" onclick="tab('t3')">[3. ⚡ Auto-Plug / + Add New Channel]</button>
+  <button class="tbtn" data-t="t4" onclick="tab('t4')">[4. Channels, Vault &amp; Daily Evolution]</button>
+  <button class="tbtn" data-t="t5" onclick="tab('t5')">📂 Folders, PC &amp; Completed</button>
+</div>
+
+<!-- TAB 1: SINGLE VIDEO EDIT (STRICTLY FILTERED BY ACTIVE MODE) -->
+<div id="t1" class="panel active">
+  <div class="card">
+    <div class="ctitle">
+      <span id="t1HeaderTitle">🎬 Single Video Edit — Faceless Autonomous Motion Studio (v10.1)</span>
+      <span id="chSkillBadge" class="pill fl">_EDIT_SKILL.md Ready</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <label id="chSelectLabel">Isolated Faceless Channel (Slow English Never Shown Here)</label>
+        <select id="chSel" onchange="onChannelChanged()"></select>
+      </div>
+      <div>
+        <label>Episode / Video Title</label>
+        <div class="row">
+          <input id="vidTitle" style="flex:1;" placeholder="Auto-suggests from folder or click ✨ Auto-Name" />
+          <button class="btn" onclick="runAutoSuggest(true)">✨ Auto-Name</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="channelRuleSummary" class="item-row" style="margin-top:8px; font-size:11.5px;"></div>
+
+    <label>Worker Clips Folder * (`SC_001..SC_N` MP4/PNG)</label>
+    <div class="row">
+      <input id="clipsDir" style="flex:1;" placeholder="e.g. D:\Clips\Episode_01" />
+      <button class="btn" onclick="pickFolderTo('clipsDir')">🗂️ Browse</button>
+      <button class="btn" onclick="openFolderDirect('clipsDir')">📂 Explorer</button>
+    </div>
+
+    <!-- FACELESS-ONLY EXTERNAL VO ROW (HIDDEN IN SLOW ENGLISH MODE) -->
+    <div id="facelessVoBlock">
+      <label>External Voiceover / Narration Audio * (Faceless `&gt;0.45s` Silence Trim + Word-Timestamp Sync)</label>
+      <div class="row">
+        <input id="voAudio" style="flex:1;" placeholder="Select .wav / .mp3 narration track" />
+        <button class="btn" onclick="pickFileTo('voAudio')">📄 Browse VO</button>
+        <button class="btn" onclick="openFileDirect('voAudio')">▶ Play</button>
+      </div>
+    </div>
+
+    <!-- SLOW-ENGLISH-ONLY DIALOGUE PROTECTION NOTICE -->
+    <div id="slowEnglishAudioNotice" class="item-row" style="display:none; margin-top:8px; border-color:rgba(14,165,233,0.45);">
+      🗣️ <b>Slow English Dialogue &amp; Lip-Sync Protection ON:</b> Spoken dialogue is read directly from your clips with a mandatory <b>`0.15s` speech safety buffer</b>. Faceless external VO &amp; mechanical X-Ray Code-Rescue are <b>100% disabled</b>.
+    </div>
+
+    <div class="grid3" style="margin-top:6px;">
+      <div>
+        <label>Output Resolution</label>
+        <select id="resSel"><option value="1080p" selected>1080p (1920x1080 Broadcast)</option><option value="4K">4K (2160p)</option></select>
+      </div>
+      <div>
+        <label>Target Frame Rate</label>
+        <select id="fpsSel"><option value="30">30 FPS (Doc Cinema)</option><option value="60" selected>60 FPS (Smooth)</option></select>
+      </div>
+      <div>
+        <label>Optional Reference Video / URL</label>
+        <div class="row">
+          <input id="refVideo" style="flex:1;" placeholder="(Optional) Local MP4 or YT URL" />
+          <button class="btn" onclick="pickFileTo('refVideo')">📄</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:10px; justify-content:space-between;">
+      <div class="row" style="gap:12px;">
+        <label style="margin:0; display:inline-flex; align-items:center; gap:5px;"><input type="checkbox" id="capCheck" style="width:auto;" /> Burn Captions (.srt)</label>
+        <label id="mgToggleWrap" style="margin:0; display:inline-flex; align-items:center; gap:5px;"><input type="checkbox" id="mgCheck" style="width:auto;" checked /> ✨ 25–35% v10 Motion Templates &amp; 7-Gate Code-Rescue</label>
+        <label style="margin:0; display:inline-flex; align-items:center; gap:5px;"><input type="checkbox" id="mgSampleCheck" style="width:auto;" /> 30s Sample First</label>
+      </div>
+      <div class="row">
+        <button class="btn" onclick="checkGatesNow()">🛡️ Check Intake Gates</button>
+        <button class="btn" onclick="pushCurrentToBatchQueue()">➕ Send to Batch Queue</button>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+      <button class="btn btn-accent" onclick="lockAndLaunch('current')">⚡ Lock &amp; Start Edit in This Chat</button>
+      <button class="btn btn-blue" onclick="lockAndLaunch('new')">✨ Lock &amp; Start in Fresh Chat</button>
+      <button class="btn" onclick="renderDirectNow()">🎬 Local Direct Render</button>
+      <button class="btn" onclick="copyCmdOnly()">📋 Copy Prompt</button>
+    </div>
+    <pre id="singleExecOut" class="mono" style="margin-top:8px;">Select an isolated channel &amp; clips folder above to run Single Video Edit or queue into Batch Queue.</pre>
+  </div>
+</div>
+
+<!-- TAB 2: MULTI-VIDEO BATCH QUEUE (batch_edit_queue.py) -->
+<div id="t2" class="panel">
+  <div class="card">
+    <div class="ctitle">
+      <span>📦 Multi-Video &amp; Multi-Channel Unattended Batch Queue (`batch_edit_queue.py`)</span>
+      <div class="row">
+        <span id="batchStatusPill" class="pill fl">idle</span>
+        <button class="btn" onclick="refreshBatchQueue()">🔄 Refresh</button>
+      </div>
+    </div>
+    <p style="margin:0 0 8px; color:var(--muted); font-size:11.5px;">
+      Crash-safe `workspace/batch_jobs.json` + atomic `workspace/batch_state.json` checkpoints. Every job locks its own <b>`workflow_type` badge (`FACELESS v10.1` vs `SLOW ENGLISH ISOLATED`)</b> and runs `post_edit_self_learner.py` automatically after completion!
+    </p>
+    <div class="row" style="margin-bottom:10px;">
+      <button class="btn btn-accent" onclick="pushCurrentToBatchQueue()">➕ Add Current Tab-1 Draft to Queue</button>
+      <button class="btn" onclick="bulkScanToBatchQueue()">📁+ Smart Scan Multi-Video Parent Folder</button>
+      <button class="btn btn-blue" onclick="runBatchAction('run', false)">▶ Run Unattended Queue</button>
+      <button class="btn" onclick="runBatchAction('resume', false)">🔄 Crash-Safe Resume</button>
+      <button class="btn" onclick="runBatchAction('run', true)">🧪 Dry-Run Queue Verify</button>
+      <button class="btn" onclick="runBatchAction('clear', false)">🗑 Clear Queue</button>
+    </div>
+    <div id="batchJobsList"></div>
+    <pre id="batchOut" class="mono" style="margin-top:8px;">Queue ready. Add 2..10+ jobs across channels with zero workflow cross-contamination.</pre>
+  </div>
+</div>
+
+<!-- TAB 3: AUTO-PLUG / + ADD NEW CHANNEL (on_new_channel_added.py) -->
+<div id="t3" class="panel">
+  <div class="card">
+    <div class="ctitle">
+      <span>⚡ Auto-Plug New Channel Onboarding (`on_new_channel_added.py` + 5-Gate `auto_skill_resolver.py`)</span>
+      <span class="pill fl">4-Step Autonomous</span>
+    </div>
+    <p style="margin:0 0 8px; color:var(--muted); font-size:11.5px;">
+      Paste a new channel name + local Reference MP4 or YouTube URL -> extracts Brand DNA &amp; `REF_MOTION_DNA`, checks `VAULT_INDEX.json` &amp; `CATALOG_40_TEMPLATES.json` for `[MISSING_GAP]`, runs the 5-Gate Skill Auto-Installer, generates `_EDIT_SKILL.md`, and syncs to `VIDEO_EDITOR_MASTER_DB` &amp; `VIDEO_EDITOR_MASTER_BIBLE`!
+    </p>
+    <div class="grid2">
+      <div>
+        <label>1. Isolated Target Workflow *</label>
+        <select id="apWorkflow">
+          <option value="faceless">🎬 Faceless Autonomous Motion Studio (v10.1)</option>
+          <option value="slow_english">🗣️ Slow English Family Studio (Isolated 0.15s Buffer)</option>
+        </select>
+      </div>
+      <div>
+        <label>2. New Channel Display Name *</label>
+        <input id="apName" placeholder="e.g. Seismic Earth Forensics" oninput="syncAutoPlugSlug()" />
+      </div>
+    </div>
+    <div class="grid3">
+      <div>
+        <label>Channel Slug (`--channel`)</label>
+        <input id="apSlug" placeholder="e.g. seismic_earth_forensics" />
+      </div>
+      <div>
+        <label>Channel ID / Optional `AST_*`</label>
+        <input id="apAst" placeholder="e.g. AST_009 (optional)" />
+      </div>
+      <div>
+        <label>2+1 Brand Hex Palette (Anti-Slop Lock)</label>
+        <input id="apPalette" value="#0F172A,#334155,#D97706" placeholder="#Primary,#Secondary,#Accent" />
+      </div>
+    </div>
+    <label>3. Reference Video (Local MP4 Path or YouTube Competitor URL — `--ref`)</label>
+    <div class="row">
+      <input id="apRef" style="flex:1;" placeholder="e.g. D:\Refs\competitor_sample.mp4 or https://www.youtube.com/@Channel/videos" />
+      <button class="btn" onclick="pickFileTo('apRef')">📄 Pick Local MP4</button>
+    </div>
+    <label>4. Optional Special Editing / Graphic Capabilities (`--extra-needs` — triggers 5-Gate `auto_skill_resolver.py` if missing)</label>
+    <input id="apNeeds" placeholder="e.g. seismic waveform oscilloscope, dynasty lineage tree (optional)" />
+
+    <div class="row" style="margin-top:10px;">
+      <button class="btn" onclick="triggerAutoPlug(true)">🧪 Dry-Run Preview (Zero Production Mutation)</button>
+      <button class="btn btn-accent" onclick="triggerAutoPlug(false)">⚡ Auto-Plug Channel &amp; Sync to Master DB</button>
+    </div>
+    <pre id="apOut" class="mono" style="margin-top:8px;">Ready for 1-click Auto-Plug onboarding.</pre>
+  </div>
+</div>
+
+<!-- TAB 4: CHANNELS, VAULT & DAILY EVOLUTION -->
+<div id="t4" class="panel">
+  <div class="card">
+    <div class="ctitle">
+      <span>🌐 Hub-and-Spoke Cloud DB, 5-Gate Skills Vault, 40+ Templates &amp; Market-Proof Updater</span>
+      <div class="row">
+        <button class="btn btn-accent" onclick="runMarketProof('check_only')">🌐 Market-Proof Update Check</button>
+        <button class="btn" onclick="runMarketProof('apply_safe')">🛡️ Apply Safe Update (Snapshot + Rollback)</button>
+        <button class="btn" onclick="runMarketProof('weekly_market_scan')">📈 Weekly Outlier Scan</button>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin-bottom:10px;">
+      <div class="kpi-box">
+        <div style="font-size:11px; color:var(--muted);">PRE-BUILT `_EDIT_SKILL.md`</div>
+        <div id="kpiSkillsMd" class="kpi-num">0</div>
+        <small style="color:var(--muted);">Measured Hook/Body ASL &amp; Craft</small>
+      </div>
+      <div class="kpi-box">
+        <div style="font-size:11px; color:var(--muted);">5-GATE `VAULT_INDEX.json`</div>
+        <div id="kpiVault" class="kpi-num">0</div>
+        <small style="color:var(--muted);">100% Free/Local Progressive Skills</small>
+      </div>
+      <div class="kpi-box">
+        <div style="font-size:11px; color:var(--muted);">`motion_templates_v10/`</div>
+        <div id="kpiTemplates" class="kpi-num">40+</div>
+        <small style="color:var(--muted);">8 Broadcast Families (Safe-Zone Verified)</small>
+      </div>
+    </div>
+
+    <div id="cloudDbLinksBox" class="item-row" style="margin-bottom:10px;"></div>
+    <pre id="marketProofOut" class="mono" style="margin-bottom:10px;">Click [🌐 Market-Proof Update Check] to verify vault versions, 40+ templates safe-zones, and instant rollback readiness.</pre>
+
+    <div class="grid2">
+      <div>
+        <label>📜 Pre-Built Channel `_EDIT_SKILL.md` &amp; Isolated Presets</label>
+        <div id="editSkillsListBox" style="max-height:210px; overflow-y:auto;"></div>
+      </div>
+      <div>
+        <label>🧠 `skills_vault/VAULT_INDEX.json` (Lean 1-Line Triggers)</label>
+        <div id="vaultSkillsListBox" style="max-height:210px; overflow-y:auto;"></div>
+      </div>
+    </div>
+
+    <label style="margin-top:10px;">🎨 `CATALOG_40_TEMPLATES.json` (40+ Parameterized Broadcast Motion Templates)</label>
+    <div id="templatesCatalogBox" style="max-height:190px; overflow-y:auto;"></div>
+
+    <label style="margin-top:10px;">📈 `memory/daily_editor_evolution_log.md` (Day-by-Day Self-Learning Log)</label>
+    <pre id="evoLogBox" class="mono">No evolution entries loaded yet.</pre>
+  </div>
+</div>
+
+<!-- TAB 5: FOLDERS, PC BROWSER & COMPLETED -->
+<div id="t5" class="panel">
+  <div class="card">
+    <div class="ctitle"><span>🎵 Isolated Music Folders, SFX &amp; Export Directory</span></div>
+    <div class="grid2">
+      <div>
+        <label>Faceless Music Folder (`FACELESS_MUSIC_DIR`)</label>
+        <div class="row"><input id="flMusicDir" style="flex:1;" /><button class="btn" onclick="pickFolderTo('flMusicDir')">Browse</button></div>
+      </div>
+      <div>
+        <label>Slow English Music Folder (`SLOW_ENGLISH_MUSIC_DIR`)</label>
+        <div class="row"><input id="seMusicDir" style="flex:1;" /><button class="btn" onclick="pickFolderTo('seMusicDir')">Browse</button></div>
+      </div>
+      <div>
+        <label>Built-in WAV SFX Folder</label>
+        <div class="row"><input id="sfxDir" style="flex:1;" /><button class="btn" onclick="openFolderDirect('sfxDir')">📂</button></div>
+      </div>
+      <div>
+        <label>Final Export Output Folder</label>
+        <div class="row"><input id="exportDir" style="flex:1;" /><button class="btn" onclick="pickFolderTo('exportDir')">Browse</button></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:8px;">
+      <button class="btn btn-accent" onclick="saveSettings()">💾 Save Folders</button>
+      <button class="btn" onclick="scanMusic()">🔊 Scan Active Mode Music Library</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ctitle"><span>🏆 Today's Completed Videos &amp; Auto-Fix Health</span><button class="btn" onclick="refreshState()">🔄 Refresh</button></div>
+    <div id="completedList"></div>
+    <div id="issuesBox" style="margin-top:8px;"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  const pending = new Map();
+  let rpcId = 1;
+  let activeMode = "faceless"; // STRICTLY "faceless" | "slow_english"
+  let state = {
+    channels: [], faceless_channels: [], slow_english_channels: [],
+    config: {}, batch_queue: { jobs: [] }, edit_skills: [], vault_skills: [],
+    templates_v10: [], evolution_log_tail: "", editor_db_config: {}, completed_summary: {}, issues: []
+  };
+
+  function post(m) { window.parent.postMessage(m, "*"); }
+  function rpc(method, params) {
+    const id = rpcId++;
+    return new Promise((resolve, reject) => {
+      pending.set(id, { resolve, reject });
+      post({ jsonrpc: "2.0", id, method, params: params || {} });
+    });
+  }
+  function notify(method, params) { post({ jsonrpc: "2.0", method, params: params || {} }); }
+  window.addEventListener("message", (ev) => {
+    const m = ev.data;
+    if (!m || m.jsonrpc !== "2.0") return;
+    if (m.id !== undefined && m.method) { post({ jsonrpc: "2.0", id: m.id, result: {} }); return; }
+    if (m.id !== undefined && pending.has(m.id)) {
+      const p = pending.get(m.id); pending.delete(m.id);
+      m.error ? p.reject(new Error(m.error.message)) : p.resolve(m.result);
+    }
+  });
+
+  async function callTool(name, args) {
+    const res = await rpc("tools/call", { name, arguments: args || {} });
+    if (res && res.isError) {
+      const msg = (res.content || []).map(x => x.text || "").join(" ").trim() || `Tool ${name} error`;
+      throw new Error(msg);
+    }
+    return res?.structuredContent || res || {};
+  }
+
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.style.display = "block";
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => el.style.display = "none", 2800);
+  }
+
+  function tab(id) {
+    document.querySelectorAll(".tbtn").forEach(b => b.classList.toggle("active", b.dataset.t === id));
+    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === id));
+  }
+
+  function getIsolatedChannels(mode) {
+    const list = (state.channels || []).filter(c => (c.workflow_type || c.niche) === mode);
+    return list;
+  }
+
+  async function switchWorkspaceMode(mode) {
+    activeMode = mode === "slow_english" ? "slow_english" : "faceless";
+    document.body.className = `mode-${activeMode}`;
+    const isFl = activeMode === "faceless";
+
+    document.getElementById("btnModeFaceless").className = "mode-btn" + (isFl ? " active-fl" : "");
+    document.getElementById("btnModeSlowEnglish").className = "mode-btn" + (!isFl ? " active-se" : "");
+
+    const badge = document.getElementById("activeModeBadge");
+    badge.className = "pill " + (isFl ? "fl" : "se");
+    badge.textContent = isFl ? "ACTIVE: FACELESS v10.1" : "ACTIVE: SLOW ENGLISH ISOLATED";
+
+    document.getElementById("isolationLawBanner").innerHTML = isFl
+      ? "🔒 <b>Faceless Autonomous Pipeline Active:</b> Lists ONLY Faceless channels (<code>CH_001..CH_014</code> + <code>AST_001..003</code> + Custom Faceless). Enforces <code>&gt;0.45s</code> VO silence trim, <code>AST_*</code> LUTs &amp; 2+1 brand hexes, <code>25–35%</code> 40+ Broadcast Templates, and 7-Gate AI Flaw Code-Rescue. Slow English channels are 100% hidden."
+      : "🛡️ <b>Slow English Family Studio Active (100% Isolated):</b> Lists ONLY Slow English Family/Baby channels (Tony Baby, Anna, Robert, Miller, Watson, Jack, Carter, Andrew, Husky). Preserves <code>0.15s</code> spoken dialogue buffer, family lip-sync protection, and <code>slow_english_presets.md</code>. Faceless channels &amp; X-Ray Code-Rescue are 100% disabled.";
+
+    document.getElementById("t1HeaderTitle").textContent = isFl
+      ? "🎬 Single Video Edit — Faceless Autonomous Motion Studio (v10.1)"
+      : "🗣️ Single Video Edit — Slow English Family Studio (Isolated)";
+    document.getElementById("chSelectLabel").textContent = isFl
+      ? "Isolated Faceless Channel (Slow English Never Listed Here)"
+      : "Isolated Slow English Channel (Faceless Never Listed Here)";
+
+    document.getElementById("facelessVoBlock").style.display = isFl ? "block" : "none";
+    document.getElementById("slowEnglishAudioNotice").style.display = isFl ? "none" : "block";
+    document.getElementById("mgToggleWrap").style.display = isFl ? "inline-flex" : "none";
+    document.getElementById("fpsSel").value = isFl ? "30" : "60";
+    document.getElementById("apWorkflow").value = activeMode;
+
+    renderChannelSelect();
+    try { await callTool("set_workspace_mode", { workflow_type: activeMode }); } catch (_) {}
+  }
+
+  function renderChannelSelect() {
+    const flList = getIsolatedChannels("faceless");
+    const seList = getIsolatedChannels("slow_english");
+    document.getElementById("flCountBadge").textContent = `${flList.length} Channels`;
+    document.getElementById("seCountBadge").textContent = `${seList.length} Channels`;
+
+    const activeList = activeMode === "faceless" ? flList : seList;
+    const sel = document.getElementById("chSel");
+    sel.innerHTML = activeList.map(c => `<option value="${c.key}">${c.name}</option>`).join("");
+    onChannelChanged();
+  }
+
+  function onChannelChanged() {
+    const ch = getIsolatedChannels(activeMode).find(c => c.key === document.getElementById("chSel").value);
+    if (!ch) return;
+    const isFl = activeMode === "faceless";
+    const badge = document.getElementById("chSkillBadge");
+    badge.className = "pill " + (isFl ? "fl" : "se");
+    badge.textContent = isFl ? (ch.edit_skill_exists ? "✓ _EDIT_SKILL.md Locked" : "v10.1 Blueprint Ready") : "✓ 0.15s Dialogue Lock";
+
+    const pal = (ch.palette_hex || []).map(h => `<span class="pill" style="border-color:${h};">${h}</span>`).join(" ");
+    document.getElementById("channelRuleSummary").innerHTML = isFl
+      ? `<b>${ch.channel_id || ch.key}</b> • Hook/Body ASL: <b>${ch.hook_asl_sec || 2.6}s / ${ch.target_clip_seconds}s</b> • Tail Trim: <b>-${ch.tail_trim_sec || 1.1}s</b> • VO Trim: <b>&gt;0.45s</b> • MG Target: <b>${ch.mg_target_pct || "25%-35%"}</b> • Palette: ${pal}<br/><small style="color:var(--muted);">Skill File: <code>${ch.edit_skill_file || ""}</code> — ${ch.summary || ""}</small>`
+      : `<b>${ch.channel_id || ch.key}</b> • Pacing: <b>${ch.target_clip_seconds}s</b> • Speech Safety Cushion: <b>0.15s</b> • BGM Duck: <b>${ch.bgm_duck_db} dB</b> • Code-Rescue: <b>DISABLED (Family Lip-Sync Safe)</b><br/><small style="color:var(--muted);">Preset Bible: <code>${ch.bible_file}</code> — ${ch.summary || ""}</small>`;
+  }
+
+  function buildCurrentDraft() {
+    const chKey = document.getElementById("chSel").value;
+    const ch = getIsolatedChannels(activeMode).find(c => c.key === chKey) || {};
+    const isFl = activeMode === "faceless";
+    return {
+      channel_key: chKey,
+      channel_name: ch.name || chKey,
+      niche: activeMode,
+      workflow_type: activeMode,
+      video_title: document.getElementById("vidTitle").value.trim() || "Episode_01",
+      clips_dir: document.getElementById("clipsDir").value.trim(),
+      vo_audio_path: isFl ? document.getElementById("voAudio").value.trim() : "",
+      reference_video_path: document.getElementById("refVideo").value.trim(),
+      enable_captions: document.getElementById("capCheck").checked,
+      enable_motion_graphics: isFl ? document.getElementById("mgCheck").checked : false,
+      motion_30s_sample_only: document.getElementById("mgSampleCheck").checked,
+      fps: Number(document.getElementById("fpsSel").value || (isFl ? 30 : 60)),
+      resolution: document.getElementById("resSel").value || "1080p",
+    };
+  }
+
+  async function runAutoSuggest(force = false) {
+    const c = document.getElementById("clipsDir").value.trim();
+    const v = document.getElementById("voAudio").value.trim();
+    const rf = document.getElementById("refVideo").value.trim();
+    if (!c && !v && !rf) { toast("Select a Clips Folder or VO file first!"); return; }
+    try {
+      const r = await callTool("suggest_video_name", { clips_dir: c, vo_audio_path: v, reference_video_path: rf });
+      if (r.suggested_title && (force || !document.getElementById("vidTitle").value.trim())) {
+        document.getElementById("vidTitle").value = r.suggested_title;
+      }
+      // Strictly respect workflow isolation: only auto-pick channel if it belongs to activeMode!
+      if (r.detected_channel_key) {
+        const matchInMode = getIsolatedChannels(activeMode).find(x => x.key === r.detected_channel_key);
+        if (matchInMode) {
+          document.getElementById("chSel").value = matchInMode.key;
+          onChannelChanged();
+        }
+      }
+      toast(`Suggested: ${r.suggested_title}`);
+    } catch (e) { toast(e.message); }
+  }
+
+  async function checkGatesNow() {
+    const it = buildCurrentDraft();
+    const r = await callTool("check_intake_gates", {
+      channel_key: it.channel_key,
+      clips_dir: it.clips_dir,
+      vo_audio_path: it.vo_audio_path,
+      reference_video_path: it.reference_video_path,
+    });
+    document.getElementById("singleExecOut").textContent = JSON.stringify(r, null, 2);
+    toast(r.ok ? "✓ Intake Gates Passed!" : "⚠️ Check Intake Gate Blockers");
+  }
+
+  async function lockSingleJob() {
+    const it = buildCurrentDraft();
+    if (!it.clips_dir) { toast("Worker Clips Folder is required!"); return null; }
+    const r = await callTool("setup_editor_job", {
+      items: [it],
+      use_swarm: false,
+      local_root: document.getElementById("exportDir").value,
+    });
+    if (r.state) applyState(r.state);
+    return r.job;
+  }
+
+  async function copyTextSafe(txt) {
+    if (navigator.clipboard?.writeText) { try { await navigator.clipboard.writeText(txt); return true; } catch (_) {} }
+    const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+
+  async function lockAndLaunch(target) {
+    try {
+      const job = await lockSingleJob();
+      if (!job) return;
+      document.getElementById("singleExecOut").textContent = job.master_chat_prompt || "";
+      const params = { role: "user", content: [{ type: "text", text: job.master_chat_prompt }] };
+      if (target === "new") params._meta = { "com.google.antigravity/message": { target: "new" } };
+      await rpc("ui/message", params);
+      toast(target === "new" ? "✨ Launched in Fresh Chat!" : "⚡ Launched in Current Chat!");
+    } catch (e) {
+      toast("Prompt copied to clipboard — Ctrl+V in chat!");
+    }
+  }
+
+  async function copyCmdOnly() {
+    const job = await lockSingleJob();
+    if (!job) return;
+    document.getElementById("singleExecOut").textContent = job.master_chat_prompt || "";
+    await copyTextSafe(job.master_chat_prompt || "");
+    toast("📋 Prompt copied!");
+  }
+
+  async function renderDirectNow() {
+    const job = await lockSingleJob();
+    if (!job) return;
+    document.getElementById("singleExecOut").textContent = "⏳ Rendering MP4 + Post-Render QC...";
+    const r = await callTool("render_active_job", {});
+    document.getElementById("singleExecOut").textContent = JSON.stringify(r, null, 2);
+    await refreshState();
+  }
+
+  /* TAB 2: BATCH QUEUE */
+  async function pushCurrentToBatchQueue() {
+    const it = buildCurrentDraft();
+    try {
+      const r = await callTool("manage_batch_queue", {
+        action: "add",
+        channel: it.channel_key,
+        workflow: activeMode,
+        title: it.video_title,
+        clips_dir: it.clips_dir,
+        vo_audio: it.vo_audio_path,
+        ref_video: it.reference_video_path,
+        fps: it.fps,
+        resolution: it.resolution,
+      });
+      if (r.state) applyState(r.state);
+      document.getElementById("batchOut").textContent = JSON.stringify(r.batch, null, 2);
+      toast(`Queued into Batch Queue (${activeMode.toUpperCase()})!`);
+      tab("t2");
+    } catch (e) { toast(e.message); }
+  }
+
+  async function bulkScanToBatchQueue() {
+    const pick = await callTool("pick_windows_folder", { title: "Select Parent Folder Containing Multiple Video Subfolders" });
+    if (!pick.path) return;
+    const defCh = document.getElementById("chSel").value;
+    const scan = await callTool("scan_multi_video_root", { root_dir: pick.path, default_channel_key: defCh });
+    let added = 0;
+    for (const it of (scan.items || [])) {
+      const wf = it.niche === "faceless" ? "faceless" : "slow_english";
+      const r = await callTool("manage_batch_queue", {
+        action: "add",
+        channel: it.channel_key,
+        workflow: wf,
+        title: it.video_title,
+        clips_dir: it.clips_dir,
+        vo_audio: it.vo_audio_path || "",
+        ref_video: it.reference_video_path || "",
+        fps: it.fps || 30,
+        resolution: "1080p",
+      });
+      if (r.state) applyState(r.state);
+      added++;
+    }
+    toast(`Queued ${added} video folder(s) with isolated workflow badges!`);
+  }
+
+  async function runBatchAction(action, dryRun) {
+    document.getElementById("batchOut").textContent = `⏳ Running batch_edit_queue.py (${action}, dry_run=${dryRun})...`;
+    try {
+      const r = await callTool("manage_batch_queue", { action, dry_run: dryRun });
+      if (r.state) applyState(r.state);
+      document.getElementById("batchOut").textContent = JSON.stringify(r.batch, null, 2);
+      toast(`Batch ${action} complete!`);
+    } catch (e) {
+      document.getElementById("batchOut").textContent = `ERROR: ${e.message}`;
+    }
+  }
+
+  async function refreshBatchQueue() {
+    const r = await callTool("manage_batch_queue", { action: "status" });
+    if (r.state) applyState(r.state);
+  }
+
+  function renderBatchQueue() {
+    const bq = state.batch_queue || { jobs: [], checkpoints: {}, queue_status: "idle" };
+    const jobs = bq.jobs || [];
+    document.getElementById("batchCntPill").textContent = String(jobs.length);
+    document.getElementById("batchStatusPill").textContent = `${bq.queue_status || "idle"} (${bq.completed_count || 0}/${jobs.length})`;
+    const box = document.getElementById("batchJobsList");
+    if (!jobs.length) {
+      box.innerHTML = `<div class="item-row" style="color:var(--muted);">Batch Queue is empty. Add 2..10+ jobs from Tab 1 or Smart Scan Multi-Folder.</div>`;
+      return;
+    }
+    box.innerHTML = jobs.map(j => {
+      const isFl = j.workflow_type === "faceless";
+      const cp = (bq.checkpoints || {})[j.job_id] || {};
+      const wfPill = `<span class="pill ${isFl ? "fl" : "se"}">${j.workflow_badge || (isFl ? "FACELESS v10.1" : "SLOW ENGLISH ISOLATED")}</span>`;
+      const stPill = `<span class="pill ${cp.status === "completed" ? "fl" : "warn"}">${cp.status || j.status}</span>`;
+      return `<div class="item-row row" style="justify-content:space-between;">
+        <div>
+          <b>${j.job_id}</b> — <b>${j.channel_name}</b> ${wfPill} ${stPill}<br/>
+          <small style="color:var(--muted);">Title: <code>${j.video_title}</code> • ${j.resolution}@${j.fps}fps • Last Phase: <code>${cp.last_phase || "queued"}</code> • Self-Learner: <b>${cp.self_learner_logged ? "✓ Logged" : "Pending"}</b></small>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  /* TAB 3: AUTO-PLUG */
+  function syncAutoPlugSlug() {
+    const nm = document.getElementById("apName").value;
+    document.getElementById("apSlug").value = nm.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+  }
+
+  async function triggerAutoPlug(dryRun) {
+    const name = document.getElementById("apName").value.trim();
+    const slug = document.getElementById("apSlug").value.trim();
+    if (!name && !slug) { toast("Enter a Channel Name first!"); return; }
+    const out = document.getElementById("apOut");
+    out.textContent = `⏳ Running on_new_channel_added.py (${dryRun ? "DRY-RUN 5-Gate Preview" : "LIVE Auto-Plug + Cloud DB Sync"})...`;
+    try {
+      const r = await callTool("auto_plug_channel", {
+        channel_slug: slug || name,
+        channel_name: name || slug,
+        workflow: document.getElementById("apWorkflow").value,
+        ref: document.getElementById("apRef").value.trim(),
+        ast_style: document.getElementById("apAst").value.trim(),
+        palette: document.getElementById("apPalette").value.trim(),
+        extra_needs: document.getElementById("apNeeds").value.trim(),
+        dry_run: dryRun,
+      });
+      if (r.state) applyState(r.state);
+      out.textContent = JSON.stringify(r.auto_plug, null, 2);
+      toast(dryRun ? "✓ Dry-Run 5-Gate Scorecard Ready!" : "⚡ New Channel Auto-Plugged!");
+    } catch (e) {
+      out.textContent = `ERROR: ${e.message}`;
+      toast(e.message);
+    }
+  }
+
+  /* TAB 4: VAULT, TEMPLATES, CLOUD DB & MARKET-PROOF UPDATER */
+  async function runMarketProof(mode) {
+    const out = document.getElementById("marketProofOut");
+    out.textContent = `⏳ Running market_proof_updater.py --${mode.replace(/_/g, "-")}...`;
+    try {
+      const r = await callTool("run_market_proof_check", { mode });
+      if (r.state) applyState(r.state);
+      out.textContent = JSON.stringify(r.updater, null, 2);
+      toast(`Market-Proof (${mode}): ${r.updater?.status}`);
+    } catch (e) {
+      out.textContent = `ERROR: ${e.message}`;
+    }
+  }
+
+  function renderVaultAndEvolution() {
+    const skillsMd = state.edit_skills || [];
+    const vaultSk = state.vault_skills || [];
+    const tpls = state.templates_v10 || [];
+    document.getElementById("kpiSkillsMd").textContent = String(skillsMd.length);
+    document.getElementById("kpiVault").textContent = String(vaultSk.length);
+    document.getElementById("kpiTemplates").textContent = String(tpls.length || "40+");
+
+    const db = state.editor_db_config || {};
+    const sheetUrl = db.video_editor_master_sheet?.url || "https://docs.google.com/spreadsheets/d/1IHxjdex4POFsbPDDnEEXLmyQdcJ9k_8zd0PmAUnEgVk/edit";
+    const docUrl = db.video_editor_master_bible_doc?.url || "https://docs.google.com/document/d/1XX0VcsdPSSGYRQWB0Z6PA0mOEe0pLpjb_AP7TX2rC7w/edit";
+    const pillarUrl = db.parent_pillar_sheet?.url || "https://docs.google.com/spreadsheets/d/1CqRSfgjJKZuFkxsX_T6JqCGEDPTIrqm1heZFNgjbUbI/edit";
+
+    document.getElementById("cloudDbLinksBox").innerHTML = `
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <b>☁️ Hub-and-Spoke Live Google Workspace Databases (1-to-1 `.xlsx` Synced):</b><br/>
+          📊 <a href="${sheetUrl}" target="_blank"><b>VIDEO_EDITOR_MASTER_DB (4-Tab Google Sheet)</b></a> &nbsp;|&nbsp;
+          📘 <a href="${docUrl}" target="_blank"><b>VIDEO_EDITOR_MASTER_BIBLE (Single Multi-Tab Google Doc)</b></a> &nbsp;|&nbsp;
+          🏛️ <a href="${pillarUrl}" target="_blank">Parent Pillar Hub</a>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("editSkillsListBox").innerHTML = skillsMd.length
+      ? skillsMd.map(s => `<div class="item-row row" style="justify-content:space-between;"><code>${s.file}</code><span class="pill fl">${s.size_kb} KB</span></div>`).join("")
+      : `<div class="item-row" style="color:var(--muted);">Pre-building channel_edit_skills/*_EDIT_SKILL.md...</div>`;
+
+    document.getElementById("vaultSkillsListBox").innerHTML = vaultSk.length
+      ? vaultSk.map(v => `<div class="item-row"><b>${v.skill_id}</b> <span class="pill fl">ROI ${v.roi_score || 90}</span><br/><small style="color:var(--muted);">${v.trigger_when_1line || ""}</small></div>`).join("")
+      : `<div class="item-row" style="color:var(--muted);">Loading skills_vault/VAULT_INDEX.json...</div>`;
+
+    document.getElementById("templatesCatalogBox").innerHTML = tpls.length
+      ? `<div class="grid3">` + tpls.map(t => `<div class="item-row"><b><code>${t.template_id}</code></b><br/><small style="color:var(--muted);">${t.family || ""} • ${t.mode || "overlay"}</small></div>`).join("") + `</div>`
+      : `<div class="item-row" style="color:var(--muted);">40+ Broadcast Templates across 8 Families (motion_templates_v10/CATALOG_40_TEMPLATES.json).</div>`;
+
+    if (state.evolution_log_tail) {
+      document.getElementById("evoLogBox").textContent = state.evolution_log_tail;
+    }
+  }
+
+  /* FOLDERS & HELPERS */
+  async function pickFolderTo(id) {
+    const r = await callTool("pick_windows_folder", { initial_dir: document.getElementById(id).value || "" });
+    if (r.path) {
+      document.getElementById(id).value = r.path;
+      if (id === "clipsDir") runAutoSuggest(false);
+    }
+  }
+  async function pickFileTo(id) {
+    const r = await callTool("pick_windows_files", {});
+    if (r.paths && r.paths.length) {
+      document.getElementById(id).value = r.paths[0];
+      if (id === "voAudio") runAutoSuggest(false);
+    }
+  }
+  async function openFolderDirect(id) {
+    const p = document.getElementById(id).value;
+    if (p) await callTool("open_pc_folder", { path: p });
+  }
+  async function openFileDirect(id) {
+    const p = document.getElementById(id).value;
+    if (p) await callTool("open_pc_file", { path: p });
+  }
+  async function saveSettings() {
+    await callTool("save_editor_settings", {
+      local_output_dir: document.getElementById("exportDir").value,
+      slow_english_music_dir: document.getElementById("seMusicDir").value,
+      faceless_music_dir: document.getElementById("flMusicDir").value,
+      sfx_dir: document.getElementById("sfxDir").value,
+    });
+    toast("Folders saved!");
+  }
+  async function scanMusic() {
+    await saveSettings();
+    const r = await callTool("scan_music_library", { niche: activeMode });
+    toast(`Scanned ${r.tracks_count} tracks (${activeMode})!`);
+  }
+
+  function applyState(s) {
+    state = s || state;
+    document.getElementById("seMusicDir").value = state.config?.slow_english_music_dir || "";
+    document.getElementById("flMusicDir").value = state.config?.faceless_music_dir || "";
+    document.getElementById("sfxDir").value = state.config?.sfx_dir || "";
+    document.getElementById("exportDir").value = state.config?.local_output_dir || "";
+    document.getElementById("todayPill").textContent = `Today: ${state.completed_summary?.today_count || 0} Done`;
+
+    renderChannelSelect();
+    renderBatchQueue();
+    renderVaultAndEvolution();
+
+    const list = state.completed_summary?.recent_items || [];
+    document.getElementById("completedList").innerHTML = list.length
+      ? list.map(it => `<div class="item-row row" style="justify-content:space-between;"><div><b>${it.channel_name}</b> — <code>${it.video_title}</code></div><button class="btn" onclick="callTool('open_pc_file',{path:'${String(it.output_mp4||"").replace(/\\/g,"\\\\")}'})">▶ Watch</button></div>`).join("")
+      : `<div class="item-row" style="color:var(--muted);">No completed renders logged today yet.</div>`;
+
+    const prog = state.job_progress || {};
+    const pbox = document.getElementById("liveProgressBox");
+    if (prog.status && prog.status !== "idle") {
+      pbox.style.display = "block";
+      document.getElementById("progFill").style.width = `${prog.percent || 0}%`;
+      document.getElementById("progPct").textContent = `${prog.percent || 0}%`;
+      document.getElementById("progTitle").textContent = `${prog.current_phase || prog.status}`;
+      document.getElementById("progMsg").textContent = prog.message || "";
+    } else {
+      pbox.style.display = "none";
+    }
+  }
+
+  async function refreshState() {
+    const s = await callTool("get_studio_state", {});
+    applyState(s);
+  }
+
+  async function init() {
+    try {
+      await rpc("ui/initialize", { appInfo: { name: "video-editor-studio", version: "10.1.0" }, appCapabilities: {}, protocolVersion: "2026-01-26" });
+      notify("ui/notifications/initialized", {});
+      new ResizeObserver(() => notify("ui/notifications/size-changed", { width: document.documentElement.scrollWidth, height: Math.min(860, document.documentElement.scrollHeight) })).observe(document.body);
+      await refreshState();
+      if (state.config?.active_workspace_mode) {
+        await switchWorkspaceMode(state.config.active_workspace_mode);
+      }
+      document.getElementById("connPill").className = "pill fl";
+      document.getElementById("connPill").textContent = "🟢 v10.1 Live";
+    } catch (e) {
+      document.getElementById("connPill").textContent = "🔴 Offline";
+    }
+  }
+  init();
+</script>
+</body>
+</html>

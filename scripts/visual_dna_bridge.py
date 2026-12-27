@@ -14,10 +14,13 @@ and mirrors linked JSON + Markdown guides into ALL connected plugins:
 
 from __future__ import annotations
 
+import argparse
 import datetime
 import json
 import re
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -176,7 +179,67 @@ def render_md(index: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def sync_bridge() -> dict[str, Any]:
+def _trigger_ve_v10_style_autoplug(
+    index: dict[str, Any],
+    notify_slug: str = "",
+    dry_run: bool = False,
+) -> list[dict[str, Any]]:
+    """Lightweight non-breaking v10.1 hook into Video Editor Studio `on_new_channel_added.py`.
+
+    Runs AFTER all 6 plugins receive the byte-identical `visual_dna_index.json` so 6-plugin
+    SHA-256 parity is 100% preserved!
+    """
+    ve_root = PLUGINS_ROOT / "video-editor-studio"
+    hook_script = ve_root / "scripts" / "on_new_channel_added.py"
+    if not hook_script.is_file():
+        return []
+
+    known_style_ids = set(CHANNEL_LINKS.keys())
+    candidates: list[dict[str, Any]] = []
+    for p in index.get("packs") or []:
+        sid = str(p.get("style_id") or "")
+        slug = str(p.get("linked_slug") or "").strip()
+        if notify_slug and (slug == notify_slug or sid.lower() == notify_slug.lower()):
+            candidates.append(p)
+        elif p.get("locked_json") and sid.startswith("AST_") and sid not in known_style_ids:
+            # Brand-new forged AST_014+ style detected!
+            skill_dir = ve_root / "channel_edit_skills"
+            already = skill_dir.is_dir() and any(sid in f.name for f in skill_dir.glob("*_EDIT_SKILL.md"))
+            if not already:
+                candidates.append(p)
+
+    reports: list[dict[str, Any]] = []
+    for p in candidates:
+        sid = str(p.get("style_id") or "AST_NEW")
+        slug = str(p.get("linked_slug") or p.get("folder") or sid.lower()).removeprefix("CH_V")
+        slug = re.sub(r"^\d+_", "", slug)
+        pal = ",".join(str(h) for h in (p.get("palette_hex") or [])[:3])
+        cmd = [
+            sys.executable,
+            str(hook_script),
+            "--channel",
+            slug,
+            "--name",
+            slug.replace("_", " ").title(),
+            "--workflow",
+            "faceless",
+            "--ast-style",
+            sid,
+            "--skip-cloud",
+        ]
+        if pal:
+            cmd.extend(["--palette", pal])
+        if dry_run:
+            cmd.append("--dry-run")
+        try:
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
+            reports.append({"style_id": sid, "slug": slug, "ok": proc.returncode == 0, "returncode": proc.returncode})
+        except Exception as exc:
+            reports.append({"style_id": sid, "slug": slug, "ok": False, "error": str(exc)})
+    return reports
+
+
+def sync_bridge(notify_editor_slug: str = "", autoplug_dry_run: bool = False) -> dict[str, Any]:
     index = scan_visual_dna()
     md = render_md(index)
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
@@ -200,6 +263,12 @@ def sync_bridge() -> dict[str, Any]:
         shutil.copy2(OUT_JSON, dst / "VISUAL_DNA_MASTER_INDEX.json")
         shutil.copy2(OUT_MD, dst / "VISUAL_DNA_LINKED_GUIDES.md")
 
+    autoplug_reports = _trigger_ve_v10_style_autoplug(
+        index,
+        notify_slug=notify_editor_slug,
+        dry_run=autoplug_dry_run,
+    )
+
     return {
         "ok": True,
         "schema_version": index["schema_version"],
@@ -207,8 +276,13 @@ def sync_bridge() -> dict[str, Any]:
         "total_folders": index["total_folders"],
         "channel_to_styles": index["channel_to_styles"],
         "synced_plugins": synced_plugins,
+        "ve_v10_autoplug_hook": autoplug_reports,
     }
 
 
 if __name__ == "__main__":
-    print(json.dumps(sync_bridge(), indent=2, ensure_ascii=False))
+    ap = argparse.ArgumentParser(description="Visual DNA Forge <-> 6-Plugin Bridge (v10.1 Auto-Plug Ready)")
+    ap.add_argument("--notify-editor", default="", help="Optional slug/AST_ID to trigger VE v10.1 on_new_channel_added.py")
+    ap.add_argument("--autoplug-dry-run", action="store_true", help="Run VE v10.1 hook in dry-run mode")
+    cli_args = ap.parse_args()
+    print(json.dumps(sync_bridge(notify_editor_slug=cli_args.notify_editor, autoplug_dry_run=cli_args.autoplug_dry_run), indent=2, ensure_ascii=False))

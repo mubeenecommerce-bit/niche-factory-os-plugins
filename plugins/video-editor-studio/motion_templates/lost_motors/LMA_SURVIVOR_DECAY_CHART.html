@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>LMA Survivor Decay Chart</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Franklin:wght@400;600;700;800&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  font-family: 'Libre Franklin', 'Segoe UI', Arial, sans-serif;
+  color: #f1f5f9;
+  background: transparent;
+}
+.bg-slate {
+  background:
+    radial-gradient(circle at 72% 42%, rgba(34,211,238,0.10), transparent 52%),
+    linear-gradient(135deg, #07131d 0%, #0f1c2e 55%, #071018 100%);
+}
+.bg-grid::before {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(148,163,184,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148,163,184,0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+}
+.bebas { font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif; letter-spacing: 0.04em; }
+.safe-tl { position: fixed; top: 44px; left: 56px; }
+.safe-tr { position: fixed; top: 44px; right: 56px; max-width: 520px; white-space: nowrap; }
+.safe-bl { position: fixed; bottom: 72px; left: 56px; }
+.safe-br { position: fixed; bottom: 72px; right: 56px; white-space: nowrap; }
+.grain {
+  position: fixed; inset: 0; pointer-events: none; opacity: 0.06;
+  background-image: radial-gradient(rgba(255,255,255,0.6) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+</style>
+</head>
+<body class="bg-slate bg-grid">
+
+        <div class="safe-tl">
+          <div style="font-size:18px;font-weight:700;color:#d97706;letter-spacing:.18em;margin-bottom:8px;">SURVIVOR DECAY REGISTRY · EST.</div>
+          <div class="bebas" style="font-size:74px;line-height:0.95;color:#f8fafc;">1986 MIDSIZE SEDAN</div>
+        </div>
+        <div class="safe-tr" style="background:rgba(239,68,68,0.16);border:2px solid #ef4444;padding:12px 26px;border-radius:10px;text-align:right;">
+          <div style="font-size:14px;font-weight:700;color:#fca5a5;letter-spacing:.14em;">EXTINCTION RATE</div>
+          <div class="bebas" style="font-size:48px;color:#ef4444;line-height:1;">-99.996%</div>
+        </div>
+        <div style="position:absolute;left:96px;right:96px;top:240px;bottom:140px;background:rgba(15,28,46,0.72);border:2px solid rgba(148,163,184,0.22);border-radius:20px;padding:44px 56px;">
+          <svg viewBox="0 0 1600 540" style="width:100%;height:100%;overflow:visible;">
+            <defs>
+              <linearGradient id="dropGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ef4444" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#ef4444" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <g stroke="rgba(148,163,184,0.18)" stroke-width="2">
+              <line x1="80" y1="60" x2="1520" y2="60"/>
+              <line x1="80" y1="200" x2="1520" y2="200"/>
+              <line x1="80" y1="340" x2="1520" y2="340"/>
+              <line x1="80" y1="470" x2="1520" y2="470"/>
+            </g>
+            <path d="M 110 70 C 420 82, 650 185, 860 330 C 1090 430, 1280 462, 1490 468 L 1490 470 L 110 470 Z" fill="url(#dropGrad)"/>
+            <path d="M 110 70 C 420 82, 650 185, 860 330 C 1090 430, 1280 462, 1490 468" fill="none" stroke="#ef4444" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="110" cy="70" r="14" fill="#d97706" stroke="#fff" stroke-width="4"/>
+            <circle cx="1490" cy="468" r="24" fill="rgba(239,68,68,0.28)"/>
+            <circle cx="1490" cy="468" r="13" fill="#ef4444" stroke="#fff" stroke-width="4"/>
+            <text x="110" y="34" fill="#fbbf24" font-family="Bebas Neue, sans-serif" font-size="46">1,180,000 BUILT</text>
+            <text x="1490" y="420" text-anchor="end" fill="#ef4444" font-family="Bebas Neue, sans-serif" font-size="76">41 LEFT</text>
+            <text x="1490" y="446" text-anchor="end" fill="#cbd5e1" font-family="Libre Franklin, sans-serif" font-size="20" font-weight="700">2026 EST. SURVIVORS</text>
+            <g fill="#94a3b8" font-family="Libre Franklin, sans-serif" font-size="24" font-weight="700">
+              <text x="110" y="518" text-anchor="middle">1986</text>
+              <text x="455" y="518" text-anchor="middle">1996</text>
+              <text x="800" y="518" text-anchor="middle">2006</text>
+              <text x="1145" y="518" text-anchor="middle">2016</text>
+              <text x="1490" y="518" text-anchor="middle">2026</text>
+            </g>
+          </svg>
+        </div>
+        <div class="safe-bl" style="font-size:20px;color:#94a3b8;font-weight:600;">SOURCE: FACTORY PRODUCTION LOGS &amp; REGISTRATION ESTIMATES · LOST MOTORS ARCHIVE</div>
+        
+<div class="grain"></div>
+</body>
+</html>

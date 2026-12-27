@@ -1,0 +1,90 @@
+{
+  "schema_version": "7.0",
+  "channel_id": "CH_010",
+  "templates": [
+    {
+      "id": "LMA_SURVIVOR_DECAY_CHART",
+      "file": "LMA_SURVIVOR_DECAY_CHART.html",
+      "purpose": "Animated built-to-surviving drop chart",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap",
+      "spell_check_passed": true
+    },
+    {
+      "id": "LMA_FATAL_FLAW_XRAY_CALLOUT",
+      "file": "LMA_FATAL_FLAW_XRAY_CALLOUT.html",
+      "purpose": "Animated cyan/amber SVG leader-lines + pulsing red target over Flow cutaway",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap",
+      "spell_check_passed": true
+    },
+    {
+      "id": "LMA_REPAIR_BILL_TICKER",
+      "file": "LMA_REPAIR_BILL_TICKER.html",
+      "purpose": "Odometer-style rolling repair bill shock counter",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap",
+      "spell_check_passed": true
+    },
+    {
+      "id": "LMA_COUNTDOWN_STAMP",
+      "file": "LMA_COUNTDOWN_STAMP.html",
+      "purpose": "Heavy metallic top-left chapter stamp",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap",
+      "spell_check_passed": true
+    },
+    {
+      "id": "LMA_ERA_TIMELINE_RAIL",
+      "file": "LMA_ERA_TIMELINE_RAIL.html",
+      "purpose": "Sleek 1960-2000 active production scrubber",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap",
+      "spell_check_passed": true
+    },
+    {
+      "id": "LMA_SPEC_COMPARISON_BARS",
+      "file": "LMA_SPEC_COMPARISON_BARS.html",
+      "purpose": "Dual animated horsepower or 2026 inflation bars",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap",
+      "spell_check_passed": true
+    },
+    {
+      "id": "LMA_ICEBERG_TIER_MAP",
+      "file": "LMA_ICEBERG_TIER_MAP.html",
+      "purpose": "Animated 5-tier underwater automotive iceberg ladder",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap",
+      "spell_check_passed": true
+    },
+    {
+      "id": "LMA_ARCHIVAL_POLAROID_SLAM",
+      "file": "LMA_ARCHIVAL_POLAROID_SLAM.html",
+      "purpose": "Taped aged sepia/B&W print card over moving background",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap",
+      "spell_check_passed": true
+    },
+    {
+      "id": "LMA_SHOCK_VERDICT_STAMP",
+      "file": "LMA_SHOCK_VERDICT_STAMP.html",
+      "purpose": "Rubber stamp slam (EXTINCT / BANKRUPT / BANNED / FATAL FLAW)",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap",
+      "spell_check_passed": true
+    },
+    {
+      "id": "LMA_FLOATING_QUOTE_SCRIM",
+      "file": "LMA_FLOATING_QUOTE_SCRIM.html",
+      "purpose": "Kinetic typography over moving B-roll + 35% dark scrim (NO #000!)",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap",
+      "spell_check_passed": true
+    },
+    {
+      "id": "LMA_SURVIVOR_PILL_HUD",
+      "file": "LMA_SURVIVOR_PILL_HUD.html",
+      "purpose": "Safe-zone locked top-right unclipped survivor HUD pill",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap",
+      "spell_check_passed": true
+    },
+    {
+      "id": "LMA_TRANSATLANTIC_MAP",
+      "file": "LMA_TRANSATLANTIC_MAP.html",
+      "purpose": "Detroit <-> Coventry <-> Stuttgart <-> Tokyo dashed SVG export route map",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap",
+      "spell_check_passed": true
+    }
+  ]
+}

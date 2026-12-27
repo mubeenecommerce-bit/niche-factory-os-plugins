@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+  <title>Video Editor OS v10.1 — Master Broadcast Motion Renderer (1920x1080)</title>
+  <link rel="stylesheet" href="core/v10_anti_slop.css" />
+</head>
+<body>
+  <div id="stage" class="mode-overlay"></div>
+
+  <!-- 100% Offline Pure-JS Physics & 8-Family Broadcast Template Bundle (ZERO External CDNs) -->
+  <script src="core/v10_physics_engine.js"></script>
+  <script src="families/family_01_archival_bg.js"></script>
+  <script src="families/family_02_code_rescue.js"></script>
+  <script src="families/family_03_maps_geo.js"></script>
+  <script src="families/family_04_data_financial.js"></script>
+  <script src="families/family_05_editorial_typo.js"></script>
+  <script src="families/family_06_camera_transitions.js"></script>
+  <script src="families/family_07_lore_2d.js"></script>
+  <script src="families/family_08_persistent_huds.js"></script>
+
+  <script>
+  (function () {
+    "use strict";
+    const V = window.V10;
+    const stage = document.getElementById("stage");
+
+    let activeUpdater = null;
+    let activeDuration = 4.5;
+    let activeTemplateId = "CODE_ENGINE_WORKFLOW_SVG";
+    let activeMode = "full_rescue";
+    let rafHandle = null;
+
+    function applyPaletteAndFonts(spec) {
+      const rootStyle = document.documentElement.style;
+      const chKey = spec.channel_id || spec.channel || spec.theme || "";
+      const dna = V.CHANNEL_DNA[chKey] || null;
+      const pal = spec.palette || {};
+      const fnt = spec.fonts || spec.typography || {};
+
+      if (pal.primary || dna) {
+        rootStyle.setProperty("--primary", pal.primary || dna.primary);
+      }
+      if (pal.secondary || dna) {
+        rootStyle.setProperty("--secondary", pal.secondary || dna.secondary);
+      }
+      if (pal.accent || dna) {
+        rootStyle.setProperty("--accent", pal.accent || dna.accent);
+      }
+      if (pal.bg_dark || pal.bgDark || dna) {
+        rootStyle.setProperty("--bg-dark", pal.bg_dark || pal.bgDark || dna.bg_dark);
+      }
+      if (fnt.heading || fnt.font_heading || dna) {
+        rootStyle.setProperty("--font-heading", fnt.heading || fnt.font_heading || dna.heading);
+      }
+      if (fnt.body || fnt.font_body || dna) {
+        rootStyle.setProperty("--font-body", fnt.body || fnt.font_body || dna.body);
+      }
+    }
+
+    window.loadTemplate = function (spec) {
+      if (rafHandle) {
+        cancelAnimationFrame(rafHandle);
+        rafHandle = null;
+      }
+      const s = spec || {};
+      const requestedId = String(s.template_id || s.template || s.id || "CODE_ENGINE_WORKFLOW_SVG").trim();
+      const entry = V.REGISTRY[requestedId] || V.REGISTRY.CODE_ENGINE_WORKFLOW_SVG;
+      activeTemplateId = entry.template_id;
+
+      activeMode = String(s.mode || entry.default_mode || "overlay").trim();
+      if (!["overlay", "full_rescue", "transition"].includes(activeMode)) {
+        activeMode = entry.default_mode || "overlay";
+      }
+      stage.className = `mode-${activeMode}`;
+
+      applyPaletteAndFonts(s);
+
+      activeDuration = Math.max(0.4, Number(s.duration_sec || s.duration || entry.default_duration_sec || 4.5));
+      const mergedPayload = Object.assign(
+        {},
+        entry.default_payload || {},
+        s.data || {},
+        s.params || {},
+        s.payload || {}
+      );
+
+      activeUpdater = entry.mount(stage, mergedPayload, {
+        mode: activeMode,
+        duration_sec: activeDuration,
+        template_id: activeTemplateId
+      });
+
+      const initT = Number.isFinite(Number(s.start_at_sec)) ? Number(s.start_at_sec) : 0;
+      window.seekTo(initT);
+
+      return {
+        ok: true,
+        template_id: activeTemplateId,
+        family: entry.family,
+        mode: activeMode,
+        duration_sec: activeDuration
+      };
+    };
+
+    window.seekTo = function (tSec) {
+      const clampedT = V.clamp(Number(tSec || 0), 0, activeDuration);
+      if (activeUpdater) {
+        activeUpdater(clampedT, activeDuration);
+      }
+      return clampedT;
+    };
+
+    // Backward-compatible v9 aliases
+    window.__loadOverlay = window.loadTemplate;
+    window.__setTime = window.seekTo;
+
+    window.listTemplates = function () {
+      return Object.keys(V.REGISTRY);
+    };
+
+    // Built-in Broadcast Safe-Zone Bounding-Box Verifier
+    // Safe envelope: left >= 56, top >= 44, right <= 1864 (1920-56), bottom <= 1008 (1080-72)
+    window.checkSafeZone = function () {
+      const safeNodes = Array.from(stage.querySelectorAll('[data-safe="true"]'));
+      const violations = [];
+      const bounds = [];
+      safeNodes.forEach((el, idx) => {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) return;
+        const item = {
+          id: el.id || `safe_${idx}`,
+          left: Math.round(r.left * 10) / 10,
+          top: Math.round(r.top * 10) / 10,
+          right: Math.round(r.right * 10) / 10,
+          bottom: Math.round(r.bottom * 10) / 10
+        };
+        bounds.push(item);
+        if (r.left < 55.5 || r.top < 43.5 || r.right > 1864.5 || r.bottom > 1008.5) {
+          violations.push(item);
+        }
+      });
+      return {
+        ok: violations.length === 0,
+        template_id: activeTemplateId,
+        checked_count: bounds.length,
+        violations: violations,
+        bounds: bounds
+      };
+    };
+
+    // Auto-boot from URL query string if opened directly (?template=...&mode=...&channel=...&t=...&autoplay=1)
+    const qs = new URLSearchParams(window.location.search);
+    if (qs.has("template") || qs.has("template_id")) {
+      let parsedPayload = {};
+      if (qs.has("payload")) {
+        try { parsedPayload = JSON.parse(qs.get("payload")); } catch (_) {}
+      }
+      window.loadTemplate({
+        template_id: qs.get("template_id") || qs.get("template"),
+        mode: qs.get("mode") || undefined,
+        channel_id: qs.get("channel") || undefined,
+        duration_sec: qs.get("duration") ? Number(qs.get("duration")) : undefined,
+        payload: parsedPayload
+      });
+      if (qs.has("t")) {
+        window.seekTo(Number(qs.get("t")));
+      } else if (qs.get("autoplay") === "1") {
+        const t0 = performance.now();
+        const tick = (now) => {
+          const elapsed = ((now - t0) / 1000) % activeDuration;
+          window.seekTo(elapsed);
+          rafHandle = requestAnimationFrame(tick);
+        };
+        rafHandle = requestAnimationFrame(tick);
+      }
+    }
+  })();
+  </script>
+</body>
+</html>

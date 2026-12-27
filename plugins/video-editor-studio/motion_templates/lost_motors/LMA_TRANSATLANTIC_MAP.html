@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>LMA Transatlantic Map</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Franklin:wght@400;600;700;800&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  font-family: 'Libre Franklin', 'Segoe UI', Arial, sans-serif;
+  color: #f1f5f9;
+  background: transparent;
+}
+.bg-slate {
+  background:
+    radial-gradient(circle at 72% 42%, rgba(34,211,238,0.10), transparent 52%),
+    linear-gradient(135deg, #07131d 0%, #0f1c2e 55%, #071018 100%);
+}
+.bg-grid::before {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(148,163,184,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148,163,184,0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+}
+.bebas { font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif; letter-spacing: 0.04em; }
+.safe-tl { position: fixed; top: 44px; left: 56px; }
+.safe-tr { position: fixed; top: 44px; right: 56px; max-width: 520px; white-space: nowrap; }
+.safe-bl { position: fixed; bottom: 72px; left: 56px; }
+.safe-br { position: fixed; bottom: 72px; right: 56px; white-space: nowrap; }
+.grain {
+  position: fixed; inset: 0; pointer-events: none; opacity: 0.06;
+  background-image: radial-gradient(rgba(255,255,255,0.6) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+</style>
+</head>
+<body class="bg-slate bg-grid">
+
+        <div class="safe-tl">
+          <div style="font-size:18px;font-weight:800;color:#22d3ee;letter-spacing:.18em;">GLOBAL PRODUCTION NETWORK</div>
+          <div class="bebas" style="font-size:70px;color:#f8fafc;">TRANSATLANTIC BADGE-SHARING</div>
+        </div>
+        <svg viewBox="0 0 1920 1080" style="position:fixed;inset:0;width:1920px;height:1080px;">
+          <path d="M 420 470 Q 680 280 940 410" fill="none" stroke="#d97706" stroke-width="6" stroke-dasharray="16 12"/>
+          <path d="M 940 410 L 1060 440" fill="none" stroke="#22d3ee" stroke-width="5" stroke-dasharray="12 10"/>
+          <path d="M 1060 440 Q 1340 310 1560 480" fill="none" stroke="#ef4444" stroke-width="5" stroke-dasharray="14 12"/>
+          <g fill="#fff" font-family="Bebas Neue, sans-serif" font-size="40">
+            <circle cx="420" cy="470" r="14" fill="#d97706"/><text x="420" y="530" text-anchor="middle">DETROIT</text>
+            <circle cx="940" cy="410" r="14" fill="#22d3ee"/><text x="940" y="375" text-anchor="middle">COVENTRY</text>
+            <circle cx="1060" cy="440" r="12" fill="#22d3ee"/><text x="1060" y="505" text-anchor="middle">STUTTGART</text>
+            <circle cx="1560" cy="480" r="14" fill="#ef4444"/><text x="1560" y="540" text-anchor="middle">TOKYO</text>
+          </g>
+        </svg>
+        
+<div class="grain"></div>
+</body>
+</html>

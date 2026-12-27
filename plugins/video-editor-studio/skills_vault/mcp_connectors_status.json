@@ -1,0 +1,132 @@
+{
+  "schema_version": "10.1",
+  "audited_at_utc": "2026-12-27T17:46:43.083163+00:00",
+  "non_destructive_guarantee": "Read-only audit; global mcp_config.json was NOT modified and zero secrets/tokens were read.",
+  "global_mcp_servers_intact": true,
+  "global_mcp_servers": {
+    "flow-connector": {
+      "registered": true
+    },
+    "flow": {
+      "registered": true
+    },
+    "google-workspace-persistent": {
+      "registered": true
+    }
+  },
+  "video_editor_plugin_mcp_ve_registered": true,
+  "python_runtime": "3.14.7",
+  "cli_binaries": {
+    "ffmpeg": {
+      "available": true,
+      "version": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+    },
+    "ffprobe": {
+      "available": true,
+      "version": "ffprobe version 9.1-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers"
+    },
+    "yt_dlp_module_cli": {
+      "available": true,
+      "version": "2026.12.12",
+      "invoke": "python -m yt_dlp"
+    },
+    "node": {
+      "available": true,
+      "version": "v24.21.0"
+    },
+    "git": {
+      "available": true
+    },
+    "gh": {
+      "available": true
+    }
+  },
+  "python_packages": {
+    "PIL": {
+      "available": true,
+      "version": "12.3.0"
+    },
+    "cv2": {
+      "available": true,
+      "version": "5.1.0.95"
+    },
+    "numpy": {
+      "available": true,
+      "version": "2.5.5"
+    },
+    "openpyxl": {
+      "available": true,
+      "version": "3.1.5"
+    },
+    "faster_whisper": {
+      "available": true,
+      "version": "1.2.1"
+    },
+    "playwright": {
+      "available": true,
+      "version": "1.65.3"
+    },
+    "yt_dlp": {
+      "available": true,
+      "version": "2026.12.12"
+    },
+    "mcp": {
+      "available": true,
+      "version": "2.3.0"
+    }
+  },
+  "local_editing_connectors": {
+    "playwright_chromium_1080p_renderer": {
+      "ready": true,
+      "headless_1920x1080": true
+    },
+    "ffmpeg_xmeml_nle_timeline_bridge": {
+      "ready": true,
+      "formats": [
+        "Premiere Pro / Final Cut XMEML v4 timeline.xml",
+        "DaVinci Resolve XML",
+        "CapCut Desktop XML"
+      ]
+    },
+    "faster_whisper_local_word_sync": {
+      "ready": true
+    },
+    "opencv_pillow_frame_forensics": {
+      "ready": true
+    },
+    "procedural_webgl_canvas_3d_turntable": {
+      "ready": true,
+      "note": "Runs 100% offline inside Chromium Canvas/WebGL without Blender or external CDNs."
+    },
+    "optional_blender_cli": {
+      "ready": false,
+      "note": "Optional; not required because procedural Canvas/WebGL 3D wireframe turntable is active."
+    }
+  },
+  "colab_mcp_gpu_turbo": {
+    "status": "installed_and_ready",
+    "source": "https://github.com/googlecolab/colab-mcp",
+    "command": "C:\\Users\\user\\AppData\\Roaming\\Python\\Python314\\Scripts\\uvx.exe",
+    "args": [
+      "git+https://github.com/googlecolab/colab-mcp"
+    ],
+    "timeoutSeconds": 600,
+    "run_on": "google_colab_nvidia_gpu",
+    "requires_client_feature": "notifications/tools/list_changed",
+    "routing_rules": {
+      "keep_on_local_pc": [
+        "Fast 2D HTML/SVG overlays",
+        "Normal FFmpeg edits when raw clips are already local (>500 MB upload wastes time)",
+        "Google Flow video/image generation & scripting"
+      ],
+      "offload_to_colab_gpu": [
+        "Heavy Blender 3D mechanical/science cutaways",
+        "Long faster-whisper GPU transcription",
+        "Heavy h264_nvenc batch renders",
+        "Open-source GPU AI upscaling / audio tools"
+      ],
+      "ephemeral_disk_safety": "ALWAYS download finished outputs to local PC (or upload to Google Drive via google-workspace-persistent) BEFORE closing/disconnecting the Colab runtime.",
+      "zero_unit_waste_rule": "IMMEDIATELY disconnect Colab runtime (or prompt the user loudly in Roman Urdu to disconnect) once render finishes and output is verified on PC/Drive."
+    }
+  }
+}

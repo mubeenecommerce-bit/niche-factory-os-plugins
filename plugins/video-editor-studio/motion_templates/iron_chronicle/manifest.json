@@ -1,0 +1,36 @@
+{
+  "schema_version": "7.0",
+  "channel_id": "CH_012",
+  "templates": [
+    {
+      "id": "IC_ALTITUDE_HUD_PILL",
+      "file": "IC_ALTITUDE_HUD_PILL.html",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap"
+    },
+    {
+      "id": "IC_MISSION_TIMESTAMP_BADGE",
+      "file": "IC_MISSION_TIMESTAMP_BADGE.html",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap"
+    },
+    {
+      "id": "IC_ORDNANCE_SPEC_CUTAWAY",
+      "file": "IC_ORDNANCE_SPEC_CUTAWAY.html",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap"
+    },
+    {
+      "id": "IC_CREW_DOSSIER_POLAROID",
+      "file": "IC_CREW_DOSSIER_POLAROID.html",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap"
+    },
+    {
+      "id": "IC_TACTICAL_RADAR_MAP",
+      "file": "IC_TACTICAL_RADAR_MAP.html",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap"
+    },
+    {
+      "id": "IC_FORCE_RATIO_BARS",
+      "file": "IC_FORCE_RATIO_BARS.html",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>LMA Floating Quote Scrim</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Franklin:wght@400;600;700;800&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  font-family: 'Libre Franklin', 'Segoe UI', Arial, sans-serif;
+  color: #f1f5f9;
+  background: transparent;
+}
+.bg-slate {
+  background:
+    radial-gradient(circle at 72% 42%, rgba(34,211,238,0.10), transparent 52%),
+    linear-gradient(135deg, #07131d 0%, #0f1c2e 55%, #071018 100%);
+}
+.bg-grid::before {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(148,163,184,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148,163,184,0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+}
+.bebas { font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif; letter-spacing: 0.04em; }
+.safe-tl { position: fixed; top: 44px; left: 56px; }
+.safe-tr { position: fixed; top: 44px; right: 56px; max-width: 520px; white-space: nowrap; }
+.safe-bl { position: fixed; bottom: 72px; left: 56px; }
+.safe-br { position: fixed; bottom: 72px; right: 56px; white-space: nowrap; }
+.grain {
+  position: fixed; inset: 0; pointer-events: none; opacity: 0.06;
+  background-image: radial-gradient(rgba(255,255,255,0.6) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+</style>
+</head>
+<body class="">
+
+        <div style="position:fixed;inset:0;background:rgba(7,19,29,0.42);display:flex;align-items:center;justify-content:center;padding:0 180px;">
+          <div style="text-align:center;">
+            <div style="width:96px;height:6px;background:#d97706;margin:0 auto 28px auto;"></div>
+            <div class="bebas" style="font-size:94px;line-height:1.05;color:#f8fafc;text-shadow:0 8px 28px rgba(0,0,0,0.6);">ACCOUNTANTS SAVED $4 ON THE GASKET.<br><span style="color:#fbbf24;">IT COST THE ENTIRE FACTORY.</span></div>
+          </div>
+        </div>
+        
+<div class="grain"></div>
+</body>
+</html>

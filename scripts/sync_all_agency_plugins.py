@@ -122,7 +122,52 @@ def _mirror_plugin(plugin_name: str) -> None:
                 shutil.copy2(sp, dp)
 
 
-def run_sync(strict: bool = True) -> dict[str, Any]:
+def _trigger_ve_v10_autoplug(
+    channels: list[dict[str, Any]],
+    auto_added_keys: list[str],
+    explicit_slug: str = "",
+    dry_run: bool = False,
+) -> list[dict[str, Any]]:
+    """Lightweight, non-breaking v10.1 hook into Video Editor Studio `on_new_channel_added.py`."""
+    hook_script = VE_ROOT / "scripts" / "on_new_channel_added.py"
+    if not hook_script.is_file():
+        return []
+    import subprocess
+
+    target_slugs = {k.removeprefix("custom_") for k in auto_added_keys if k}
+    if explicit_slug.strip():
+        target_slugs.add(explicit_slug.strip())
+    if not target_slugs:
+        return []
+
+    by_slug = {c["slug"]: c for c in channels}
+    hook_reports: list[dict[str, Any]] = []
+    for slug in sorted(target_slugs):
+        c = by_slug.get(slug, {"slug": slug, "name": slug.replace("_", " ").title(), "channel_id": ""})
+        cmd = [
+            sys.executable,
+            str(hook_script),
+            "--channel",
+            slug,
+            "--name",
+            str(c.get("name") or slug),
+            "--workflow",
+            "faceless",
+            "--skip-cloud",
+        ]
+        if c.get("channel_id"):
+            cmd.extend(["--channel-id", str(c["channel_id"])])
+        if dry_run:
+            cmd.append("--dry-run")
+        try:
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
+            hook_reports.append({"slug": slug, "ok": proc.returncode == 0, "returncode": proc.returncode})
+        except Exception as exc:
+            hook_reports.append({"slug": slug, "ok": False, "error": str(exc)})
+    return hook_reports
+
+
+def run_sync(strict: bool = True, autoplug_slug: str = "", autoplug_dry_run: bool = False) -> dict[str, Any]:
     now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
     audit = loader.audit_collisions()
     if strict and not audit["passed"]:
@@ -315,11 +360,20 @@ def run_sync(strict: bool = True) -> dict[str, Any]:
             for f in sk_src.glob("SKILL_*.md"):
                 shutil.copy2(f, sk_dst / f.name)
 
+    # v10.1 Non-Breaking Auto-Plug Hook into Video Editor Studio when a new channel is created
+    ve_autoplug_reports = _trigger_ve_v10_autoplug(
+        channels,
+        auto_added,
+        explicit_slug=autoplug_slug,
+        dry_run=autoplug_dry_run,
+    )
+
     return {
         "synced": True,
-        "version": "9.0.0",
+        "version": "10.1.0",
         "total_channels": len(channels),
         "auto_added_in_fsbm_dropdown": auto_added,
+        "ve_v10_autoplug_hook": ve_autoplug_reports,
         "collision_free": audit["passed"],
         "targets": [
             "faceless-agency-studio",
@@ -332,10 +386,16 @@ def run_sync(strict: bool = True) -> dict[str, Any]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Unified 5-Plugin Auto-Sync Bridge v5.1")
+    ap = argparse.ArgumentParser(description="Unified 5-Plugin Auto-Sync Bridge v10.1")
     ap.add_argument("--no-strict", action="store_true")
+    ap.add_argument("--autoplug-channel", default="", help="Optional slug to trigger VE v10.1 on_new_channel_added.py hook")
+    ap.add_argument("--autoplug-dry-run", action="store_true", help="Run VE v10.1 auto-plug hook in dry-run mode")
     args = ap.parse_args()
-    res = run_sync(strict=not args.no_strict)
+    res = run_sync(
+        strict=not args.no_strict,
+        autoplug_slug=args.autoplug_channel,
+        autoplug_dry_run=args.autoplug_dry_run,
+    )
     print(json.dumps(res, indent=2, ensure_ascii=False))
 
 

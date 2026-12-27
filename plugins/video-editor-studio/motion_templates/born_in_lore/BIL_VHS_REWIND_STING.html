@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>BIL_VHS_REWIND_STING</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Nunito+Sans:wght@600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:'Nunito Sans',Arial,sans-serif;color:#f8f1e7;}
+.scanlines{position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(31,41,55,0.22) 0px,rgba(31,41,55,0.22) 3px,rgba(217,160,91,0.06) 3px,rgba(217,160,91,0.06) 6px);pointer-events:none;}
+.safe-band{position:fixed;top:44px;left:56px;right:56px;bottom:72px;display:flex;align-items:flex-start;justify-content:space-between;}
+.rew-pill{background:rgba(31,41,55,0.92);border:3px solid #D9A05B;border-radius:10px;padding:12px 26px;display:flex;align-items:center;gap:14px;white-space:nowrap;box-shadow:6px 6px 0 #7C2D12;}
+.rew-title{font-family:'Bangers',Impact,sans-serif;font-size:44px;letter-spacing:0.08em;color:#D9A05B;line-height:1;}
+.rew-sub{font-size:20px;font-weight:800;letter-spacing:0.06em;color:#f8f1e7;}
+.time-box{background:rgba(124,45,18,0.92);border:2px solid #D9A05B;border-radius:8px;padding:10px 22px;font-family:'Bangers',Impact,sans-serif;font-size:34px;letter-spacing:0.08em;color:#f8f1e7;white-space:nowrap;}
+</style>
+</head>
+<body>
+<div class="scanlines"></div>
+<div class="safe-band">
+  <div class="rew-pill">
+    <svg width="44" height="28" viewBox="0 0 44 28" fill="none" aria-hidden="true">
+      <polygon points="22,2 4,14 22,26" fill="#D9A05B"/>
+      <polygon points="40,2 22,14 40,26" fill="#D9A05B"/>
+    </svg>
+    <span class="rew-title">REWIND</span>
+    <span class="rew-sub">ORIGIN PIVOT</span>
+  </div>
+  <div class="time-box">28 YEARS EARLIER</div>
+</div>
+</body>
+</html>

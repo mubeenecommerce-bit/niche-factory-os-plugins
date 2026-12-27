@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ve": {
+      "command": "C:\\Python314\\python.exe",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/mcp_server.py",
+        "--data_dir=${PLUGIN_DATA}"
+      ]
+    }
+  }
+}

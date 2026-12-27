@@ -1,0 +1,13 @@
+# Video Editor Studio v2.2.0 — Quick Sequential Command (ZERO /swarm)
+
+Use `video-editor-os` skill (v2.2 Sequential, Zero /swarm):
+Read workspace/active_job.json and run Agents 01 to 05 sequentially:
+1. Check Compulsory Asset Intake Gates (`check_intake_gates`) & `skill_memory.json` zero-token cache / Delta Merge + 14-day/10-video Freshness Clock.
+2. Build 15-clip 3-frame batch contact sheets (`batch_01.jpg`...), quarantine pHash duplicates & Flow 3.1 glitches, inspect visually into `visual_manifest.json`, and run ID-Lock + Semantic Auto-Heal (`shot_list_preview.html` + Pre-Flight Human Mistake Report).
+3. Verify real BGM tracks + 17 WAV SFX (`80Hz` high-pass) with smooth attack/release ducking and `-14 LUFS` master target.
+4. Render zero-drift MP4 (`setpts`/Ken Burns anti-freeze, `document.fonts.ready` + reused Chromium overlays, `render_state.json` crash resume, `timeline.xml`).
+5. Run Agent 05 `VERIFY VIDEO` (`verify_final_video.py`), output Roman Urdu `_sync_report.html`, and update `proof_log.json` Mastery Scorecard!
+
+# Independent Re-Check Command:
+VERIFY VIDEO: "<FINAL_MP4_PATH>"
+Channel: <channel_key> | Reference: "<REF_MP4_PATH>"

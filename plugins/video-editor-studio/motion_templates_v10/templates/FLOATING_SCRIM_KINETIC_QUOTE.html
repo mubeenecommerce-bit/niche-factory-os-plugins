@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+  <title>FLOATING_SCRIM_KINETIC_QUOTE — Video Editor OS v10.1 Broadcast Template</title>
+  <link rel="stylesheet" href="../core/v10_anti_slop.css" />
+</head>
+<body>
+  <div id="stage" class="mode-overlay"></div>
+  <script src="../core/v10_physics_engine.js"></script>
+  <script src="../families/family_05_editorial_typo.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    const V = window.V10;
+    const stage = document.getElementById("stage");
+    let activeUpdater = null;
+    let activeDuration = 4.2;
+
+    window.loadTemplate = function (overrideSpec) {
+      const s = overrideSpec || {};
+      const entry = V.REGISTRY[s.template_id || s.template || "FLOATING_SCRIM_KINETIC_QUOTE"] || V.REGISTRY["FLOATING_SCRIM_KINETIC_QUOTE"];
+      const mode = s.mode || "overlay";
+      stage.className = "mode-" + mode;
+      const rootStyle = document.documentElement.style;
+      const dna = V.CHANNEL_DNA[s.channel_id || s.channel || ""] || null;
+      const pal = s.palette || {};
+      const fnt = s.fonts || s.typography || {};
+      if (pal.primary || dna) rootStyle.setProperty("--primary", pal.primary || dna.primary);
+      if (pal.secondary || dna) rootStyle.setProperty("--secondary", pal.secondary || dna.secondary);
+      if (pal.accent || dna) rootStyle.setProperty("--accent", pal.accent || dna.accent);
+      if (pal.bg_dark || dna) rootStyle.setProperty("--bg-dark", pal.bg_dark || dna.bg_dark);
+      if (fnt.heading || dna) rootStyle.setProperty("--font-heading", fnt.heading || dna.heading);
+      if (fnt.body || dna) rootStyle.setProperty("--font-body", fnt.body || dna.body);
+      activeDuration = Math.max(0.4, Number(s.duration_sec || entry.default_duration_sec || 4.2));
+      const payload = Object.assign({}, entry.default_payload || {}, s.data || {}, s.params || {}, s.payload || {});
+      activeUpdater = entry.mount(stage, payload, { mode: mode, duration_sec: activeDuration, template_id: entry.template_id });
+      window.seekTo(Number.isFinite(Number(s.start_at_sec)) ? Number(s.start_at_sec) : activeDuration * 0.45);
+      return { ok: true, template_id: entry.template_id, mode: mode, duration_sec: activeDuration };
+    };
+
+    window.seekTo = function (tSec) {
+      const t = V.clamp(Number(tSec || 0), 0, activeDuration);
+      if (activeUpdater) activeUpdater(t, activeDuration);
+      return t;
+    };
+
+    window.__loadOverlay = window.loadTemplate;
+    window.__setTime = window.seekTo;
+
+    const qs = new URLSearchParams(window.location.search);
+    let qsPayload = {};
+    if (qs.has("payload")) { try { qsPayload = JSON.parse(qs.get("payload")); } catch (_) {} }
+    window.loadTemplate({
+      mode: qs.get("mode") || "overlay",
+      channel_id: qs.get("channel") || undefined,
+      payload: qsPayload,
+      start_at_sec: qs.has("t") ? Number(qs.get("t")) : 1.89
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+{
+  "version": "2.0",
+  "resolution": [1920, 1080],
+  "fps": 30,
+  "safe_zones": {
+    "margin_x": 96,
+    "margin_y": 64,
+    "subtitle_reserve_bottom": 180
+  },
+  "themes": [
+    "borninlore",
+    "beyondblue",
+    "the_opening",
+    "forgotten_fleet",
+    "slow_english"
+  ],
+  "templates": {
+    "chapter_title": {
+      "best_channels": ["born_in_lore", "beyond_the_blue", "depth_theory", "the_opening", "forgotten_fleet", "fatally_curious", "deep_dive_2d"],
+      "allowed_slow_english": true,
+      "default_duration": 3.5,
+      "sfx": "deep_boom_sub",
+      "sfx_volume_db": -14.0,
+      "sfx_offset_sec": -0.15,
+      "required_fields": ["title", "subtitle"],
+      "max_title_words": 5
+    },
+    "location_date_stamp": {
+      "best_channels": ["forgotten_fleet", "the_opening", "born_in_lore", "beyond_the_blue"],
+      "allowed_slow_english": false,
+      "default_duration": 4.0,
+      "sfx": "mech_typewriter_burst",
+      "sfx_volume_db": -18.0,
+      "sfx_offset_sec": 0.0,
+      "required_fields": ["location", "date"],
+      "max_label_words": 6
+    },
+    "stat_counter": {
+      "best_channels": ["born_in_lore", "beyond_the_blue", "depth_theory", "the_opening", "forgotten_fleet", "fatally_curious", "deep_dive_2d"],
+      "allowed_slow_english": false,
+      "default_duration": 3.5,
+      "sfx": "soft_whoosh_in",
+      "sfx_volume_db": -17.0,
+      "sfx_offset_sec": -0.10,
+      "required_fields": ["label", "start_val", "end_val"],
+      "max_label_words": 4
+    },
+    "ocean_depth_meter": {
+      "best_channels": ["beyond_the_blue", "depth_theory"],
+      "allowed_slow_english": false,
+      "default_duration": 6.5,
+      "min_duration": 4.0,
+      "max_duration": 12.0,
+      "persistent_hud": true,
+      "sfx": "sonar_ping_soft",
+      "sfx_volume_db": -16.0,
+      "sfx_offset_sec": 0.0,
+      "required_fields": ["start_depth_m", "end_depth_m", "zone_name", "pressure_atm"]
+    },
+    "sonar_ping_callout": {
+      "best_channels": ["beyond_the_blue", "depth_theory", "forgotten_fleet"],
+      "allowed_slow_english": false,
+      "default_duration": 3.5,
+      "sfx": "sonar_ping_soft",
+      "sfx_volume_db": -16.0,
+      "sfx_offset_sec": 0.0,
+      "required_fields": ["x_pct", "y_pct", "label"],
+      "max_label_words": 3
+    },
+    "doc_highlighter": {
+      "best_channels": ["the_opening", "born_in_lore", "forgotten_fleet"],
+      "allowed_slow_english": false,
+      "default_duration": 4.5,
+      "sfx": "paper_slide",
+      "sfx_volume_db": -16.0,
+      "sfx_offset_sec": 0.0,
+      "required_fields": ["source_title", "quote_text", "highlight_phrase"],
+      "max_quote_words": 18
+    },
+    "entity_spec_card": {
+      "best_channels": ["forgotten_fleet", "beyond_the_blue", "depth_theory", "born_in_lore"],
+      "allowed_slow_english": false,
+      "default_duration": 5.0,
+      "sfx": "hud_open_click",
+      "sfx_volume_db": -18.0,
+      "sfx_offset_sec": -0.08,
+      "required_fields": ["header", "badge", "rows"],
+      "max_rows": 4,
+      "max_value_words": 4
+    },
+    "timeline_progress": {
+      "best_channels": ["the_opening", "forgotten_fleet", "born_in_lore"],
+      "allowed_slow_english": false,
+      "default_duration": 4.5,
+      "sfx": "digital_chirp",
+      "sfx_volume_db": -18.0,
+      "sfx_offset_sec": 0.0,
+      "required_fields": ["nodes", "active_index"],
+      "max_nodes": 5
+    },
+    "kinetic_hook_text": {
+      "best_channels": ["the_opening", "beyond_the_blue", "depth_theory", "fatally_curious", "born_in_lore"],
+      "allowed_slow_english": false,
+      "default_duration": 3.0,
+      "sfx": "sharp_whoosh_short",
+      "sfx_volume_db": -15.0,
+      "sfx_offset_sec": -0.10,
+      "required_fields": ["lines", "accent_word"],
+      "max_title_words": 6
+    },
+    "dual_bar_compare": {
+      "best_channels": ["forgotten_fleet", "beyond_the_blue", "depth_theory", "the_opening"],
+      "allowed_slow_english": false,
+      "default_duration": 4.5,
+      "sfx": "tick_subtle",
+      "sfx_volume_db": -17.0,
+      "sfx_offset_sec": -0.10,
+      "required_fields": ["title", "item_a", "item_b", "unit"],
+      "max_title_words": 5
+    },
+    "vocab_popup_card": {
+      "best_channels": ["slow_english"],
+      "allowed_slow_english": true,
+      "default_duration": 3.2,
+      "sfx": "pop",
+      "sfx_volume_db": -20.0,
+      "sfx_offset_sec": -0.05,
+      "required_fields": ["word", "meaning"],
+      "max_quote_words": 10
+    },
+    "ARCHIVAL_POLAROID": {
+      "best_channels": ["forgotten_fleet", "lost_motors_archive"],
+      "allowed_slow_english": false,
+      "default_duration": 4.2,
+      "sfx": "paper_slide",
+      "sfx_volume_db": -16.0,
+      "sfx_offset_sec": 0.0,
+      "required_fields": ["caption", "date_stamp"],
+      "max_label_words": 8
+    },
+    "MAP_ROUTE": {
+      "best_channels": ["forgotten_fleet", "beyond_the_blue", "iron_chronicle_3d"],
+      "allowed_slow_english": false,
+      "default_duration": 4.8,
+      "sfx": "sonar_ping_soft",
+      "sfx_volume_db": -17.0,
+      "sfx_offset_sec": 0.0,
+      "required_fields": ["origin", "target", "coords"]
+    },
+    "TIME_STAMP_BADGE": {
+      "best_channels": ["forgotten_fleet", "iron_chronicle_3d", "born_in_lore"],
+      "allowed_slow_english": false,
+      "default_duration": 3.5,
+      "sfx": "mech_typewriter_burst",
+      "sfx_volume_db": -18.0,
+      "sfx_offset_sec": 0.0,
+      "required_fields": ["time", "label"]
+    },
+    "SHOCK_STAMP": {
+      "best_channels": ["forgotten_fleet", "eureka_macro_doc", "grim_history_2d"],
+      "allowed_slow_english": false,
+      "default_duration": 2.4,
+      "sfx": "deep_boom_sub",
+      "sfx_volume_db": -13.0,
+      "sfx_offset_sec": -0.08,
+      "required_fields": ["word", "sub"]
+    },
+    "DEPTH_BADGE_SAFE": {
+      "best_channels": ["beyond_the_blue", "depth_theory"],
+      "allowed_slow_english": false,
+      "default_duration": 6.0,
+      "persistent_hud": true,
+      "sfx": "sonar_ping_soft",
+      "sfx_volume_db": -17.0,
+      "sfx_offset_sec": 0.0,
+      "required_fields": ["depth_text", "zone_text"]
+    },
+    "DARK_SLATE_DIAGRAM": {
+      "best_channels": ["beyond_the_blue", "forgotten_fleet", "lost_motors_archive"],
+      "allowed_slow_english": false,
+      "default_duration": 5.0,
+      "sfx": "hud_open_click",
+      "sfx_volume_db": -17.0,
+      "sfx_offset_sec": 0.0,
+      "required_fields": ["title", "metric"]
+    },
+    "VHS_REWIND_STING": {
+      "best_channels": ["born_in_lore", "grim_history_2d"],
+      "allowed_slow_english": false,
+      "min_duration": 0.6,
+      "default_duration": 0.8,
+      "sfx": "sharp_whoosh_short",
+      "sfx_volume_db": -14.0,
+      "sfx_offset_sec": 0.0,
+      "required_fields": ["label"]
+    },
+    "COMIC_BUBBLE": {
+      "best_channels": ["born_in_lore", "grim_history_2d", "pov_science_explores"],
+      "allowed_slow_english": false,
+      "default_duration": 2.4,
+      "sfx": "pop",
+      "sfx_volume_db": -16.0,
+      "sfx_offset_sec": 0.0,
+      "required_fields": ["text"]
+    },
+    "HIGHLIGHTED_RESEARCH_PDF": {
+      "best_channels": ["the_opening", "eureka_macro_doc", "forgotten_fleet"],
+      "allowed_slow_english": false,
+      "default_duration": 5.0,
+      "sfx": "paper_slide",
+      "sfx_volume_db": -16.0,
+      "sfx_offset_sec": 0.0,
+      "required_fields": ["source", "quote", "highlight"]
+    },
+    "FLOATING_SCRIM_TEXT": {
+      "best_channels": ["the_opening", "born_in_lore", "beyond_the_blue", "forgotten_fleet"],
+      "allowed_slow_english": false,
+      "default_duration": 3.0,
+      "sfx": "soft_whoosh_in",
+      "sfx_volume_db": -18.0,
+      "sfx_offset_sec": -0.05,
+      "required_fields": ["text"]
+    }
+  }
+}

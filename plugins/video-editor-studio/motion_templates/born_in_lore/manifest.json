@@ -1,0 +1,55 @@
+{
+  "schema_version": "8.0",
+  "channel_id": "CH_002",
+  "channel_slug": "born_in_lore",
+  "font_pair": "Bangers + Nunito Sans",
+  "palette_hexes": [
+    "#7C2D12",
+    "#D9A05B",
+    "#1F2937"
+  ],
+  "templates": [
+    {
+      "id": "BIL_VHS_REWIND_STING",
+      "file": "BIL_VHS_REWIND_STING.html",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap",
+      "fonts": "Bangers + Nunito Sans",
+      "purpose": "0.6s VHS << REW transition sting for 0:12-0:14 adult flash-forward -> childhood origin pivot"
+    },
+    {
+      "id": "BIL_AGE_STAGE_BADGE",
+      "file": "BIL_AGE_STAGE_BADGE.html",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap",
+      "fonts": "Bangers + Nunito Sans",
+      "purpose": "Top-right safe-zone corner badge showing hero age stage and chapter marker"
+    },
+    {
+      "id": "BIL_COMIC_BUBBLE_CALLOUT",
+      "file": "BIL_COMIC_BUBBLE_CALLOUT.html",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap",
+      "fonts": "Bangers + Nunito Sans",
+      "purpose": "Spell-checked zero-credit graphic-novel SVG callout bubble (0% baked AI text)"
+    },
+    {
+      "id": "BIL_CHOICE_VERDICT_CARD",
+      "file": "BIL_CHOICE_VERDICT_CARD.html",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap",
+      "fonts": "Bangers + Nunito Sans",
+      "purpose": "Beat 6-7 moral dilemma card fueling comment debate velocity"
+    },
+    {
+      "id": "BIL_MORAL_METER_BAR",
+      "file": "BIL_MORAL_METER_BAR.html",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap",
+      "fonts": "Bangers + Nunito Sans",
+      "purpose": "Animated honor vs ruthlessness meter bar for rising-act turning points"
+    },
+    {
+      "id": "BIL_YEAR_LOCATION_STAMP",
+      "file": "BIL_YEAR_LOCATION_STAMP.html",
+      "safe_zone": "top:44 right:56 bottom:72 left:56 nowrap",
+      "fonts": "Bangers + Nunito Sans",
+      "purpose": "Top-left safe-zone era and region stamp replacing all baked AI title signs"
+    }
+  ]
+}
