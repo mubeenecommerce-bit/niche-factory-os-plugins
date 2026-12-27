@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Niche System Maker v5.1 — Master Hub</title>
+<style>
+  :root {
+    --bg: #07101f; --card: #0e192e; --border: #1e3252;
+    --text: #f1f5f9; --muted: #94a3b8;
+    --cyan: #22d3ee; --emerald: #10b981; --amber: #f59e0b; --rose: #f43f5e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; margin-bottom: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 46px; height: 46px; border-radius: 10px; border: 1px solid rgba(34,211,238,.5); }
+  .brand h1 { margin: 0; font-size: 19px; letter-spacing: .2px; }
+  .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: #0a1426; color: var(--text); text-decoration: none; }
+  .chip.ok { border-color: rgba(16,185,129,.5); color: #6ee7b7; }
+  .chip.cy { border-color: rgba(34,211,238,.5); color: #67e8f9; }
+  .grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  h2 { margin: 0 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: .8px; color: var(--cyan); }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 5px; }
+  input, textarea, select { width: 100%; background: #081223; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+  textarea { min-height: 76px; resize: vertical; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btns { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 14px; }
+  button { cursor: pointer; border: 0; border-radius: 9px; padding: 11px 14px; font-weight: 700; font-size: 13px; transition: opacity .15s; }
+  button:hover { opacity: .9; }
+  .b-primary { background: linear-gradient(90deg, #0891b2, #10b981); color: #04151f; }
+  .b-sec { background: #172a46; color: var(--text); border: 1px solid var(--border); }
+  .b-warn { background: #2d1f0a; color: #fcd34d; border: 1px solid rgba(245,158,11,.45); }
+  pre { background: #050c18; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 12px; white-space: pre-wrap; color: #a5f3fc; margin: 12px 0 0; min-height: 92px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 7px 6px; border-bottom: 1px solid #17253e; text-align: left; }
+  th { color: var(--muted); font-weight: 600; }
+  .pill { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+  .p-low { background: rgba(16,185,129,.18); color: #6ee7b7; }
+  .p-med { background: rgba(245,158,11,.18); color: #fcd34d; }
+  .p-high { background: rgba(244,63,94,.2); color: #fda4af; }
+  .tbl-wrap { max-height: 410px; overflow-y: auto; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="__ICON_B64__" alt="Niche System Maker v5.1" />
+      <div>
+        <h1>Niche System Maker <span style="color:var(--emerald)">v5.1</span></h1>
+        <p>Master Hub · Agent 00A YPP Shield + Agent 00B Reference-Edit DNA + 5-Plugin Auto-Fetch</p>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip ok">YPP Shield v5.1 ACTIVE</span>
+      <span class="chip cy" id="chCount">16 Channels</span>
+      <a class="chip" href="https://docs.google.com/spreadsheets/d/1CqRSfgjJKZuFkxsX_T6JqCGEDPTIrqm1heZFNgjbUbI/edit" target="_blank">Master Sheet ↗</a>
+      <a class="chip" href="https://drive.google.com/drive/folders/1agj04FOn88KK-D1Qz4IZxyuyHGngku5-" target="_blank">03_CHANNELS_DOCS ↗</a>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Dispatch Command to Antigravity Chat (Zero-API Collector)</h2>
+      <label>Competitor YouTube Channel URL(s)</label>
+      <textarea id="compUrls" placeholder="https://www.youtube.com/@CompetitorChannel/videos"></textarea>
+
+      <label>Optional Reference Video Path or URL (for Agent 00B Edit DNA Forensics)</label>
+      <input id="refVideo" placeholder="D:\Refs\sample.mp4  or  https://youtu.be/..." />
+
+      <div class="row2">
+        <div>
+          <label>Proposed Channel Name / Existing Channel ID</label>
+          <input id="chName" placeholder="e.g. Deep Time Atlas  or  CH_010" />
+        </div>
+        <div>
+          <label>Runtime & Format Mode</label>
+          <select id="mode">
+            <option value="12m Single Documentary (MODE A/B/C/D Rotate)">12m Single Documentary</option>
+            <option value="15m Serialized Survival/Story">15m Serialized Story</option>
+            <option value="10m Fast-Cut Explainer (22/min)">10m Fast-Cut Explainer</option>
+            <option value="12m Countdown / Forensic Case-File">12m Countdown / Forensic</option>
+            <option value="Hybrid Commentary + Technical HUD">Hybrid Commentary + HUD</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btns">
+        <button class="b-primary" onclick="gen('new')">🔍 Analyze & Build New Channel (Full v5.1 YPP Shield + 00B Edit DNA)</button>
+        <button class="b-warn" onclick="gen('upgrade')">🛡️ Audit & Upgrade Existing Channel (CH_001–CH_016)</button>
+        <button class="b-sec" onclick="gen('sync')">🔄 Sync All 5 Plugins (Breakdown + Editor + Prompting + YT Growth + DB)</button>
+      </div>
+
+      <pre id="out">Fill fields above and click a button to generate a 1-click Antigravity Chat command (auto-copied to clipboard).</pre>
+    </section>
+
+    <section class="card">
+      <h2>Registered Channels (Zero-Collision Index)</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Channel</th><th>YPP</th><th>Risk</th><th>Edit DNA</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+const CHANNELS = /*__CHANNELS_JSON__*/[];
+const tb = document.getElementById("rows");
+document.getElementById("chCount").textContent = (CHANNELS.length || 0) + " Channels";
+for (const c of CHANNELS) {
+  const tr = document.createElement("tr");
+  const cls = /CRITICAL|HIGH/i.test(c.risk) ? "p-high" : (/MED/i.test(c.risk) ? "p-med" : "p-low");
+  tr.innerHTML = `<td><code>${c.channel_id}</code></td><td>${c.name}</td><td><b>${c.ypp_score}</b>/100</td><td><span class="pill ${cls}">${c.risk}</span></td><td>${c.has_blueprint ? "✅" : "⚠️"}</td>`;
+  tb.appendChild(tr);
+}
+function gen(type) {
+  const comp = document.getElementById("compUrls").value.trim() || "<PASTE_URL>";
+  const ref = document.getElementById("refVideo").value.trim() || "None";
+  const name = document.getElementById("chName").value.trim() || "<CHANNEL_NAME_OR_ID>";
+  const mode = document.getElementById("mode").value;
+  let cmd = "";
+  if (type === "new") {
+    cmd = `[NICHE SYSTEM MAKER v5.1 — ANALYZE & BUILD NEW CHANNEL]\nCompetitor: ${comp}\nReference Video: ${ref}\nTarget Name: ${name}\nMode: ${mode}\nRun: Agent 00A (YPP Shield >=90/100, 0 collisions) -> Agent 00B (EDIT_BLUEPRINT.json) -> CHANNEL_MASTER_SPEC.json -> 3 packs -> sync_all_agency_plugins.py.`;
+  } else if (type === "upgrade") {
+    cmd = `[NICHE SYSTEM MAKER v5.1 — AUDIT & UPGRADE EXISTING CHANNEL]\nTarget: ${name}\nReference Video: ${ref}\nRun Agent 00A + Agent 00B -> refresh CHANNEL_IDENTITY.json, EDIT_BLUEPRINT.json & CHANNEL_MASTER_SPEC.json -> run sync_all_agency_plugins.py.`;
+  } else {
+    cmd = `Run: python D:\\Niche_Factory_Studio\\scripts\\agency_channel_loader.py --audit-collisions ; python D:\\Niche_Factory_Studio\\scripts\\sync_all_agency_plugins.py`;
+  }
+  document.getElementById("out").textContent = cmd;
+  navigator.clipboard?.writeText(cmd).catch(()=>{});
+}
+</script>
+</body>
+</html>

@@ -109,10 +109,10 @@ Using the exact battle-tested prompts verified in Steps 3–4, build `D:\Niche_F
 
 ### STEP 6: CLOUD-FIRST PILLAR SYNC (MULTI-TAB GOOGLE DOC + `AGENCY_MASTER_PILLAR_SHEET`)
 Config source of truth: `D:\Niche_Factory_Studio\config\master_pillar_config.json`
-- **Live Master Google Sheet (5 Tabs, 100-Channel Scale):** `<PRIVATE_GOOGLE_DOC_OR_SHEET_URL>`
-- **Google Drive Root Folder:** `00_FACELESS_AGENCY_MASTER` (`<PRIVATE_GOOGLE_DRIVE_FOLDER_URL>`)
-- **Channels Docs Folder:** `Channels_Docs` (`<PRIVATE_GOOGLE_DRIVE_FOLDER_URL>`)
-- **Template Multi-Tab Google Doc:** `TEMPLATE - [Channel Name]` (`<PRIVATE_GOOGLE_DOC_OR_SHEET_URL>` — Tabs: `01_Act_Ideas`, `02_Scene_Breakdown`, `03_Prompting_Engine`, `04_Work_Log_Updates`)
+- **Live Master Google Sheet (5 Tabs, 100-Channel Scale):** `https://docs.google.com/spreadsheets/d/1CqRSfgjJKZuFkxsX_T6JqCGEDPTIrqm1heZFNgjbUbI/edit`
+- **Google Drive Root Folder:** `00_FACELESS_AGENCY_MASTER` (`https://drive.google.com/drive/folders/1YVX2G291NCDqMeKA_2_yF6KErM5hxZzY`)
+- **Channels Docs Folder:** `Channels_Docs` (`https://drive.google.com/drive/folders/1agj04FOn88KK-D1Qz4IZxyuyHGngku5-`)
+- **Template Multi-Tab Google Doc:** `TEMPLATE - [Channel Name]` (`https://docs.google.com/document/d/1b2oJ8Xns6HkqUWAL1Pef6GmrlLOuLJrVRTjthgw5jiw/edit` — Tabs: `01_Act_Ideas`, `02_Scene_Breakdown`, `03_Prompting_Engine`, `04_Work_Log_Updates`)
 
 1. Run local mirror export:
 ```powershell

@@ -83,12 +83,12 @@ EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
 GDOCS_URL_RE = re.compile(r"https://docs\.google\.com/(?:spreadsheets|document)/d/[A-Za-z0-9_\-]+[^\s\)\"`']*", re.I)
 GDRIVE_URL_RE = re.compile(r"https://drive\.google\.com/drive/folders/[A-Za-z0-9_\-]+[^\s\)\"`']*", re.I)
 PRIVATE_ID_LITERALS = [
-    "<PRIVATE_DRIVE_ID>",
-    "<PRIVATE_DRIVE_ID>",
-    "<PRIVATE_DRIVE_ID>",
-    "<PRIVATE_DRIVE_ID>",
-    "<PRIVATE_DRIVE_ID>",
-    "<PRIVATE_DRIVE_ID>",
+    "1CqRSfgjJKZuFkxsX_T6JqCGEDPTIrqm1heZFNgjbUbI",
+    "1YVX2G291NCDqMeKA_2_yF6KErM5hxZzY",
+    "1agj04FOn88KK-D1Qz4IZxyuyHGngku5-",
+    "1BS96h7qXTFUAym26bBzKmKlwgopkRR2f",
+    "1b2oJ8Xns6HkqUWAL1Pef6GmrlLOuLJrVRTjthgw5jiw",
+    "1IFlrc1Rqr0QhZmiUOfms9JccE-Lm4WI80qzLaEhbnKg",
 ]
 
 TEXT_EXTS = {".md", ".txt", ".json", ".py", ".bat"}
