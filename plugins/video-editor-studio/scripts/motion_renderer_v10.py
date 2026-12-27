@@ -320,6 +320,16 @@ def spell_check_payload(
                 if auto_sanitize:
                     out_txt = re.sub(pat, repl, out_txt, flags=re.IGNORECASE)
 
+        # 1b. Mojibake (double-encoded UTF-8) such as 'Â·', 'Â°', 'Ã©', 'â€™' is treated as gibberish
+        moji = re.search(r"[ÂÃ][\u0080-\u00BF¡-ÿ]|â€|ï¿½", out_txt)
+        if moji:
+            violations.append({"field": field, "type": "MOJIBAKE", "token": moji.group(0), "detail": "double-encoded UTF-8"})
+            if auto_sanitize:
+                try:
+                    out_txt = out_txt.encode("cp1252", errors="ignore").decode("utf-8", errors="ignore") or out_txt
+                except Exception:
+                    pass
+
         # 2. Check individual tokens for typos & gibberish
         tokens = re.findall(r"[A-Za-z0-9'\-]+", out_txt)
         for tok in tokens:

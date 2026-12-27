@@ -112,10 +112,11 @@
 
               <!-- Final Survivor Node -->
               <g id="sdEndNode" opacity="0">
+                <line x1="1495" y1="284" x2="1495" y2="347.6" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="6 5"/>
                 <circle id="sdEndPulse" cx="1495" cy="363.6" r="24" fill="rgba(239,68,68,0.26)"/>
                 <circle cx="1495" cy="363.6" r="11" fill="#EF4444" stroke="#F8FAFC" stroke-width="3.5"/>
-                <text x="1495" y="306.6" text-anchor="end" fill="#EF4444" font-family="Impact, sans-serif" font-size="60" letter-spacing="1.5" id="sdFinalTxt">${esc(payload.final_label)}</text>
-                <text x="1495" y="335.6" text-anchor="end" fill="#CBD5E1" font-family="Consolas, monospace" font-size="17" font-weight="700">VERIFIED REMAINING · LOG SCALE</text>
+                <text x="1495" y="240" text-anchor="end" fill="#EF4444" font-family="Impact, sans-serif" font-size="60" letter-spacing="1.5" id="sdFinalTxt">${esc(payload.final_label)}</text>
+                <text x="1495" y="270" text-anchor="end" fill="#CBD5E1" font-family="Consolas, monospace" font-size="17" font-weight="700">VERIFIED REMAINING · LOG SCALE</text>
               </g>
 
               <!-- X-Axis Era Labels -->

@@ -1,6 +1,6 @@
 {
   "repo_name": "niche-factory-os-plugins",
   "current_version": "v10.1",
-  "updated_at": "2026-12-27T18:04:25.688358+00:00",
+  "updated_at": "2026-12-27T18:12:35.812341+00:00",
   "changelog_roman_urdu": "v10.1: Video Editor OS Autonomous Motion Studio - strict Faceless vs Slow English dual-mode GUI, 44 broadcast templates (motion_templates_v10), 15-skill progressive-disclosure vault, ref_motion_forensics (13 edit skills), 7-gate clip_flaw_inspector, auto-plug/auto-skill-resolver/market-proof-updater, crash-safe batch queue, SKILL_08, separate VIDEO_EDITOR_MASTER_DB (4-tab Sheet) + VIDEO_EDITOR_MASTER_BIBLE (16-tab Doc)."
 }

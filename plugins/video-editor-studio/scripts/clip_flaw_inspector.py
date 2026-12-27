@@ -353,6 +353,31 @@ def _detect_flow_tail_collapse(mid_gray: np.ndarray, pre_tail_gray: np.ndarray, 
     }
 
 
+def _best_domain(line_text: str, channel_slug: str, rescue_db: dict[str, Any]) -> tuple[str, int]:
+    """Return (best_domain, keyword_hits) for narration against RESCUE_PATTERNS_DB domain keywords."""
+    low = (line_text or "").lower()
+    words = set(re.findall(r"[a-z0-9_]+", low))
+    domain_order = [
+        ("biology_anatomy_science", {"pov_science_explores"}),
+        ("automotive_mechanics", {"lost_motors_archive"}),
+        ("transmission_gears", {"lost_motors_archive"}),
+        ("pressure_hull_structural", {"beyond_the_blue", "forgotten_fleet", "fatally_curious", "iron_chronicle_3d"}),
+        ("maps_routes_geopolitics", {"forgotten_fleet", "iron_chronicle_3d", "unreal_dark3d_aviation", "fatally_curious", "imaginary_survival_pov"}),
+        ("data_survivor_financial", {"lost_motors_archive", "the_opening", "born_in_lore"}),
+        ("archival_editorial_general", set()),
+    ]
+    matrix = rescue_db.get("domain_rescue_matrix") or {}
+    best_domain, best_hits = "archival_editorial_general", 0
+    for dom_key, pref_channels in domain_order:
+        kws = {str(k).lower() for k in ((matrix.get(dom_key) or {}).get("keywords") or [])}
+        hits = sum(1 for kw in kws if (kw in words or (len(kw) >= 5 and kw in low)))
+        if channel_slug in pref_channels and hits > 0:
+            hits += 2
+        if hits > best_hits:
+            best_hits, best_domain = hits, dom_key
+    return best_domain, best_hits
+
+
 def _classify_domain_and_template(
     line_text: str,
     channel_slug: str,
@@ -376,28 +401,13 @@ def _classify_domain_and_template(
     ]
 
     matrix = rescue_db.get("domain_rescue_matrix") or {}
-    best_domain = "archival_editorial_general"
-    best_hits = 0
-    for dom_key, pref_channels in domain_order:
-        spec = matrix.get(dom_key) or {}
-        kws = {str(k).lower() for k in (spec.get("keywords") or [])}
-        hits = sum(1 for kw in kws if (kw in words or (len(kw) >= 5 and kw in low)))
-        if channel_slug in pref_channels and hits > 0:
-            hits += 2
-        if hits > best_hits:
-            best_hits = hits
-            best_domain = dom_key
+    best_domain, best_hits = _best_domain(line_text, channel_slug, rescue_db)
 
     if best_hits == 0:
-        if channel_slug == "lost_motors_archive":
-            best_domain = "automotive_mechanics" if mode_needed == "full_rescue" else "data_survivor_financial"
-        elif channel_slug == "pov_science_explores":
-            best_domain = "biology_anatomy_science"
-        elif channel_slug in ("beyond_the_blue", "forgotten_fleet"):
-            best_domain = "pressure_hull_structural"
-        elif channel_slug in ("iron_chronicle_3d", "unreal_dark3d_aviation"):
-            best_domain = "maps_routes_geopolitics"
-        elif channel_slug in ("three_brothers_anime", "salman_farsi_anime") and mode_needed == "overlay":
+        # NO narration keyword match -> NEVER force the channel's mechanical default onto unrelated narration.
+        # Use generic archival/editorial templates (archive card, research PDF, quote) instead.
+        best_domain = "archival_editorial_general"
+        if channel_slug in ("three_brothers_anime", "salman_farsi_anime") and mode_needed == "overlay":
             if "ANIME_CINEMATIC_SUBTITLE_BAR" in catalog:
                 return "ANIME_CINEMATIC_SUBTITLE_BAR", "soft_whoosh_in.wav", -18.0
 
@@ -670,9 +680,16 @@ def enforce_editorial_mg_balance(
     # 1. If above 35%, demote lowest-severity non-missing MG scenes to TAIL_TRIM_2CUT or KEEP_CLEAN
     current_mg = [s for s in scene_plans if s["action"] in mg_actions]
     if len(current_mg) > max_count:
+        # Protect narration-matched CODE_* rescues (e.g. engine narration -> engine schematic) and G7 slots:
+        # demote unprotected/generic MG scenes first, protected ones only as last resort.
+        def _protected(s: dict[str, Any]) -> int:
+            if s.get("narration_domain_hits", 0) > 0 and str(s.get("template_id", "")).startswith("CODE_"):
+                return 1
+            return 0
+
         demotable = sorted(
             [s for s in current_mg if "G7_MISSING_CLIP_SLOT" not in s["gates_triggered"]],
-            key=lambda s: (float(s.get("severity_score", 0)), 1 if s["action"] == "RESCUE_WITH_CODE" else 0),
+            key=lambda s: (_protected(s), float(s.get("severity_score", 0)), 1 if s["action"] == "RESCUE_WITH_CODE" else 0),
         )
         while len(current_mg) > max_count and demotable:
             victim = demotable.pop(0)
@@ -972,6 +989,7 @@ def inspect_and_plan(
             "severity_score": severity,
             "action": action,
             "template_id": template_id,
+            "narration_domain_hits": _best_domain(line_text, slug, rescue_db)[1],
             "template_mode": template_mode,
             "template_payload": template_payload,
             "sfx_cue": sfx_cue,
