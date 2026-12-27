@@ -155,30 +155,61 @@ def run_sync(strict: bool = True) -> dict[str, Any]:
     }
     _write_json(FSBM_ROOT / "workspace" / "v51_channels_index.json", fas_index)
 
-    # Register any new non-preset channel automatically in custom_channels.json
+    # Register any new non-preset channel automatically in custom_channels.json (without duplicating custom_<slug> entries!)
     custom_p = FSBM_ROOT / "workspace" / "custom_channels.json"
     custom = json.loads(custom_p.read_text(encoding="utf-8")) if custom_p.exists() else {}
     if not isinstance(custom, dict):
         custom = {}
     auto_added: list[str] = []
     for c in channels:
-        if c["slug"] in PRESET_KEYS:
+        slug = c["slug"]
+        if slug in PRESET_KEYS:
             continue
-        if c["slug"] not in custom:
+        pref_key = f"custom_{slug}"
+        target_key = pref_key if pref_key in custom else (slug if slug in custom else pref_key)
+        # Drop any broken bare-slug duplicate missing 'name' when custom_<slug> already exists
+        if pref_key in custom and slug in custom and "name" not in custom[slug]:
+            del custom[slug]
+        if target_key not in custom:
             body_asl = float(c["edit_blueprint"].get("pacing", {}).get("body_asl_sec", 3.5))
-            custom[c["slug"]] = {
-                "label": c["name"],
-                "default_minutes": 10,
+            custom[target_key] = {
+                "key": target_key,
+                "name": f"{c['name']} ({c['channel_id']})",
+                "folder": c["name"],
+                "handle": f"@{slug}",
+                "default_minutes": 10.0,
                 "scenes_per_min": round(60.0 / max(body_asl, 1.5), 1),
+                "words_per_min": 145,
                 "clip_seconds": max(2, int(round(body_asl))),
+                "requires_section_d": True,
                 "auto_linked_from_niche_factory": True,
                 "channel_id": c["channel_id"],
                 "ypp_score": c["ypp_score"],
+                "skill_file": f"channel_systems/{slug}/SKILL.md",
+                "bible_file": f"channel_systems/{slug}/system_bible.md",
+                "phase0_file": f"channel_systems/{slug}/phase0_research.md",
+                "keywords": [c["name"].lower(), slug.replace("_", " ")],
+                "summary": f"Auto-linked from Niche Factory OS ({c['channel_id']} · YPP {c['ypp_score']}).",
+                "source_niche_dir": str(c["dir"]),
             }
-            auto_added.append(c["slug"])
+            auto_added.append(target_key)
         else:
-            custom[c["slug"]]["ypp_score"] = c["ypp_score"]
-            custom[c["slug"]]["channel_id"] = c["channel_id"]
+            entry = custom[target_key]
+            entry.setdefault("key", target_key)
+            if "name" not in entry and "label" in entry:
+                entry["name"] = f"{entry.pop('label')} ({c['channel_id']})"
+            elif "name" not in entry:
+                entry["name"] = f"{c['name']} ({c['channel_id']})"
+            entry.setdefault("folder", c["name"])
+            entry.setdefault("handle", f"@{slug}")
+            entry.setdefault("words_per_min", 145)
+            entry.setdefault("requires_section_d", True)
+            entry.setdefault("skill_file", f"channel_systems/{slug}/SKILL.md")
+            entry.setdefault("bible_file", f"channel_systems/{slug}/system_bible.md")
+            entry.setdefault("phase0_file", f"channel_systems/{slug}/phase0_research.md")
+            entry.setdefault("keywords", [c["name"].lower(), slug.replace("_", " ")])
+            entry["ypp_score"] = c["ypp_score"]
+            entry["channel_id"] = c["channel_id"]
     _write_json(custom_p, custom)
 
     # 2. Video Editor Studio
