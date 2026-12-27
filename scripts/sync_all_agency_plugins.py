@@ -281,14 +281,22 @@ def run_sync(strict: bool = True) -> dict[str, Any]:
     if YT_ROOT.exists():
         _write_json(YT_ROOT / "workspace" / "v51_packaging_index.json", yt_index)
 
-    # 5. Update Linked DB Status badge for FSBM GUI + mirror key plugins to D:\Skills md design\
+    # 5. Update Linked DB Status badge for FSBM GUI + Run Visual DNA Forge Auto-Bridge
+    dna_bridge_summary: dict[str, Any] = {}
+    try:
+        import visual_dna_bridge as vdb
+        dna_bridge_summary = vdb.sync_bridge()
+    except Exception as exc:
+        dna_bridge_summary = {"ok": False, "error": str(exc)}
+
     _write_json(FSBM_ROOT / "workspace" / "linked_db_status.json", {
-        "version": "6.5.0",
+        "version": "8.0.0",
         "synced_at": now_iso,
         "total_channels": len(channels),
         "collision_free": audit["passed"],
         "ypp_shield": "ACTIVE",
         "auto_added_channels": auto_added,
+        "visual_dna_bridge": dna_bridge_summary,
     })
 
     for pname in ["new-niche-system-maker", "faceless-agency-studio", "video-editor-studio"]:
