@@ -131,10 +131,81 @@ class _BroadcastRestHandler(BaseHTTPRequestHandler):
                 paths = pc_browser.pick_files_dialog()
                 self._send_json({"path": paths[0] if paths else ""})
                 return
+            if self.path == "/api/mcp-tool":
+                tname = str(body.get("name") or "")
+                targs = body.get("arguments") or {}
+                if tname == "get_studio_state":
+                    self._send_json(build_studio_state())
+                elif tname == "set_workspace_mode":
+                    wf = reg.normalize_workflow_type(targs.get("workflow_type", "faceless"), strict=True)
+                    cfg = reg.save_editor_config({"active_workspace_mode": wf})
+                    self._send_json({"active_workspace_mode": wf, "config": cfg, "state": build_studio_state()})
+                elif tname == "pick_windows_folder":
+                    chosen = pc_browser.pick_folder_dialog(title=targs.get("title", "Select Folder"), initial_dir=targs.get("initial_dir", ""))
+                    self._send_json({"path": chosen})
+                elif tname == "pick_windows_files":
+                    paths = pc_browser.pick_files_dialog(title=targs.get("title", "Select File"))
+                    self._send_json({"paths": paths})
+                elif tname == "open_pc_folder":
+                    self._send_json(pc_browser.open_in_explorer(targs.get("path", "")))
+                elif tname == "open_pc_file":
+                    self._send_json(pc_browser.open_file_in_windows(targs.get("path", "")))
+                elif tname == "scan_multi_video_root":
+                    self._send_json(setup_job.scan_multi_video_root(targs.get("root_dir", ""), default_channel_key=targs.get("default_channel_key", "born_in_lore")))
+                elif tname == "save_editor_settings":
+                    updates = {k: v for k, v in targs.items() if v}
+                    cfg = reg.save_editor_config(updates)
+                    self._send_json({"config": cfg, "state": build_studio_state()})
+                elif tname == "setup_editor_job":
+                    items = targs.get("items") or []
+                    for it in items:
+                        reg.assert_workflow_isolation(it.get("channel_key", "robert"), it.get("workflow_type") or it.get("niche", "faceless"))
+                    job = setup_job.create_editor_job(items, use_swarm=bool(targs.get("use_swarm", False)), local_root=targs.get("local_root", ""))
+                    self._send_json({"job": job, "state": build_studio_state()})
+                elif tname == "manage_batch_queue":
+                    act = str(targs.get("action") or "status").lower()
+                    if act == "add":
+                        res = bqueue.add_job(
+                            channel=targs.get("channel", ""),
+                            workflow_type=targs.get("workflow", ""),
+                            title=targs.get("title", ""),
+                            clips_dir=targs.get("clips_dir", ""),
+                            vo_audio=targs.get("vo_audio", ""),
+                            ref_video=targs.get("ref_video", ""),
+                            fps=int(targs.get("fps") or 30),
+                            resolution=targs.get("resolution", "1080p"),
+                        )
+                    elif act in ("run", "resume"):
+                        res = bqueue.run_queue(resume=(act == "resume"), dry_run=bool(targs.get("dry_run", False)))
+                    elif act == "clear":
+                        res = bqueue.clear_queue()
+                    else:
+                        res = bqueue.get_queue_status()
+                    self._send_json({"batch": res, "state": build_studio_state()})
+                elif tname == "auto_plug_channel":
+                    extra = [x.strip() for x in str(targs.get("extra_needs") or "").split(",") if x.strip()]
+                    dry = bool(targs.get("dry_run", False))
+                    res = autoplug.run_auto_plug(
+                        channel_slug=targs.get("channel_slug", ""),
+                        channel_name=targs.get("channel_name", ""),
+                        workflow=targs.get("workflow", "faceless"),
+                        ref=targs.get("ref", ""),
+                        extra_needs=extra,
+                        skip_cloud=dry,
+                        dry_run=dry,
+                    )
+                    self._send_json({"auto_plug": res, "state": build_studio_state()})
+                elif tname == "run_market_proof_check":
+                    res = mpu.run_updater(mode=targs.get("mode", "check_only"))
+                    self._send_json({"updater": res, "state": build_studio_state()})
+                else:
+                    self._send_json({"error": f"Unsupported tool {tname}"}, 400)
+                return
             if self.path == "/api/setup-job":
-                it = body.get("item") or {}
-                reg.assert_workflow_isolation(it.get("channel_key", "robert"), it.get("workflow_type", "faceless"))
-                job = setup_job.create_editor_job([it], use_swarm=False)
+                items = body.get("items") or ([body["item"]] if body.get("item") else [])
+                for it in items:
+                    reg.assert_workflow_isolation(it.get("channel_key", "robert"), it.get("workflow_type") or it.get("niche", "faceless"))
+                job = setup_job.create_editor_job(items, use_swarm=False)
                 self._send_json({"ok": True, "job": job, "state": build_studio_state()})
                 return
             if self.path == "/api/batch":
