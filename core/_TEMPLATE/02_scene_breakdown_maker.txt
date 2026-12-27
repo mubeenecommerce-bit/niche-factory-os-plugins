@@ -1,37 +1,67 @@
 ================================================================================
-FILE 2: 02_scene_breakdown_maker.txt  (PHASE 1 — MASTER STORY, ASSETS & BREAKDOWN)
-Target Depth: 30-40 Pages  |  PURE SCENE BREAKDOWN (ZERO PHASE 2 JSON)
+FILE 2: 02_scene_breakdown_maker.txt  (PHASE 1 — PURE HOW-TO PRODUCTION BIBLE)
+Target Depth: 30-40 Pages MINIMUM (>= 10,500 words, target 11,000-14,000 words)
+PURE SCENE BREAKDOWN (ZERO PHASE 2 JSON) | ONLY 5-10 WORKED EXAMPLES MAX!
+Channel: <CHANNEL_NAME>  |  Version: v8.0
 ================================================================================
 
-PART 1: SYSTEM INSTRUCTIONS & G-LABS / VEO STUDIO RULES
-- Exact 30-Character Head Formula: <tag>: <dots> (dots = 28 - len(tag))
-- @tag Rules: lowercase, fixed zero-padded width (@chr001, @loc001, @prp001), zero prefix collisions.
-- Line Tags: l001..lN matching NAR_001..NAR_N and SC_001..SC_N.
-- Pure Separation: NO JSON blocks in Phase 1.
+PART 1: SYSTEM RULES, 30-CHAR HEADS & SEPARATION LAWS
+- Exact 30-Character Head Formula: <tag>: <dots>  (dots = 28 - len(tag))
+- @tag Rules: lowercase, fixed zero-padded width (@chr001, @loc001, @prp001, @veh001), zero prefix collisions.
+- Line Tags: l001..lN matching NAR_001..NAR_N and SC_001..SC_N strictly 1-to-1.
+- Pure Phase 1 Separation: ZERO Phase 2 JSON prompt blocks inside this file.
+- Anti-Append Rule: Upgrade sections IN-PLACE; never stack override banners at the bottom.
+- Worked Example Cap: Include ONLY 5-10 deeply annotated example scenes MAX inside this bible (BAN bloated 70-row filler tables!).
 
-PART 2: COMPETITOR TRANSCRIPT & HOOK FORENSICS
-- [Paste real verified first 2-min transcript excerpts from Step 1 here]
-- Beat-by-beat Hook Formula (0:00-0:30)
-- Retention Loop Mechanics & Open-Question Cadence
-- Anti-AI Humanize Writing Rules
+PART 2: COMPETITOR LATEST VIDEO TRANSCRIPT & STRUCTURE ANATOMY
+- [Document exact structural anatomy of the latest verified competitor video]
+- Hook (0:00-0:30): opening frame, first sentence, stakes, curiosity loop, visual pivot
+- Start / Setup (0:30-2:30): world establishment, baseline rules, early question
+- Body Escalation: chapter cadence, pattern interrupts, open-loop planting & payoff timing
+- Midpoint Turn & Climax: tension peak, reveal mechanics, pacing acceleration
+- Ending Payoff & Modern Bridge: emotional landing, reflection, next-video bridge
+- Anti-AI Humanized Narration Craft: sentence length variance, concrete sensory verbs, zero fluff
 
-PART 3: NARRATION-FIRST FAST-CUT ENGINE (3-4s PACING)
-- ALWAYS write FULL standalone Narration Lines FIRST before Assets or Breakdown.
-- Pacing Math: 10 min = ~170-200 lines | 20 min = ~340-400 lines | 30 min = ~510-600 lines.
-- Anti-Padding Rule: Expand with real story beats/facts, never filler.
+PART 3: GOOGLE FLOW LOW-PRIORITY LIMITS & PRACTICAL WORKAROUNDS
+- HERO-VID (20-30%) vs STILL (70-80%) budget allocation
+- 1-Clip -> 2-Cut Split math (1.0x wide/base + 1.28x punch-in crop)
+- Tail-Trim Safety (-1.0s standard / -1.8s rescue) to cut end-frame drift
+- Matte midtones, 60-75% controlled shadow balance, zero pure-white bounce/bloom
+- Atmospheric masking + 1.5-2.5% film grain overlay in Video Editor
+- Zero baked AI text/UI/arrows/bubbles -> move 100% to 10 zero-credit HTML/SVG overlays
+- Clean borderless single-subject sheets only; NO @prp* on WIDE/AERIAL/ESTABLISHING shots
 
-PART 4: WORLD, PALETTE & 50-70+ ANTI-IP ASSET INDEX
-- World & Flow 3.1 Safe Palette Bible (matte midtones, 60-75% shadow balance, zero pure white bounce).
-- Silent Anti-IP Naming Protocol: ZERO real celebrity, comic, game, movie, or trademark names.
-- TAG COUNT: characters X (15-20+) | locations Y (20-25+) | props Z (15-25+) | total T (min 50-70+).
-- Format (2x2 Grid for chr/prp on warm muted cream; Empty Plate for loc):
-  chr001: ...................... [pure visual anatomy + outfit DNA, 2x2 grid, zero text]
-  loc001: ...................... [empty plate DNA, matte lighting, 16:9, zero text]
-  prp001: ...................... [object DNA, 2x2 grid, no hands holding it, zero text]
+PART 4: NARRATION CADENCE SCALING ENGINE (PROPORTIONAL SCENE LAW)
+- ALWAYS write FULL standalone Narration Lines (NAR_001..NAR_N) BEFORE Assets or Scene Table.
+- Fast-Cut vs Slow Pacing Formula:
+  * Fast-Cut (~2.2-3.0s): ~20-23 scenes/min | 14m = 280-320 | 20m = 400-460
+  * Balanced (~3.8-4.5s): ~13-16 scenes/min | 14m = 185-225 | 20m = 265-320
+  * Meditative (~5.0-6.0s): ~10-12 scenes/min | 14m = 140-170 | 20m = 200-240
+- Proportional Scaling Rule: More narration lines ALWAYS trigger proportionally more scenes; NEVER pack 2-3 narration beats into 1 crowded clip.
+- Anti-Padding Law: Expand depth with real facts, physical beats, and human reactions — never filler.
 
-PART 5: FAST-CUT 7-COLUMN SCENE BREAKDOWN TABLE
-| Scene & 3-4s Time | Exact VO Line | Asset @tags | Visual Action + Style ID | Camera + Render Priority (HERO-VID / STILL) + Handoff | Overlay/Post-Edit (CapCut) | Audio/SFX (Non-Vocal) |
+PART 5: 4+ UNIQUE STORYTELLING & VISUAL ARCHETYPES (ANTI-TEMPLATE ROTATION)
+Document full structural & visual blueprints for >= 4 distinct episode archetypes:
+- MODE_A (<Archetype Name>): hook H?, visual pace, lighting mood, camera grammar, MG rhythm
+- MODE_B (<Archetype Name>): hook H?, visual pace, lighting mood, camera grammar, MG rhythm
+- MODE_C (<Archetype Name>): hook H?, visual pace, lighting mood, camera grammar, MG rhythm
+- MODE_D (<Archetype Name>): hook H?, visual pace, lighting mood, camera grammar, MG rhythm
+- Cooldowns: zero back-to-back identical mode, hero_exterior_cooldown: 3, human/POV contrast quota, warm/cool color-temp flips.
+
+PART 6: MIN 60 CONSISTENT-WORLD ASSET BANK (chr + loc + prp + veh, >= 90w DNA EACH!)
+- HARD v8.0 FLOOR: total >= 60 assets (NEVER 4+4+4 or 7-asset collapse!).
+- Recommended Split (adapt per niche while keeping total >= 60):
+  * Characters / Stage Variants / Hands / Silhouettes (@chr*): 12-18+
+  * Locations / Empty World Plates (@loc*): 22-28+
+  * Signature Props / Macro Clues (@prp*): 14-20+
+  * Vehicles / Machines / Hero Vessels (@veh*): 6-12+ (or reallocate to @loc*/@prp* if niche has no vehicles)
+- HARD DNA FLOOR: EVERY character, entity, vehicle, location, and prop sheet MUST contain >= 90 words (target 95-130w) of pure visual DNA (silhouette, proportions, materials, wear/patina, exact hex colors, lighting behavior, blank unmarked surfaces, borderless clean sheet lock, 100% Anti-IP!).
+- Parity Header: TAG COUNT: characters X | locations Y | props Z | vehicles V | total T (T >= 60)
+
+PART 7: WORKED EXAMPLE SCENES (STRICTLY 5-10 EXAMPLES MAX — NO 70-ROW TABLES!)
+| Scene & Time | Exact VO Line | Asset @tags | Visual Action + Style ID | Camera + Render Priority (HERO-VID / STILL) + Handoff | Overlay/Post-Edit (HTML/SVG) | Audio/SFX (Non-Vocal) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+[Fill ONLY 5-10 deeply annotated representative scenes: Hook flash-forward, Body narrative beat, Human/hands/POV beat, Macro prop clue, Cutaway/MG base plate, Climax/payoff.]
 
-PART 6: SILENT PRE-FLIGHT QA AUDIT & PHASE 2 HANDOFF MESSAGE
-- Verify NAR count == SC count, 100% tag parity, >=50-70 assets, zero IP names, zero JSON.
+PART 8: SILENT PRE-FLIGHT QA AUDIT & PHASE 2 HANDOFF CONTRACT
+- Verify NAR count == SC count, tag parity, total assets >= 60, every DNA sheet >= 90 words, zero IP names, zero meta-tokens, zero Phase 2 JSON, and 5-10 worked examples cap.

@@ -1,12 +1,12 @@
 {
   "name": "new-niche-system-maker",
   "displayName": "Niche System Maker",
-  "version": "6.5.0",
+  "version": "8.0.0",
   "icon": "assets/niche_system_maker_icon.png",
-  "description": "Master Hub Plugin v6.5 — Cloud-First Single Source of Truth (Multi-Tab Google Docs + Master Google Sheet FIRST), Mandatory Depth Floors (3-4p / 20-30p / 10-12p), Clean In-Place Refactor Law, 4-Skill Low-Priority Flow OS, 90/10 Brand Swap, Buzzword Blocker, Motion Graphics Bridge, and Unified 5-Plugin Auto-Sync.",
+  "description": "Master Hub Plugin v8.0 — Permanent HARD Depth & Quality Floors (Act 5-6p >=1,800w / Breakdown 30-40p >=10,500w / Prompting 10-15p >=3,800w), MIN 60 Asset Bank (chr+loc+prp+veh), MIN 90w Anti-IP DNA Sheets, 5-10 Worked Examples MAX (zero filler tables), >=4 Non-Repeating Story Modes, Sanitized Negative Locks, Cloud-First Multi-Tab Docs + Sheet, 90/10 Visual Mirror, Triple-Flow TOP, and Unified 5-Plugin Auto-Sync.",
   "suggestedPrompts": [
-    "Open Niche System Maker v5.1 GUI to analyze a new competitor link or upgrade an existing channel (CH_001–CH_016).",
-    "Run Agent 00A (YPP Shield) + Agent 00B (Reference Edit DNA) on my reference video and auto-sync all 5 plugins.",
-    "Run agency_channel_loader.py --audit-collisions and verify 16/16 channels pass v5.1 with 0 overlaps."
+    "Build or upgrade a channel to v8.0 HARD floors (5-6p Act / 30-40p Breakdown / 10-15p Prompting, 60+ assets, 90w+ DNA).",
+    "Run validate_niche_pack.py v8.0 with --check-depth --check-dna-min 90 to audit a channel pack.",
+    "Run Agent 00A (YPP Shield) + Agent 00B (Reference Edit DNA) and auto-sync all 5 plugins."
   ]
 }

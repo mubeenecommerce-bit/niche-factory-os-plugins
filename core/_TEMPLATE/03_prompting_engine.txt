@@ -1,26 +1,47 @@
 ================================================================================
-FILE 3: 03_prompting_engine.txt  (PHASE 2 — FLOW 3.1 DUAL-PURPOSE JSON ENGINE)
-Target Depth: 10-15 Pages  |  Battle-Tested From Verified 2-Minute Test
+FILE 3: 03_prompting_engine.txt  (PHASE 2 — DUAL-PURPOSE JSON PROMPT ENGINE)
+Target Depth: 10-15 Pages MINIMUM (>= 3,800 words, target 4,200-5,200 words)
+ONLY 5-10 WORKED JSON EXAMPLES MAX | v8.0 SANITIZED NEGATIVES & >= 90w DNA
+Channel: <CHANNEL_NAME>  |  Version: v8.0
 ================================================================================
 
-PART 1: PHASE 2 SYSTEM INSTRUCTIONS
-- Input: (1) Section C Scene Breakdown, (2) Section D Master Asset Index + DNA.
-- Output: ONE standalone Dual-Purpose JSON block per scene (visual_style FIRST).
-- Strict batching (5 scenes per batch) + exact 30-char file_prefix.
+PART 1: PHASE 2 SYSTEM INSTRUCTIONS & INPUT CONTRACT
+- Input: (1) Approved Scene Breakdown (NAR + SC), (2) Master Asset Index (>= 60 assets, each >= 90w DNA).
+- Output: ONE standalone Dual-Purpose JSON block per scene (visual_style FIRST, exact 30-char file_prefix).
+- Batching Rule: Output strictly 5 scenes per batch during live production.
+- Anti-Append Rule: Upgrade rules IN-PLACE; never stack override banners at the bottom.
 
-PART 2: GOOGLE FLOW 3.1 LOWER-PRIORITY CALIBRATION BIBLE
+PART 2: 90/10 CALIBRATED VISUAL ENGINE & STYLE COMPLEXITY LOCK
+- Step 1: Literal 95% Calibration Mirror Pass on 3 reference frames (REF_01..REF_15).
+- Step 2: Lock 90% Immutable Studio Engine + 10% Safe Brand Swap (palette hex, lighting ratio, grain 1.5-2.5%).
+- Medium-Lock Buzzword Blocker: NEVER inject volumetric / 3D / photoreal / unreal / octane / hyper-detailed / oil painting / cinematic lighting on simple_2d / flat_vector / sticky channels.
+- Style Micro-Variants: Lock Top 2-3 in-style variants from STYLE_VARIANTS_LOCK.json.
+
+PART 3: >= 90w VERBATIM DNA BLOCKS & FLOW LOW-PRIORITY SAFETY SHIELDS
+- Verbatim DNA Law: Paste the FULL >= 90w pure visual DNA block for every @chr*, @loc*, @prp*, @veh* referenced in the scene. ZERO "same as before" shortcuts!
 - Anti-Whitewash Shield: matte midtones, 60-75% shadow balance, muted contrast, warm cream/slate highlights, zero bloom/flare.
 - Anti-Tear Motion Lock: 1 simple physics-safe motion per clip; HERO-VID (20-30%) vs STILL (70-80%).
 - End-Frame Handoff: PREVIOUS_END_FRAME (continuous) vs CLEAN_SCENE_CUT (jump).
-- Silent Anti-IP Rule: Zero real/IP/celebrity names in tags, DNA, prompts, OR negative_prompt.
 - Zero Narration Bleed: Spoken VO strictly outside visual_prompt; dialogue=false, lip_sync=false.
-- Anti-UI / Anti-4-Grid Lock: Single unified frame statement + 'no UI elements, no 4-grid, no 2x2 grid' first in negative_prompt.
+- Wide-Shot Prop Guard: NEVER attach @prp* to WIDE / AERIAL / ESTABLISHING shots.
+- Meta-Token Ban: ZERO POST-EDIT / TELEMETRY / EDIT-ONLY / OVERLAY / LOWER-THIRD inside Flow fields.
 
-PART 3: DUAL-PURPOSE JSON SCHEMA
+PART 4: SANITIZED NEGATIVE LOCKS (ZERO FILTER MISFIRES!)
+- Put anti-grid / anti-UI locks FIRST:
+  "no UI, no 4-grid, no 2x2 grid, no film border, no frame numbers, no sprocket holes, no text, no words, no letters, no numbers, no arrows, no speech bubbles, no watermark, no white-wash, no bloom, no black silhouette ending, no talking mouths"
+- SANITIZED SYMBOL SAFETY LAW: NEVER write explicit extremist, hate-symbol, or banned regime keywords (e.g., never write the S-word for wartime emblems) EVEN inside negative_prompt! Always use safe neutral wording:
+  "no historical regime emblems, no extremist symbols, no banned insignia, no political propaganda markings"
+- Silent Anti-IP Rule: Zero real/IP/celebrity/franchise names anywhere — including negative_prompt.
+
+PART 5: DUAL-PURPOSE JSON SCHEMA & CALIBRATED STYLE CATALOG
 - Reference D:\Niche_Factory_Studio\00_MASTER_PROMPTING_BIBLE_vNext.md Section 2 verbatim.
+- [Paste bespoke NICHE-01..NICHE-XX style_lock strings verified from 2-min calibration frames.]
 
-PART 4: CALIBRATED STYLE CATALOG & LENS MATRIX
-- [Locked NICHE-01..NICHE-XX style_lock strings verified during the 2-Minute Perfection Gate]
+PART 6: WORKED DUAL-PURPOSE JSON EXAMPLES (STRICTLY 5-10 EXAMPLES MAX!)
+[Paste 5-10 golden verified JSON blocks covering: (1) Hero establishing, (2) Multi-character/hands interaction, (3) Vehicle/exterior wide without @prp*, (4) Macro prop/clue, (5) Dark-slate #07131d MG base plate, (6) Climax beat — every DNA >= 90w, sanitized negatives.]
 
-PART 5: 5 GOLDEN WORKED JSON EXAMPLES + TROUBLESHOOTING + 15-POINT QA AUDIT
-- [Paste 5 winning JSON blocks directly from niches/<slug>/test_2min/prompts_2min.json]
+PART 7: FLOW LOW-PRIORITY TROUBLESHOOTING REPAIR MATRIX
+- White-wash | Tearing/morphing | 4-grid sheet leak | Baked text/UI | Floating @prp* | Film border | Policy misfire | Character/vehicle drift (exact symptom -> cause -> repair).
+
+PART 8: 15x15 SAME_STUDIO_CHECK QA PROTOCOL
+- 2-Image Fast Calibration -> Max 2 heal rounds/system -> 15-vs-15 side-by-side rubric (>= 90% same studio) -> Lock decision & Triple-Flow dispatch check.
