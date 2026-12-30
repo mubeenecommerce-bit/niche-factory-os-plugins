@@ -5,9 +5,12 @@ PURE HOW-TO CRAFT (ZERO PHASE 2 JSON) | STRICTLY 5 WORKED EXAMPLE SCENES MAX!
 Channel: <CHANNEL_NAME> (<CHANNEL_ID>)  |  Linked Visual DNA: <AST_00X>  |  Version: v9.0
 ================================================================================
 
-PART 1: SYSTEM RULES, 30-CHAR HEADS, ANTI-APPEND & STRICT 5-SCENE EXAMPLE CAP
-- Exact 30-Character Head Formula: <tag>: <dots>  (dots = 28 - len(tag), total head = 30 chars + 1 space).
-- @tag Rules: lowercase fixed zero-padded width (@chr001, @loc001, @prp001, @veh001), zero prefix collisions, 100% Anti-IP.
+> **VEO STUDIO v9.5 RULES (IN-PLACE ACTIVE):** Single-word Day-prefixed camelCase filenames ONLY (`d1chrName`, `d1locNameWide`, `d1locNameSide`, `d1prpName` — ZERO `@`, `#`, `_`, `.`, spaces; ZERO cross-day reuse across Days 1–4). Dual Reference Output: `03_Character_Sheets_and_Database_Index.md` + clean `Reference_Sheets.txt` (zero junk header lines; `1 asset = 1 single-word filename line + 1 >=90w prompt line`). Every `d*loc*` ends verbatim with: `Completely EMPTY environment plate: zero people, zero characters, zero pilots, zero hero objects, zero tools, zero foreground props, zero text.` Any location used `>10` scenes requires `2–3` angle plates (`Wide`, `Side`, `Low`). Isolated `d*prp*` = 1 centered object on plain neutral solid backdrop (`W04` macro scenes: `LOCATION: NONE — studio backdrop`). Rotate `>=15–24` distinct camera angles per episode. Validate via `veo_preflight_validator.py` (0 errors)!
+
+
+PART 1: SYSTEM RULES, single-word Day-prefixed camelCase filenames, ANTI-APPEND & STRICT 5-SCENE EXAMPLE CAP
+- exact single-word Day-prefixed camelCase filenames (`d1chrName`, `d1locNameWide`, `d1prpName`) Formula: <tag>: <dots>  (single-word camelCase Day-prefixed filename (zero dots/underscores/@/#), total head = 30 chars + 1 space).
+- single-word `d1*` tag Rules: lowercase fixed zero-padded width (d1chr001, d1loc001, d1prp001, d1veh001), zero prefix collisions, 100% Anti-IP.
 - Line Tags: l001..lN matching NAR_001..NAR_N and SC_001..SC_N strictly 1-to-1.
 - Pure Phase 1 Separation: ZERO Phase 2 JSON prompt blocks inside this file.
 - Clean In-Place Refactor Law: NEVER leave outdated rules above and stack override banners at the bottom.
@@ -38,15 +41,15 @@ PART 5: TRIPLE-FLOW & LOW-PRIORITY HARDWARE SHIELD + ZERO-CREDIT MOTION GRAPHICS
 - HERO-VID (20-30%) vs STILL (70-80%) budget + 1-Clip -> 2-Cut Split (1.0x base + 1.28x punch-in) + Tail-Trim (-1.0s..-1.3s / -1.8s rescue).
 - Matte midtones, 60-75% shadow control, atmospheric white-dot particle/paper mask + 1.5-2.5% Video Editor film grain.
 - 0% baked AI text/UI/arrows/bubbles -> 100% routed to >= 20-25% Zero-Credit HTML/SVG Editor Templates (safe zone right: 56px; white-space: nowrap).
-- Clean borderless single-subject sheets only; NEVER attach @prp* to WIDE / AERIAL / ESTABLISHING shots.
+- Clean borderless single-subject sheets only; NEVER attach d*prp* to WIDE / AERIAL / ESTABLISHING shots.
 
 PART 6: SMART CHARACTER-SHEET vs B-ROLL LOCK-SHEET ARCHITECTURE (MIN 60 BANK, >= 90w EACH!)
 Select the exact mode matching CHANNEL_MASTER_SPEC.json & ASSET_LIBRARY_SPEC.json:
 - MODE 1 — Meditative Reality Cinema Channels (requires_character_sheets: false, e.g., CH_001 The Opening):
   * EXPLICITLY NO CHARACTER TURNAROUND SHEETS! Viewers project themselves through anonymous hands, over-shoulder, and back-3/4 human framing.
-  * Enforce LOCK SHEET + 60+ B-Roll Environment (@loc*), Tactile Object (@prp*), and Anonymous Framing Continuity Bank (>= 90w pure visual lock descriptions each; 40% Human Reality / 25% Books-Lab / 20% Golden Daylight / <=15% Abstract Scrim).
+  * Enforce LOCK SHEET + 60+ B-Roll Environment (d*loc*), Tactile Object (d*prp*), and Anonymous Framing Continuity Bank (>= 90w pure visual lock descriptions each; 40% Human Reality / 25% Books-Lab / 20% Golden Daylight / <=15% Abstract Scrim).
 - MODE 2 — Character / Crew / Creature / Vehicle Channels (requires_character_sheets: true, e.g., CH_002..005, CH_009..012, CH_014):
-  * Enforce MIN 60 Consistent-World Asset Bank across @chr* (12-18+), @loc* (22-28+), @prp* (14-20+), and @veh* (6-12+) with >= 90 words of 100% Anti-IP visual DNA per sheet (silhouette, proportions, materials, wear, exact hexes, blank unmarked dials/plates/surfaces).
+  * Enforce MIN 60 Consistent-World Asset Bank across d*chr* (12-18+), d*loc* (22-28+), d*prp* (14-20+), and d*veh* (6-12+) with >= 90 words of 100% Anti-IP visual DNA per sheet (silhouette, proportions, materials, wear, exact hexes, blank unmarked dials/plates/surfaces).
 - Parity Header: TAG COUNT: characters X | locations Y | props Z | vehicles V | total T (T >= 60).
 
 PART 7: NARRATION CADENCE SCALING ENGINE (1-TO-1 PROPORTIONAL SCENE LAW)
@@ -54,7 +57,7 @@ PART 7: NARRATION CADENCE SCALING ENGINE (1-TO-1 PROPORTIONAL SCENE LAW)
 - Exact scaling math across 5 / 8 / 10 / 12 / 14 / 20 / 30 min (Fast-Cut 2.2-3.0s | Balanced 3.5-4.5s | Meditative 4.5-5.5s). More narration lines ALWAYS produce proportionally more scenes — never cram 2-3 VO beats into 1 shot!
 
 PART 8: SURGICAL WORKED EXAMPLE SCENES (STRICTLY 5 SCENES MAX: SC_001..SC_005!)
-| Scene & Time | Exact VO Line | Asset @tags | Visual Action + AST Sub-Engine ID | Camera + Render Priority (HERO-VID / STILL) + Handoff | Overlay/Post-Edit (HTML/SVG) | Audio/SFX (Non-Vocal) |
+| Scene & Time | Exact VO Line | Asset single-word `d1*` tags | Visual Action + AST Sub-Engine ID | Camera + Render Priority (HERO-VID / STILL) + Handoff | Overlay/Post-Edit (HTML/SVG) | Audio/SFX (Non-Vocal) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 [Include ONLY SC_001..SC_005 demonstrating: (1) Cold-strike hook frame, (2) Narrative escalation cut, (3) Human/hands/POV beat, (4) #07131d / MG cutaway base plate, (5) Climax & 2026 bridge beat.]
 

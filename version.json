@@ -1,6 +1,6 @@
 {
   "repo_name": "niche-factory-os-plugins",
-  "current_version": "v10.1",
-  "updated_at": "2026-12-27T19:20:03.225046+00:00",
-  "changelog_roman_urdu": "v10.1 Complete A-to-Z Edition: Clean 1-Page Video Editor Studio Collector GUI (zero sub-tabs, Multi-Channel + Multi-Video + Whole-Folder Auto-Load, strict Faceless vs Slow English isolation) + Complete 19-Plugin A-to-Z Master Pack & 13 Numbered Individual Plugin ZIPs + 1-Click INSTALL_ALL_A_TO_Z.bat / install_all_agency_os.py!"
+  "current_version": "v9.5.0",
+  "updated_at": "2026-12-30T00:32:36.701964+00:00",
+  "changelog_roman_urdu": "VEO Studio v9.5 Full Agency Fix: unified 7-key JSON schema, single-word Day-prefixed tags (d1..d4), Dual Output (Reference_Sheets.txt >=90w + Prompts.txt), empty-plate loc tails, W04 macro locations:[], veo_preflight_validator.py (v9.5.0), validate_niche_pack.py (v9.5.0), zero stale contradictions."
 }

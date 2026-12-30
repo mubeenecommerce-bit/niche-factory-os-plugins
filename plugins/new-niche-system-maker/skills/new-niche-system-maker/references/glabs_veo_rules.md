@@ -1,59 +1,70 @@
-# G-LABS / VEO STUDIO RULES (Inherited Verbatim From `faceless-agency-studio`)
+# G-LABS / VEO STUDIO v9.5 RULES (Unified Full-Agency Specification)
 
-These exact rules are inherited from the user's existing `faceless-agency-studio` plugin (`born_in_lore/system_bible.md` & `scripts/validate_faceless.py`) so every newly built niche stays 100% compatible with G-Labs / Veo Studio automation.
+These rules govern ALL 10 active Faceless channels, ALL 6 archived/inactive niches, `new-niche-system-maker`, `faceless-agency-studio`, `faceless-prompt-studio`, and `visual-dna-forge`.
 
 ---
 
-## 1. The `@tag` System
-Reference tools locate master images by **tag**: filename = `tag`, and writing `@tag` inside a scene prompt attaches that master image as a reference.
+## 1. Exact Single-Word Day-Prefixed Filename & Tag System
+Every asset filename inside `Reference_Sheets.txt` and every tag inside `Prompts.txt` uses **ONE exact single-word camelCase identifier** with a **mandatory Day prefix** (`d1`, `d2`, `d3`, `d4`, ... matching the episode folder `Day_01` → `d1`, `Day_02` → `d2`, etc.).
 
-| Type | Prefix | Coded Anti-IP Example | Master ID (Phase 2 JSON) |
+| Asset Type | Prefix Pattern | Valid VEO v9.5 Examples | Invalid (REJECTED!) |
 | :--- | :--- | :--- | :--- |
-| Character | `chr` | `@chr001`, `@chr002`, `@chrbaby001` | `REF_CHR_001_MASTER` |
-| Location | `loc` | `@loc001`, `@loc002` | `REF_LOC_001_MASTER` |
-| Prop | `prp` | `@prp001`, `@prp002` | `REF_PRP_001_MASTER` |
-| Scene line | `l` + 2 or 3 digits | `l001`..`l400` (3 digits if >99 scenes!) | `(file_prefix)` |
+| Character | `d<N>chr<Name>` | `d1chrFather`, `d2chrCaptain`, `d3chrBabyHero` | `@chr001`, `chr_father`, `d1_chr_father`, `d1chr.father` |
+| Location (Multi-Angle) | `d<N>loc<Name><Angle>` | `d1locBridgeWide`, `d1locBridgeSide`, `d1locBridgeLow` | `@loc001`, `loc_bridge`, `d1locDeck` (if used >10x alone) |
+| Prop (Isolated) | `d<N>prp<Name>` | `d1prpBlackBox`, `d2prpBrassCompass`, `d3prpLedger` | `@prp001`, `prp_box`, `d1prp.box` |
+| Vehicle / Special | `d<N>veh<Name>` / `brl` / `env` / `obj` / `lck` | `d1vehSubmarine`, `d1brlClockwork`, `d1envForestWide` | `@veh001`, `veh_sub`, `d1 veh sub` |
 
-### Hard Tag Rules
-1. **Strictly lowercase**, prefix + alphanumeric slug, zero spaces or symbols.
-2. **NO prefix collisions:** No tag may be the start of another tag (e.g., never `chr01` + `chr01b`, never `chrking` + `chrkingdom`). Use fixed zero-padded width: `chr001..chr099`, `loc001..loc099`, `prp001..prp099`.
-3. **Avoid English word collisions:** Do not use words starting with `chr`, `loc`, or `prp` (like `"chrome"`, `"location"`) if they collide with a tag prefix used in the project.
-4. **Stage variants:** Put the stage word before the code when a character ages (e.g., `chrbaby001`, `chrteen001`, `chradult001`) — never use a bare generic `chrbaby` if `chrbaby001` exists.
-5. **Fixed-width line tags:** Use 3-digit line tags (`l001..l999`) for all 20–30 min fast-cut videos (>99 scenes). Match `NAR_001` = `SC_001` = `l001`.
-6. **Master ID Formula:** Remove prefix, uppercase the rest → `REF_CHR_<CODE>_MASTER`, `REF_LOC_<CODE>_MASTER`, `REF_PRP_<CODE>_MASTER`.
+### Hard Tag Hygiene Rules
+1. **Strictly letters + numbers camelCase ONLY (`^d[1-9]\d*(chr|loc|prp|veh|brl|env|obj|lck)[A-Za-z0-9]+$`).**
+2. **ZERO** spaces, dots (`.`), underscores (`_`), `@`, `#`, colons (`:`), or dot-padding (`...`).
+3. **Mandatory Day Prefix Matching:** Every tag inside `Day_01_*` MUST start with `d1`, `Day_02_*` with `d2`, `Day_03_*` with `d3`, `Day_04_*` with `d4`, etc.
+4. **Zero Cross-Day Tag Reuse:** Days 1–4 of the same channel MUST have completely disjoint asset tag namespaces (zero shared tags between days!).
+5. **No Prefix Collisions:** Keep descriptive camelCase nouns unique within each episode so VEO Studio reference auto-matching never collides.
 
 ---
 
-## 2. The Exact 30-Character Head Formula
-Every image prompt (Master Reference Sheet or Scene) begins with:
+## 2. `Reference_Sheets.txt` Clean Format (Zero Junk Headers!)
+Both `faceless-agency-studio` (Scene Breakdown) and `faceless-prompt-studio` (Prompting System) output a clean VEO-ready `Reference_Sheets.txt`:
 ```text
-<tag>: <dots> <remaining prompt>
+d1chrFather
+<Single-line rich visual description >= 90 words (recommended 95-150w), single centered character turnaround/identity in locked AST_* style, plain warm neutral matte backdrop, zero text, zero watermarks, zero labels.>
+
+d1locBridgeWide
+<Single-line rich environment description >= 90 words (recommended 95-150w), wide framing in locked AST_* style, controlled matte lighting. Completely EMPTY environment plate: zero people, zero characters, zero pilots, zero hero objects, zero tools, zero foreground props, zero text.>
+
+d1locBridgeSide
+<Single-line rich alternate side-angle environment description >= 90 words (recommended 95-150w), side framing matching d1locBridgeWide architecture/palette. Completely EMPTY environment plate: zero people, zero characters, zero pilots, zero hero objects, zero tools, zero foreground props, zero text.>
+
+d1prpBlackBox
+<Single-line rich isolated prop description >= 90 words (recommended 95-150w), 1 single centered object resting on a plain neutral solid matte studio backdrop, zero hands, zero background clutter, zero text.>
 ```
-- **Formula:** `dots_count = 28 - len(tag)` (`@` is NOT included in `tag`).
-- **Verification:** `len(f"{tag}: {'.' * dots_count}") == 30`, followed by exactly **1 space**.
 
-| Tag | `len(tag)` | `dots` | Exact 30-Char Head |
-| :--- | :---: | :---: | :--- |
-| `l01` | 3 | 25 | `l01: .........................` |
-| `l001` | 4 | 24 | `l001: ........................` |
-| `chr001` | 6 | 22 | `chr001: ......................` |
-| `chrbaby001` | 10 | 18 | `chrbaby001: ..................` |
-| `loc001` | 6 | 22 | `loc001: ......................` |
-| `prp001` | 6 | 22 | `prp001: ......................` |
-
-**Why this matters:** G-Labs / Veo Studio names the output file using the first 30 characters. Dots are stripped from the filename, leaving only the clean tag (`chr001.png`, `l001.png`). If the head length is wrong, style words leak into the filename and corrupt auto-referencing.
+### Hard `Reference_Sheets.txt` Rules
+- **ZERO junk header lines!** Never write rule sentences (`All location plates render as...`), `STORY:`, markdown headings (`#`), bullets, or code fences.
+- **Strictly `1 asset = 1 single-word tag line + 1 >=90w prompt line`** separated by one blank line.
+- **100% Empty Location Plates:** EVERY `d*loc*` prompt MUST end verbatim with:
+  `Completely EMPTY environment plate: zero people, zero characters, zero pilots, zero hero objects, zero tools, zero foreground props, zero text.`
+- **Multi-Angle Location Coverage:** ANY location used in **`> 10` scenes** MUST have **`2–3` distinct angle plates** sharing the same base stem (e.g., `d1locDeckWide`, `d1locDeckSide`, `d1locDeckLow`).
+- **100% Isolated Props:** EVERY `d*prp*` sheet renders **1 single centered object on a plain neutral solid backdrop**.
+- **CH_001 `The Opening` Exception (`requires_character_sheets: false`):** Do NOT generate `d*chr*` turnaround sheets! Output the `LOCK SHEET` (in `01_Story_LockSheet_and_Clean_Narration.md`) + `60+` B-roll/environment/prop bank (`d*loc*`, `d*prp*`, `d*brl*`, `d*env*`, `d*obj*`, `d*lck*`).
 
 ---
 
-## 3. Master Reference Sheet Formats (Flow 3.1 Anti-Whitewash Upgraded)
-- **Characters (`chr*`):** Plain **warm muted matte cream / soft stone** background (NOT blown pure `#FFFFFF`), ONE image split into a clean **2×2 grid**, exactly ONE figure per panel, drawn large: **front view, side profile, back view, key emotion pose**. Zero text, zero letters.
-- **Locations (`loc*`):** **Empty Plate** (zero characters in frame), calibrated style & lighting lock, 16:9, no text, no letters.
-- **Props (`prp*`):** Plain **warm muted matte cream / soft stone** background, ONE image split into a clean **2×2 grid**, ONE object per panel, no hands holding it: **front view, side view, three-quarter view, close-up key detail**. Zero text, zero letters.
-- **Important Flow 3.1 Anti-Grid Rule:** Inside **scene prompts** (`l001..N`), always forbid 2×2/4-grid bleed so Flow outputs ONE unified single frame!
+## 3. `Prompts.txt` Unified Clean JSON Format
+- **Line 1:** `STORY: <Exact Title>`
+- **Body:** Bare standalone `{ ... }` JSON objects separated by one blank line. **ZERO** markdown code fences, **ZERO** `SC_001 |` prefix lines, **ZERO** `...` dot `file_prefix` strings!
+- **Top-Level Keys:** `scene_meta`, `references`, `visual_prompt`, `entity_dna_lock`, `camera`, `visual_style`, `negative_prompt`.
+- **`entity_dna_lock` Length Law:** Concise **`30–50` words** (strictly `25–55w`, hard max `58w`) per active entity key — NEVER duplicate 150w ref sheets inside every JSON!
+- **Prompt Start Law:** Begin `visual_prompt` with `[Camera Angle] + [Exact Single-Word Tag(s)] + [Unique Action]`. On dynamic/action scenes, include: `New camera angle from reference — do not copy flat reference framing.`
+- **`W04` Macro Prop Law:** When `scene_meta.world_id` is `W04` (isolated prop macro / cutaway) and `references.props` is non-empty, set `"locations": []` and describe a clean plain studio backdrop in `visual_prompt`.
+- **Camera Diversity Law:** Rotate **`>= 15–24` distinct** `camera.angle` values per episode (`>= 50` scenes).
 
 ---
 
-## 4. Tag Parity & Pure Separation
-- Every `@chr*`, `@loc*`, `@prp*` used in the Scene Breakdown MUST have a matching Master Sheet definition (`<tag>: ...`), and zero unused orphan sheets.
-- Print `TAG COUNT: characters X | locations Y | props Z | total T` (Target `T >= 50–70` for full 20–30 min production consistency!).
-- Keep **Phase 1 (`02_scene_breakdown_maker.txt`)** free of Phase 2 JSON blocks — all Dual-Purpose JSON lives cleanly in **Phase 2 (`03_prompting_engine.txt`)**.
+## 4. Pre-Flight Validation Gate
+ALWAYS run before handing off to VEO Studio:
+```powershell
+python D:\Niche_Factory_Studio\scripts\veo_preflight_validator.py --dir "<channel_or_day_dir>"
+python D:\Niche_Factory_Studio\scripts\veo_preflight_validator.py --root "<40_video_pack_root>"
+```
+Exit code `0` with **0 errors** is mandatory!

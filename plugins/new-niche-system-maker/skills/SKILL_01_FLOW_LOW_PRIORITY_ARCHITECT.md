@@ -56,10 +56,9 @@ niche AND every existing channel (CH_001..CH_016) to:
          hands/desks reused across episodes — 0 extra cost!)
        • `Episode Hero Pack` (10–14 episode-specific characters/vehicles/props)
        • Total active pool = **24–30+ clean borderless sheets**!
-   - HARD TAG RULE: NEVER attach `@prp*` sheets to `AERIAL_WIDE` or
-     `ESTABLISHING` vehicle shots (prevents floating PNG glitches like `prpmedal`).
-   - HARD SHEET QA: Reject any reference sheet with baked labels (`PRP NEWS`,
-     `THREE-QUARTER VIEW`, borders, or multi-panel grids).
+   - HARD TAG RULE: Use **single-word Day-prefixed camelCase tags ONLY** (`d1chrFather`, `d1locDeckWide`, `d1prpCompass` — zero `@`, `#`, `_`, `.`, spaces!). NEVER attach `d*prp*` sheets to `AERIAL_WIDE` or `ESTABLISHING` vehicle shots (prevents floating PNG glitches!). On `W04` isolated macro prop scenes, set `"locations": []` and use a plain neutral solid studio backdrop.
+   - HARD LOCATION RULE: Every `d*loc*` plate MUST end verbatim with: `Completely EMPTY environment plate: zero people, zero characters, zero pilots, zero hero objects, zero tools, zero foreground props, zero text.` Any location used `>10` scenes needs `2–3` angle plates (`Wide`, `Side`, `Low`).
+   - HARD SHEET QA: Output clean VEO-ready `Reference_Sheets.txt` (`1 asset = 1 single-word filename line + 1 >=90w prompt line`, zero junk header lines!). Reject any reference sheet with baked labels (`PRP NEWS`, `THREE-QUARTER VIEW`, borders, or multi-panel grids).
 7. **NO LIP-SYNC / NO MICRO-HAND COMPLEXITY:**
    - Rely on ElevenLabs VO + expressive body acting, eye contact, OTS, macro
      objects, silhouettes (max 1 per 120s), and clean camera pans.

@@ -96,15 +96,14 @@ PHASE 2: IN-STYLE 4–5 MICRO-VARIANT LAB → LOCK TOP 2–3 SIGNATURE STYLES
 ===============================================================================
 PHASE 3: CHARACTER, WORLD & PROP LIBRARY ARCHITECT (`ASSET_LIBRARY_SPEC.json`)
 ===============================================================================
-- **Characters (`@chr*` — min 6–8 clean sheets):** Named Signature Host +
+- **Characters (`d*chr*` — min 6–8 clean sheets on `requires_character_sheets: true` channels; `0` turnaround sheets on `CH_001` `The Opening`!):** Named Signature Host +
   locked side-character anatomy/line-weight rules (zero drift!). Multi-angle
   refs (2–4 angles) for Cars/Machines/Hero Cast with blank plates & zero logos.
-- **Worlds (`@loc*` — Hybrid Core Bank + Episode Fresh = min 10–12 sheets):**
-  6–8 reusable core worlds + 6–8 brand-new episode worlds per video.
-- **Props (`@prp*` — min 6–8 isolated sheets):** NEVER attach `@prp*` to
-  `WIDE` / `AERIAL` / `ESTABLISHING` shots!
-- **Sheet QA Gate:** Reject ANY sheet with baked labels (`PRP NEWS`,
-  `THREE-QUARTER VIEW`, `MACRO DETAIL`), borders, text, or 2x2/4-panel grids.
+- **Worlds (`d*loc*` — Hybrid Core Bank + Episode Fresh = min 10–12+ empty angle plates):**
+  2–3 angle plates (`Wide`, `Side`, `Low`) for any location used `>10` scenes. Every `d*loc*` MUST end verbatim with: `Completely EMPTY environment plate: zero people, zero characters, zero pilots, zero hero objects, zero tools, zero foreground props, zero text.`
+- **Props (`d*prp*` — min 6–8 isolated centered sheets on plain neutral solid backdrop):** NEVER attach `d*prp*` to
+  `WIDE` / `AERIAL` / `ESTABLISHING` shots! On `W04` macro prop scenes, set `"locations": []`.
+- **VEO Studio v9.5 Sheet Format (`Reference_Sheets.txt`):** Single-word Day-prefixed camelCase tags ONLY (`d1chrFather`, `d1locBridgeWide`, `d1prpCompass` — zero `@`, `#`, `_`, `.`, spaces!), zero junk header lines, `>=90w` (`95–150w`) per asset prompt. Reject ANY sheet with baked labels (`PRP NEWS`, `THREE-QUARTER VIEW`, `MACRO DETAIL`), borders, text, or 2x2/4-panel grids.
 
 ===============================================================================
 PHASE 4: STRICT 15-VS-15 "SAME SHOW" PERFECTION LOOP
@@ -118,7 +117,7 @@ PHASE 4: STRICT 15-VS-15 "SAME SHOW" PERFECTION LOOP
    - **`BRAND_DISTINCTION = 100%`** (our own character outfits/colors, 0 text,
      0 white dots, 0 film borders, 0 silhouette blackouts!)
 4. Auto-retry any failing frame (max 3 iterations, stripping buzzwords and
-   tightening `@chr*`/`@loc*` anchors) until ALL 15/15 PASS!
+   tightening single-word `d*chr*`/`d*loc*` anchors) until ALL 15/15 PASS!
 5. Output `15_vs_15_PERFECTION_BOARD.html` + Contact Sheet PNG showing LEFT
    (`REF_01..15`) vs RIGHT (`OUR_01..15`) with scores and 1-line upgrade proof.
 

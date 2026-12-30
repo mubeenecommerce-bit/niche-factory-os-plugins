@@ -58,7 +58,7 @@ def _load_manifest() -> dict:
     return {
         "schema_version": "1.0",
         "backup_root_folder_id": cfg["google_drive"].get("system_backup_mirror_id", ""),
-        "shared_editor_email": cfg["google_drive"].get("shared_editor_email", "arslanautomation9293@gmail.com"),
+        "shared_editor_email": cfg["google_drive"].get("shared_editor_email", "<TEAM_EMAIL>"),
         "folders": {},
         "files": {},
         "last_push_utc": "",

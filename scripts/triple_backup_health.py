@@ -85,7 +85,7 @@ def verify_all() -> dict:
         "ok": drive_ok,
         "manifest_synced_files": synced_files,
         "pending_drive_sync": pending_updates,
-        "shared_editor": "arslanautomation9293@gmail.com",
+        "shared_editor": "<TEAM_EMAIL>",
     }
 
     # Layer 3: Public GitHub Auto-Sync Pipe

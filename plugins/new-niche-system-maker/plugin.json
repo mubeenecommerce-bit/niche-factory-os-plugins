@@ -1,12 +1,12 @@
 {
   "name": "new-niche-system-maker",
   "displayName": "Niche System Maker",
-  "version": "9.0.0",
+  "version": "9.5.0",
   "icon": "assets/niche_system_maker_icon.png",
-  "description": "Master Hub Plugin v9.0 — Permanent HARD Master Floors (Act 6-8+p >=2,800w / Breakdown 40+p >=14,000w PURE HOW-TO / Prompting 15+p >=5,250w), SKILL_07 Niche-Bending 100x Viral Outlier Engine, 4 Non-Repeating Daily Viral Methods, 2-3 Competitor Outlier Teardowns, Strictly 5 Worked Examples MAX, Smart Character-Sheet vs B-Roll Lock-Sheet Law (60+ Assets, >=90w DNA), All 13 Visual DNA Styles (AST_001..AST_013) Auto-Linked, Sanitized Negatives, Cloud-First 4-Tab Docs + Master Sheet, Triple-Flow TOP, and Unified 5-Plugin Auto-Sync.",
+  "description": "Master Hub Plugin v9.5 (VEO Studio v9.5 Full Agency Fix) — Single-word Day-prefixed camelCase filenames (d1chrFather/d1locDeckWide/d1prpCompass), zero junk Reference_Sheets headers, 100% empty multi-angle location plates, isolated prop studio plates (W04 locations: []), >=90w ref sheets + 30-50w JSON entity_dna_lock, unified bare JSON schema, Dual Reference Sheet Output + veo_preflight_validator.py, HARD Master Floors (2,800w/14,000w/5,250w), 13 AST styles, SKILL_07 Niche-Bending 100x, Cloud-First 4-Tab Docs, and Triple-Flow TOP.",
   "suggestedPrompts": [
-    "Build or upgrade a channel to v9.0 FINAL MASTER FLOORS (6-8+p Act >=2,800w / 40+p Breakdown >=14,000w / 15+p Prompting >=5,250w, SKILL_07 Niche Bending, max 5 worked examples).",
-    "Run validate_niche_pack.py v9.0.0 with --v90 to audit depth floors, smart character-sheet rules, 60+ assets, and 90w+ DNA.",
-    "Apply SKILL_07 Niche-Bending 100x Engine + sync AST_001..AST_013 across all 6 connected plugins."
+    "Build or upgrade a channel to VEO Studio v9.5 (single-word d1* tags, empty multi-angle loc plates, unified JSON, Dual Ref Output, >=2,800w/14,000w/5,250w floors).",
+    "Run veo_preflight_validator.py --root <pack> and validate_niche_pack.py --v95 to verify 0 errors.",
+    "Apply SKILL_07 Niche-Bending 100x Engine + sync AST_001..AST_013 across all connected Faceless plugins."
   ]
 }

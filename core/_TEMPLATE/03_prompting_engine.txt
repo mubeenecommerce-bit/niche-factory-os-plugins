@@ -5,9 +5,12 @@ PRESERVE FORGED AST_001..AST_013 SYSTEMS | STRICTLY 5 WORKED SCENE JSONS MAX!
 Channel: <CHANNEL_NAME> (<CHANNEL_ID>)  |  Linked Visual DNA: <AST_00X>  |  Version: v9.0
 ================================================================================
 
+> **VEO STUDIO v9.5 RULES (IN-PLACE ACTIVE):** Dual Output required: `Reference_Sheets.txt` (zero junk headers; `1 asset = 1 single-word Day-prefixed camelCase tag line + 1 >=90w prompt line`; empty `d*loc*` verbatim tail; multi-angle `>10` uses; isolated `d*prp*` on neutral solid backdrop) + `Prompts.txt` (Line 1 `STORY: <Exact Title>`, bare standalone `{ ... }` JSON objects separated by one blank line — NO code fences, NO `SC_001 |`, NO dot `file_prefix`). Unified top-level keys: `scene_meta` (`scene_id`, `channel_id`, `day_prefix`, `world_id`, `prompt_system_id`, `duration_seconds`, `aspect_ratio`, `render_mode`), `references` (`characters: []`, `locations: []`, `props: []` — `W04` macro prop scenes set `"locations": []`!), `visual_prompt` (starts with `[Camera Angle] + [Exact Tag(s)] + [Unique Action]` + anti-copy cue on dynamic scenes: `New camera angle from reference — do not copy flat reference framing.`), `entity_dna_lock` (exact tag keys -> concise `30–50w`, strictly `25–55w`), `camera` (`shot_size`, `angle`, `movement`, `>=15–24` distinct angles), `visual_style` (single locked `AST_*`), sanitized `negative_prompt` (zero regime/hate tokens). Validate via `veo_preflight_validator.py` (0 errors)!
+
+
 PART 1: PHASE 2 INPUT CONTRACT, AST_* PRESERVATION & CLEAN IN-PLACE LAW
 - Input: (1) Approved Phase 1 Scene Breakdown (NAR_001..N + SC_001..N), (2) Smart 60+ Continuity / Asset Index (>= 90w DNA/lock each).
-- Output: ONE standalone Dual-Purpose JSON block per scene (visual_style FIRST, exact 30-char file_prefix matching visual_prompt start).
+- Output: ONE standalone Dual-Purpose JSON block per scene (visual_style FIRST, exact single-word Day-prefixed camelCase tag (NO dot `day_prefix` (NO dot `file_prefix`)) matching visual_prompt start).
 - Live Episode Batching: Output strictly 5 scenes per turn during episode runs.
 - AST_* Preservation Law: NEVER delete or overwrite live-calibrated AST_001..AST_013 visual systems, palettes, or healed visual locks!
 - Anti-Append Rule: Edit rules IN-PLACE; never stack legacy override banners at the bottom.
@@ -20,9 +23,9 @@ PART 2: CALIBRATED AST_* VISUAL DNA SUB-ENGINES (SYS_01..SYS_05) & MEDIUM LOCK
 PART 3: SMART >= 90w VERBATIM DNA / B-ROLL LOCK INTEGRATION & FLOW SAFETY SHIELDS
 - Smart Reference & Continuity Integration:
   * If requires_character_sheets == false (e.g., CH_001 The Opening): embed >= 90w B-Roll environment, tactile prop, and anonymous hands/back-3/4 framing locks (ZERO cartoon turnaround sheet tags!).
-  * If requires_character_sheets == true (all character/crew/creature/vehicle channels): paste FULL >= 90w verbatim Anti-IP DNA for every referenced @chr*, @loc*, @prp*, @veh* (ZERO "same as before" shortcuts!).
+  * If requires_character_sheets == true (all character/crew/creature/vehicle channels): paste FULL >= 90w verbatim Anti-IP DNA for every referenced d*chr*, d*loc*, d*prp*, d*veh* (ZERO "same as before" shortcuts!).
 - Anti-Whitewash & Anti-Tear Locks: matte midtones, 60-75% shadow control, zero pure-white bloom/flare; 1 simple physics-safe motion per clip; PREVIOUS_END_FRAME vs CLEAN_SCENE_CUT handoff.
-- Zero Narration Bleed & Wide-Shot Prop Ban: dialogue=false, lip_sync=false; NEVER attach @prp* to WIDE / AERIAL / ESTABLISHING shots; ZERO meta-tokens (POST-EDIT, TELEMETRY, OVERLAY, turns into dark silhouette).
+- Zero Narration Bleed & Wide-Shot Prop Ban: dialogue=false, lip_sync=false; NEVER attach d*prp* to WIDE / AERIAL / ESTABLISHING shots; ZERO meta-tokens (POST-EDIT, TELEMETRY, OVERLAY, turns into dark silhouette).
 
 PART 4: SANITIZED NEGATIVE LOCKS (ZERO SAFETY FILTER MISFIRES!)
 - Place anti-grid / anti-UI locks FIRST:
@@ -37,10 +40,10 @@ PART 5: TRIPLE-FLOW EXECUTION WORKFLOW (PRO fast5/steady + FREE flow-mcp + 2K BR
 - Tier 1C Built-In Signed-In Flow Browser (flow.google.com): 2K / 4-image batch wave + page.reload() between batches + fresh Flow project per episode batch + zero CAPTCHA bypass.
 
 PART 6: WORKED SCENE-LEVEL DUAL-PURPOSE JSON EXAMPLES (STRICTLY 5 EXAMPLES MAX!)
-[Besides SYS_01..SYS_05 engine definitions, include AT MOST 5 complete worked scene-level bare JSON prompt blocks (SC_001..SC_005) covering: (1) Cold-strike hook establishing, (2) Character/anonymous-hands interaction, (3) Exterior/vehicle wide without @prp*, (4) Macro prop clue, (5) #07131d/#071726 X-ray or MG base plate — every DNA/lock >= 90w, sanitized negatives.]
+[Besides SYS_01..SYS_05 engine definitions, include AT MOST 5 complete worked scene-level bare JSON prompt blocks (SC_001..SC_005) covering: (1) Cold-strike hook establishing, (2) Character/anonymous-hands interaction, (3) Exterior/vehicle wide without d*prp*, (4) Macro prop clue, (5) #07131d/#071726 X-ray or MG base plate — every DNA/lock >= 90w, sanitized negatives.]
 
 PART 7: LOW-PRIORITY + fast5 PRO FLOW TROUBLESHOOTING & REPAIR MATRIX
-- Comprehensive symptom -> root cause -> exact JSON prompt repair matrix (white-wash, limb/hull morphing, 4-grid sheet leak, baked gibberish text/UI, floating @prp*, film-counter edge leak, safety filter misfire, medium drift).
+- Comprehensive symptom -> root cause -> exact JSON prompt repair matrix (white-wash, limb/hull morphing, 4-grid sheet leak, baked gibberish text/UI, floating d*prp*, film-counter edge leak, safety filter misfire, medium drift).
 
 PART 8: 15x15 SAME_STUDIO_CHECK QA RUBRIC & PRE-EDIT HANDOFF
 - 2-Image Fast Calibration -> max 2 heal rounds -> 15-vs-15 side-by-side scoring rubric (>= 90% studio parity across palette, line/lighting weight, composition, texture grain, and zero-text cleanliness) -> SC_001..SC_N disk integrity check before Video Editor Studio.

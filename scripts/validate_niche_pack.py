@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-VALIDATOR_VERSION = "9.0.0"
+VALIDATOR_VERSION = "9.5.0"
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
@@ -37,16 +37,14 @@ import prompt_sanitizer as ps  # noqa: E402
 
 REQUIRED_JSON_KEYS = [
     "scene_meta",
-    "visual_style",
     "references",
-    "entity_dna_lock",
     "visual_prompt",
-    "animation_motion",
+    "entity_dna_lock",
     "camera",
-    "end_frame_handoff",
-    "audio_and_voice_lock",
+    "visual_style",
     "negative_prompt",
 ]
+VEO_TAG_RE = re.compile(r"^d[1-9]\d*(?:chr|loc|prp|veh|brl|env|obj|lck)[A-Za-z0-9]+$")
 
 REQUIRED_V62_FILES = [
     "01_act_ideas.txt",
@@ -476,10 +474,24 @@ def validate_prompts_json(path: Path, style_complexity: str = "") -> dict[str, A
 
         prefix = str(meta.get("file_prefix", ""))
         vp = str(obj.get("visual_prompt", ""))
-        if prefix and not vp.startswith(prefix):
-            errors.append(f"{label}: visual_prompt must start with exact 30-char file_prefix.")
         if prefix:
-            errors.extend(_check_30_char_head(prefix + "X", idx))
+            if "..." in prefix:
+                errors.append(f"{label}: legacy dot file_prefix '{prefix}' forbidden in VEO v9.5 schema.")
+            elif not vp.startswith(prefix):
+                errors.append(f"{label}: visual_prompt must start with exact file_prefix.")
+        # VEO v9.5 tag hygiene check when references use lists of strings
+        refs_obj = obj.get("references", {})
+        if isinstance(refs_obj, dict):
+            for rk in ("characters", "locations", "props"):
+                rv = refs_obj.get(rk, [])
+                if isinstance(rv, list):
+                    for item in rv:
+                        if isinstance(item, str) and not VEO_TAG_RE.match(item):
+                            errors.append(f"{label}.references.{rk}: tag '{item}' violates VEO v9.5 single-word Day-prefixed camelCase rule.")
+        # W04 macro prop check
+        world_id = str(meta.get("world_id", "")).upper() if isinstance(meta, dict) else ""
+        if "W04" in world_id and isinstance(refs_obj, dict) and refs_obj.get("props") and refs_obj.get("locations"):
+            errors.append(f"{label}: W04 macro prop scene must set references.locations=[].")
 
         vp_low = vp.lower()
         for bad in WHITEWASH_TERMS:
@@ -513,12 +525,13 @@ def validate_prompts_json(path: Path, style_complexity: str = "") -> dict[str, A
             if req_neg not in neg:
                 warnings.append(f"{label}: negative_prompt missing recommended lock '{req_neg}'.")
 
-        # Audio / Dialogue lock
-        audio = obj.get("audio_and_voice_lock", {})
-        if audio.get("dialogue") is not False:
-            errors.append(f"{label}: audio_and_voice_lock.dialogue must be false.")
-        if audio.get("lip_sync") is not False:
-            errors.append(f"{label}: audio_and_voice_lock.lip_sync must be false.")
+        # Audio / Dialogue lock (optional in unified VEO v9.5 schema)
+        audio = obj.get("audio_and_voice_lock")
+        if isinstance(audio, dict):
+            if audio.get("dialogue") is not False:
+                errors.append(f"{label}: audio_and_voice_lock.dialogue must be false.")
+            if audio.get("lip_sync") is not False:
+                errors.append(f"{label}: audio_and_voice_lock.lip_sync must be false.")
 
         serialized = json.dumps(obj)
         errors.extend(_scan_ip_leaks(serialized, label))
@@ -706,11 +719,12 @@ def main() -> None:
     parser.add_argument("--no-char-sheets", action="store_true", help="Allow 0 chr* sheets for B-Roll Lock-Sheet channels")
     parser.add_argument("--check-depth", action="store_true", help="Hard-fail if .txt packs are below v9.0 floors (2800w/14000w/5250w)")
     parser.add_argument("--check-dna-min", type=int, default=0, help="Hard-fail DNA/lock sheets below N words (recommended: 90)")
-    parser.add_argument("--v90", action="store_true", help="Enforce full v9.0 strictness (depth floors + smart char-sheet + MIN 60 + MIN 90w DNA)")
-    parser.add_argument("--v80", action="store_true", help="Backwards-compatible alias for --v90 strictness")
+    parser.add_argument("--v95", action="store_true", help="Enforce full v9.5/v9.0 strictness (depth floors + smart char-sheet + MIN 60 + MIN 90w DNA + VEO v9.5 hygiene)")
+    parser.add_argument("--v90", action="store_true", help="Alias for --v95 strictness")
+    parser.add_argument("--v80", action="store_true", help="Backwards-compatible alias for --v95 strictness")
     args = parser.parse_args()
 
-    strict_v90 = bool(args.v90 or args.v80)
+    strict_v90 = bool(args.v95 or args.v90 or args.v80)
 
     results: dict[str, Any] = {}
     all_passed = True
